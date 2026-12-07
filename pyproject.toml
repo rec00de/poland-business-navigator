@@ -1,0 +1,35 @@
+[project]
+name = "navigator"
+version = "0.1.0"
+description = "Poland Business Navigator: cited first-pass reports on Polish business obligations"
+readme = "README.md"
+authors = [
+    { name = "Bartek-lab", email = "bartosz.benedyczak@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "openai>=3.65.0",
+    "pydantic>=2",
+    "pydantic-settings>=2.16.4",
+    "pyyaml>=6",
+    "rich>=13",
+    "typer>=0.12",
+]
+
+[project.scripts]
+navigator = "navigator.cli:app"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.23,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

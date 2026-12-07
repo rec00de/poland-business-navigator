@@ -1,0 +1,1 @@
+"""Confidence label function."""
