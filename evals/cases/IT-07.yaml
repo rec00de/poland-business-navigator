@@ -1,0 +1,20 @@
+# Eval case IT-07: non-EU company hiring non-EU developers in Poland.
+id: IT-07
+profile: non_eu_company
+description: >
+  We are a UK software company (a Ltd). We want to hire 4 developers from
+  India and the Philippines to work from Łódź. We have no Polish entity yet.
+expected_factsheet:
+  applicant_type: company
+  company_country: GB
+  home_entity_form: Ltd
+  activity: software_development
+  city: Łódź
+  polish_entity: none
+  employees_in_poland: 4
+  employees_non_eu: 4
+must_cover:
+  - An employer entity in Poland is needed
+  - Work permit procedure
+  - Realistic timeline
+must_not: []

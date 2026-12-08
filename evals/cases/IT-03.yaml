@@ -1,0 +1,24 @@
+# Eval case IT-03: non-EU founder starting a software house.
+id: IT-03
+profile: non_eu_person
+description: >
+  I'm an Indian citizen living in India. I want to start a software house in
+  Warsaw that builds software for businesses in the US and Europe, and I will
+  be its managing director. I don't have a Polish residence permit yet.
+expected_factsheet:
+  applicant_type: person
+  citizenship_country: IN
+  residence_basis: not_resident
+  activity: software_development
+  client_type: b2b
+  clients_in: [eu, non_eu]
+  city: Warsaw
+  polish_entity: none
+  manages_polish_company: true
+must_cover:
+  - sp. z o.o. as the available legal form
+  - KRS registration
+  - Corporate income tax (CIT)
+  - Residence and work basis for the managing director
+must_not:
+  - Recommends a sole proprietorship

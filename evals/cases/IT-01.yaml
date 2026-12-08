@@ -1,0 +1,28 @@
+# Eval case IT-01: EU company hiring in Poland without an office.
+# Gold obligation ids and article references are added once the catalog exists.
+id: IT-01
+profile: eu_company
+description: >
+  We are a software development company registered in Germany as a GmbH.
+  We want to hire two developers, Polish citizens, as employees working
+  remotely from Kraków. We don't plan to open an office in Poland. Our
+  clients are German businesses.
+expected_factsheet:
+  applicant_type: company
+  company_country: DE
+  home_entity_form: GmbH
+  activity: software_development
+  client_type: b2b
+  clients_in: [eu]
+  city: Kraków
+  polish_entity: none
+  office_in_poland: false
+  employees_in_poland: 2
+  employees_non_eu: 0
+must_cover:
+  - Registering as a foreign employer (contribution payer) with ZUS
+  - PIT withholding on employees' salaries
+  - Permanent-establishment risk
+  - Employer-of-record as an alternative
+must_not:
+  - Says no Polish registration is needed

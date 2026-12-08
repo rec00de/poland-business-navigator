@@ -1,0 +1,19 @@
+# A foreign company with staff in Poland but no Polish entity registers with ZUS itself.
+id: pl.zus.foreign_employer_registration
+title: Register as a contribution payer with ZUS
+section: zus_employment
+scenarios: [it_services]
+status: draft
+applies_when:
+  all:
+    - fact: applicant_type
+      eq: company
+    - fact: employees_in_poland
+      gt: 0
+    - fact: polish_entity
+      eq: none
+legal_basis:
+  - act: sus
+    unit: art. 36 ust. 1
+authority: ZUS
+flags: [always_review]

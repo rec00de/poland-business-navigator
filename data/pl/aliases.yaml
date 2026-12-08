@@ -1,2 +1,23 @@
-# Act short names -> ELI ids
-{}
+# Act short names used in catalog cards -> act details.
+# eli: filled in when the act is ingested through the Sejm ELI API (consolidated text).
+ksh:
+  title: Kodeks spółek handlowych
+  eli: null
+prawo_przedsiebiorcow:
+  title: Prawo przedsiębiorców
+  eli: null
+przedsiebiorcy_zagraniczni:
+  title: Ustawa o zasadach uczestnictwa przedsiębiorców zagranicznych i innych osób zagranicznych w obrocie gospodarczym na terytorium Rzeczypospolitej Polskiej
+  eli: null
+vat:
+  title: Ustawa o podatku od towarów i usług
+  eli: null
+cit:
+  title: Ustawa o podatku dochodowym od osób prawnych
+  eli: null
+pit:
+  title: Ustawa o podatku dochodowym od osób fizycznych
+  eli: null
+sus:
+  title: Ustawa o systemie ubezpieczeń społecznych
+  eli: null

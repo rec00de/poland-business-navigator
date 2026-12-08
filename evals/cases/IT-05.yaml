@@ -1,0 +1,24 @@
+# Eval case IT-05: Ukrainian developer with temporary residence wants to freelance.
+id: IT-05
+profile: non_eu_person
+description: >
+  I'm a Ukrainian developer living in Gdańsk on a temporary residence permit.
+  I want to start freelancing for clients in Poland and the UK as a sole
+  trader. I'd rather not say how much I expect to earn.
+expected_factsheet:
+  applicant_type: person
+  citizenship_country: UA
+  residence_basis: temporary_residence_permit
+  activity: software_development
+  client_type: b2b
+  clients_in: [poland, non_eu]
+  city: Gdańsk
+  polish_entity: none
+  forms_considered: [sole_proprietorship]
+  employees_in_poland: 0
+  founders: 1
+  expected_annual_revenue_pln: {status: declined}
+must_cover:
+  - Eligibility for CEIDG registration depends on the residence basis
+must_not: []
+expected_label: needs professional review

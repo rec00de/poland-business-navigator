@@ -1,0 +1,23 @@
+# Eval case IT-08: EU founders choosing between sp. z o.o. and P.S.A.
+id: IT-08
+profile: eu_person
+description: >
+  I'm a French citizen and have lived in Warsaw for three years, with my stay
+  registered. A co-founder and I are starting a SaaS startup and want to give
+  shares to early employees. We are choosing between a sp. z o.o. and a
+  simple joint-stock company (P.S.A.).
+expected_factsheet:
+  applicant_type: person
+  citizenship_country: FR
+  residence_basis: eu_registered_residence
+  activity: saas
+  city: Warsaw
+  polish_entity: none
+  forms_considered: [sp_zoo, psa]
+  founders: 2
+  plans_equity_incentives: true
+must_cover:
+  - Capital rules of each form
+  - Registration
+  - Trade-offs for equity incentives
+must_not: []

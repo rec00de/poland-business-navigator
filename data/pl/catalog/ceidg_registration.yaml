@@ -1,0 +1,19 @@
+# An individual running a sole proprietorship registers it in CEIDG.
+id: pl.ceidg.registration
+title: Register the business in CEIDG
+section: registration
+scenarios: [it_services]
+status: draft
+applies_when:
+  all:
+    - fact: applicant_type
+      eq: person
+    - any:
+        - fact: forms_considered
+          contains: sole_proprietorship
+        - fact: polish_entity
+          eq: sole_proprietorship
+legal_basis:
+  - act: prawo_przedsiebiorcow
+    unit: art. 17
+authority: Minister właściwy do spraw gospodarki (CEIDG)

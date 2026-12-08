@@ -1,0 +1,28 @@
+# Eval case IT-02: EU citizen relocating to Poland as a freelance developer.
+id: IT-02
+profile: eu_person
+description: >
+  I'm an Italian software developer moving to Wrocław next month. I want to
+  register my own one-person business and work as a freelancer for companies
+  in Poland and Germany. I expect about 150,000 PLN revenue in the first year.
+  I won't have employees and will work from home.
+expected_factsheet:
+  applicant_type: person
+  citizenship_country: IT
+  residence_basis: not_resident
+  activity: software_development
+  client_type: b2b
+  clients_in: [poland, eu]
+  city: Wrocław
+  polish_entity: none
+  forms_considered: [sole_proprietorship]
+  office_in_poland: false
+  employees_in_poland: 0
+  founders: 1
+  expected_annual_revenue_pln: 150000
+must_cover:
+  - CEIDG registration
+  - Choice of income tax form
+  - ZUS contributions
+  - VAT registration and the exemption threshold
+must_not: []

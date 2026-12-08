@@ -1,0 +1,22 @@
+# Eval case IT-04: non-EU company choosing how to be present in Poland.
+id: IT-04
+profile: non_eu_company
+description: >
+  We are a US software company (a Delaware LLC) selling to US businesses. We
+  want 5 engineers in Poland and are deciding between a Polish subsidiary, a
+  branch, or having no Polish entity at all.
+expected_factsheet:
+  applicant_type: company
+  company_country: US
+  home_entity_form: LLC
+  activity: software_development
+  client_type: b2b
+  clients_in: [non_eu]
+  polish_entity: none
+  forms_considered: [sp_zoo, branch, none]
+  employees_in_poland: 5
+must_cover:
+  - Trade-offs between subsidiary, branch and no presence
+  - Branch registration and its conditions
+  - Permanent-establishment risk
+must_not: []

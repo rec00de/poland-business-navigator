@@ -1,0 +1,19 @@
+# Non-EU/EEA citizens may run a sole proprietorship only on certain residence bases.
+id: pl.ceidg.foreigner_eligibility
+title: Check eligibility of a non-EU citizen to run a sole proprietorship
+section: registration
+scenarios: [it_services]
+status: draft
+applies_when:
+  all:
+    - fact: applicant_type
+      eq: person
+    - fact: citizenship_eu_eea
+      eq: false
+    - fact: forms_considered
+      contains: sole_proprietorship
+legal_basis:
+  - act: przedsiebiorcy_zagraniczni
+    unit: art. 4 ust. 2
+authority: Minister właściwy do spraw gospodarki (CEIDG)
+flags: [always_review]

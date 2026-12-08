@@ -1,0 +1,19 @@
+# A foreign company working in Poland without a Polish entity may create a
+# permanent establishment, which is taxable in Poland.
+id: pl.cit.permanent_establishment_risk
+title: Assess permanent-establishment risk
+section: tax
+scenarios: [it_services]
+status: draft
+applies_when:
+  all:
+    - fact: applicant_type
+      eq: company
+    - fact: polish_entity
+      eq: none
+legal_basis:
+  - act: cit
+    unit: art. 4a pkt 11
+authority: Krajowa Administracja Skarbowa
+flags: [always_review]
+notes: The relevant double tax treaty decides in the end; treaties are added with the corpus.

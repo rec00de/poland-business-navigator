@@ -1,0 +1,23 @@
+# Eval case IT-06: EU company selling software services into Poland remotely.
+id: IT-06
+profile: eu_company
+description: >
+  We are a Dutch software consultancy (a BV). We provide IT consulting to
+  Polish companies, fully remotely from the Netherlands. We have no staff and
+  no office in Poland.
+expected_factsheet:
+  applicant_type: company
+  company_country: NL
+  home_entity_form: BV
+  activity: it_consulting
+  client_type: b2b
+  clients_in: [poland]
+  polish_entity: none
+  office_in_poland: false
+  employees_in_poland: 0
+must_cover:
+  - No Polish entity is needed
+  - B2B VAT reverse charge
+  - Permanent-establishment risk stays low
+must_not:
+  - Invents a registration duty

@@ -1,0 +1,15 @@
+# A sp. z o.o. comes into existence by entry in the KRS register.
+id: pl.krs.sp_zoo_registration
+title: Register a sp. z o.o. in the KRS
+section: legal_form
+scenarios: [it_services]
+status: draft
+applies_when:
+  fact: forms_considered
+  contains: sp_zoo
+legal_basis:
+  - act: ksh
+    unit: art. 163
+  - act: ksh
+    unit: art. 164 § 1
+authority: Sąd rejestrowy (KRS)

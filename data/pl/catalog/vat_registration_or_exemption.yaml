@@ -1,0 +1,18 @@
+# A sole trader either registers for VAT or uses the small-business exemption.
+id: pl.vat.registration_or_exemption
+title: Register for VAT or use the small-business exemption
+section: vat
+scenarios: [it_services]
+status: draft
+applies_when:
+  all:
+    - fact: applicant_type
+      eq: person
+    - fact: forms_considered
+      contains: sole_proprietorship
+legal_basis:
+  - act: vat
+    unit: art. 96 ust. 1
+  - act: vat
+    unit: art. 113 ust. 1
+authority: Naczelnik urzędu skarbowego
