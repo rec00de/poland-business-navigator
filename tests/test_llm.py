@@ -9,7 +9,7 @@ import pytest
 from openai.types.chat import ChatCompletion
 from pydantic import BaseModel
 
-from navigator.config import Role
+from navigator.config import Role, RoleConfig
 from navigator.llm import CallStatus, LLMClient, strict_json_schema
 from navigator.store import open_runs_db
 
@@ -113,7 +113,7 @@ def test_every_request_carries_privacy_routing_and_schema() -> None:
 
     [request] = fake.calls
     assert request["model"] == "openai/gpt-6.2-sol"
-    assert request["temperature"] == 0
+    assert "temperature" not in request and "seed" not in request  # unsupported by these models
     assert request["extra_body"]["provider"] == {"data_collection": "deny", "zdr": True, "require_parameters": True}
     fmt = request["response_format"]
     assert fmt["type"] == "json_schema" and fmt["json_schema"]["strict"] is True
@@ -141,3 +141,11 @@ def test_strict_json_schema() -> None:
     assert inner["required"] == ["title", "n"] and inner["additionalProperties"] is False
     assert "default" not in inner["properties"]["n"]
     assert schema["properties"]["items"]["items"]["additionalProperties"] is False
+
+
+def test_sampling_params_sent_only_when_configured() -> None:
+    fake = FakeCompletions([completion(GOOD)])
+    roles = {Role.CHECKER: RoleConfig(model="x/y", temperature=0.0, seed=7)}
+    client = LLMClient(open_runs_db(":memory:"), roles=roles, openai_client=SimpleNamespace(chat=SimpleNamespace(completions=fake)))  # type: ignore[arg-type]
+    client.structured(Role.CHECKER, MESSAGES, Verdict, prompt_version="v1")
+    assert fake.calls[0]["temperature"] == 0.0 and fake.calls[0]["seed"] == 7

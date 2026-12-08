@@ -195,7 +195,6 @@ class LLMClient:
         request: dict[str, Any] = {
             "model": cfg.model,
             "messages": messages,
-            "temperature": cfg.temperature,
             "max_tokens": cfg.max_tokens,
             "response_format": {
                 "type": "json_schema",
@@ -203,6 +202,9 @@ class LLMClient:
             },
             "extra_body": {"provider": dict(PROVIDER_PREFS), "usage": {"include": True}},
         }
+        # Only send sampling params a role opts into (see RoleConfig).
+        if cfg.temperature is not None:
+            request["temperature"] = cfg.temperature
         if cfg.seed is not None:
             request["seed"] = cfg.seed
         return request

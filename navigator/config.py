@@ -20,14 +20,24 @@ class Role(StrEnum):
 
 
 class RoleConfig(BaseModel, frozen=True):
+    """Per-role request settings. `None` means the parameter is not sent at all.
+
+    Because PROVIDER_PREFS sets require_parameters, every parameter we send must
+    be supported by the endpoint, or OpenRouter returns 404 "No endpoints found".
+    Only set temperature/seed for models whose endpoints list them in
+    openrouter.ai/api/v1/models/<id>/endpoints.
+    """
+
     model: str
-    temperature: float = 0.0
     max_tokens: int = 2048
-    seed: int | None = 7
+    temperature: float | None = None
+    seed: int | None = None
 
 
 # Checked against openrouter.ai/api/v1/models on 2026-12-07: all support
-# structured outputs and have zero-data-retention endpoints.
+# structured outputs and have zero-data-retention endpoints. They are reasoning
+# models and none of their endpoints accept temperature (Claude: nor seed), so
+# both stay unset; output is not fully deterministic.
 ROLES: MappingProxyType[Role, RoleConfig] = MappingProxyType(
     {
         Role.WRITER: RoleConfig(model="anthropic/claude-opus-5.5", max_tokens=8192),
