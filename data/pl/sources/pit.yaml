@@ -1,0 +1,6 @@
+# Source manifest: Ustawa z dnia 26 lipca 1991 r. o podatku dochodowym od osób fizycznych
+id: pit
+kind: statute
+authority_rank: 1  # 1 statute, 2 regulation, 3 guidance, 4 interpretation
+title: Ustawa z dnia 26 lipca 1991 r. o podatku dochodowym od osób fizycznych
+eli: DU/1991/350  # original act; ingest resolves its latest consolidated text (tekst jednolity)

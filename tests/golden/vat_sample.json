@@ -1,0 +1,816 @@
+{
+ "legal_state_date": "2026-08-26",
+ "warnings": [
+  "art. 113 has ust. 11 more than once (versions in force at different dates?)"
+ ],
+ "articles": [
+  {
+   "label": "1",
+   "heading_path": [
+    "DZIAŁ I Przepisy ogólne"
+   ],
+   "page": 3,
+   "units": [
+    {
+     "marker": "ust.",
+     "label": "1",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "1. Ustawa reguluje opodatkowanie podatkiem od towarów i usług."
+      }
+     ]
+    },
+    {
+     "marker": "ust.",
+     "label": "2",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "2. Podatek od towarów i usług stanowi dochód budżetu państwa."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "2",
+   "heading_path": [
+    "DZIAŁ I Przepisy ogólne"
+   ],
+   "page": 3,
+   "units": [
+    {
+     "marker": null,
+     "label": null,
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "Ilekroć w dalszych przepisach jest mowa o:"
+      },
+      {
+       "kind": "pkt",
+       "label": "1",
+       "text": "1) terytorium kraju – rozumie się przez to terytorium Rzeczypospolitej Polskiej, z zastrzeżeniem art. 2a;"
+      },
+      {
+       "kind": "pkt",
+       "label": "2",
+       "text": "2) państwie członkowskim – rozumie się przez to państwo członkowskie Unii Europejskiej, a także Irlandię Północną w zakresie określonym w Protokole w sprawie Irlandii / Irlandii Północnej do Umowy o wystąpieniu Zjednoczonego Królestwa Wielkiej Brytanii i Irlandii Północnej z Unii Europejskiej i Europejskiej Wspólnoty Energii Atomowej (Dz. Urz. UE L 29 z 31.01.2020, str. 7, z późn. zm.);"
+      },
+      {
+       "kind": "pkt",
+       "label": "3",
+       "text": "3) terytorium Unii Europejskiej – rozumie się przez to terytoria państw członkowskich Unii Europejskiej, z tym że na potrzeby stosowania tej ustawy:"
+      },
+      {
+       "kind": "lit",
+       "label": "a",
+       "text": "a) Księstwo Monako traktuje się jako terytorium Republiki Francuskiej, suwerenne strefy Akrotiri i Dhekelia traktuje się jako terytorium Republiki Cypru,"
+      },
+      {
+       "kind": "lit",
+       "label": "b",
+       "text": "b) następujące terytoria poszczególnych państw członkowskich traktuje się jako wyłączone z terytorium Unii Europejskiej:"
+      },
+      {
+       "kind": "text",
+       "label": null,
+       "text": "– wyspę Helgoland, terytorium Buesingen – z Republiki Federalnej Niemiec,"
+      },
+      {
+       "kind": "text",
+       "label": null,
+       "text": "– Ceutę, Melillę, Wyspy Kanaryjskie – z Królestwa Hiszpanii,"
+      },
+      {
+       "kind": "text",
+       "label": null,
+       "text": "– Livigno, Campione d’Italia, włoską część jeziora Lugano – z Republiki Włoskiej,"
+      },
+      {
+       "kind": "text",
+       "label": null,
+       "text": "– francuskie terytoria, o których mowa w art. 349 i art. 355 ust. 1 Traktatu o funkcjonowaniu Unii Europejskiej – z Republiki Francuskiej,"
+      },
+      {
+       "kind": "text",
+       "label": null,
+       "text": "– Górę Athos – z Republiki Greckiej,"
+      },
+      {
+       "kind": "text",
+       "label": null,
+       "text": "– Wyspy Alandzkie – z Republiki Finlandii,"
+      },
+      {
+       "kind": "text",
+       "label": null,
+       "text": "– (uchylone)"
+      },
+      {
+       "kind": "lit",
+       "label": "c",
+       "text": "c) (uchylona)"
+      },
+      {
+       "kind": "lit",
+       "label": "d",
+       "text": "d) Irlandię Północną traktuje się jako terytorium Unii Europejskiej w zakresie określonym w Protokole w sprawie Irlandii / Irlandii Północnej do Umowy o wystąpieniu Zjednoczonego Królestwa Wielkiej Brytanii i Irlandii Północnej z Unii Europejskiej i Europejskiej Wspólnoty Energii Atomowej;"
+      },
+      {
+       "kind": "pkt",
+       "label": "4",
+       "text": "4) terytorium państwa członkowskiego – rozumie się przez to terytorium państwa wchodzące w skład terytorium Unii Europejskiej, z zastrzeżeniem art. 2a;"
+      },
+      {
+       "kind": "pkt",
+       "label": "5",
+       "text": "5) terytorium państwa trzeciego – rozumie się przez to terytorium państwa niewchodzące w skład terytorium Unii Europejskiej, z zastrzeżeniem art. 2a ust. 1 i 3;"
+      },
+      {
+       "kind": "pkt",
+       "label": "5a",
+       "text": "5a) (uchylony)"
+      },
+      {
+       "kind": "pkt",
+       "label": "6",
+       "text": "6) towarach – rozumie się przez to rzeczy oraz ich części, a także wszelkie postacie energii;"
+      },
+      {
+       "kind": "pkt",
+       "label": "7",
+       "text": "7) imporcie towarów – rozumie się przez to przywóz towarów z terytorium państwa trzeciego na terytorium Unii Europejskiej;"
+      },
+      {
+       "kind": "text",
+       "label": null,
+       "text": "11. (uchylony)"
+      },
+      {
+       "kind": "text",
+       "label": null,
+       "text": "12. Jeżeli dane zawarte w zgłoszeniu rejestracyjnym ulegną zmianie, podatnik jest obowiązany zgłosić zmianę do naczelnika urzędu skarbowego w terminie 7 dni, licząc od dnia, w którym nastąpiła zmiana. Obowiązek ten nie dotyczy przypadków, gdy następuje wyłącznie zmiana danych objętych obowiązkiem aktualizacji na podstawie ustawy z dnia 13 października 1995 r. o zasadach ewidencji i identyfikacji podatników i płatników. Zdanie drugie nie ma zastosowania w przypadku, gdy zgłaszana zmiana powoduje zmianę właściwości organu podatkowego."
+      },
+      {
+       "kind": "text",
+       "label": null,
+       "text": "12a. W przypadku podatnika, o którym mowa w art. 15 ust. 1a, obowiązki określone w ust. 5 i 12 wykonuje zarządca sukcesyjny. W okresie od otwarcia spadku do dnia ustanowienia zarządu sukcesyjnego albo wygaśnięcia uprawnienia do powołania zarządcy sukcesyjnego, a także w okresie od dnia, w którym zarządca sukcesyjny przestał pełnić tę funkcję, do dnia powołania kolejnego zarządcy sukcesyjnego albo wygaśnięcia zarządu sukcesyjnego obowiązek aktualizowania danych za przedsiębiorstwo w spadku wykonują osoby, o których mowa w art. 14 ustawy o zarządzie sukcesyjnym, dokonujące czynności, o których mowa w art. 13 tej ustawy."
+      },
+      {
+       "kind": "text",
+       "label": null,
+       "text": "13. Na wniosek zainteresowanego naczelnik urzędu skarbowego jest obowiązany potwierdzić, czy podatnik jest zarejestrowany jako podatnik VAT czynny lub zwolniony. Zainteresowanym może być zarówno sam podatnik, jak i osoba trzecia mająca interes prawny w złożeniu wniosku."
+      },
+      {
+       "kind": "text",
+       "label": null,
+       "text": "14. Na wniosek podatnika świadczącego usługi międzynarodowego przewozu drogowego, polegającego na okazjonalnym przewozie osób autobusami zarejestrowanymi na terytorium państwa członkowskiego innym niż terytorium kraju, posiadającego siedzibę działalności gospodarczej lub stałe miejsce prowadzenia działalności gospodarczej, z którego świadczy te usługi, na terytorium państwa członkowskiego innym niż terytorium kraju, a w przypadku braku takiej siedziby działalności gospodarczej lub stałego miejsca prowadzenia działalności gospodarczej posiadającego stałe miejsce zamieszkania albo zwykłe miejsce pobytu na terytorium państwa członkowskiego innym niż terytorium kraju, naczelnik urzędu skarbowego jest obowiązany do wydania kopii potwierdzenia zarejestrowania podatnika jako podatnika VAT czynnego w liczbie wskazanej we wniosku."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "96a",
+   "heading_path": [
+    "DZIAŁ I Przepisy ogólne"
+   ],
+   "page": 4,
+   "units": [
+    {
+     "marker": null,
+     "label": null,
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "W przypadku świadczenia usług międzynarodowego przewozu drogowego, polegającego na okazjonalnym przewozie osób autobusami zarejestrowanymi na terytorium państwa członkowskiego innym niż terytorium kraju, przez podatników posiadających siedzibę działalności gospodarczej lub stałe miejsce prowadzenia działalności gospodarczej, z którego świadczą te usługi, na terytorium państwa członkowskiego innym niż terytorium kraju, a w przypadku braku takiej siedziby działalności gospodarczej lub stałego miejsca prowadzenia działalności gospodarczej posiadających stałe miejsce zamieszkania albo zwykłe miejsce pobytu na terytorium państwa członkowskiego innym niż terytorium kraju, kierujący pojazdem w trakcie wykonywania tych przewozów na terytorium kraju jest obowiązany do:"
+      },
+      {
+       "kind": "pkt",
+       "label": "1",
+       "text": "1) posiadania potwierdzenia zarejestrowania tego podatnika jako podatnika VAT czynnego lub kopii takiego potwierdzenia, o której mowa w art. 96 ust. 14 – w przypadku obowiązku złożenia przez podatnika zgłoszenia rejestracyjnego, o którym mowa w art. 96 ust. 1, albo"
+      },
+      {
+       "kind": "pkt",
+       "label": "2",
+       "text": "2) posiadania wydruku potwierdzenia, o którym mowa w art. 134a ust. 4 – w przypadku złożenia przez podatnika zgłoszenia, o którym mowa w art. 134a ust. 1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "96b",
+   "heading_path": [
+    "DZIAŁ I Przepisy ogólne"
+   ],
+   "page": 4,
+   "units": [
+    {
+     "marker": "ust.",
+     "label": "1",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "1.Szef Krajowej Administracji Skarbowej prowadzi w postaci elektronicznej wykaz podmiotów:"
+      },
+      {
+       "kind": "pkt",
+       "label": "1",
+       "text": "1) w odniesieniu do których naczelnik urzędu skarbowego nie dokonał rejestracji albo które wykreślił z rejestru jako podatników VAT;"
+      },
+      {
+       "kind": "pkt",
+       "label": "2",
+       "text": "2) zarejestrowanych jako podatnicy VAT, w tym podmiotów, których rejestracja jako podatników VAT została przywrócona."
+      }
+     ]
+    },
+    {
+     "marker": "ust.",
+     "label": "2",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "2. Wykaz jest udostępniany w Biuletynie Informacji Publicznej na stronie podmiotowej urzędu obsługującego ministra właściwego do spraw finansów publicznych w sposób umożliwiający sprawdzenie, w tym automatycznie, czy podmiot znajduje się w wykazie na wybrany dzień, przypadający niewcześniej niż w okresie 5 lat poprzedzających rok, w którym podmiot jest sprawdzany. Dane tego podmiotu są udostępniane według stanu na wybrany dzień, z wyjątkiem danych, o których mowa w ust. 3 pkt 1–3, które są udostępniane według stanu na dzień sprawdzenia."
+      }
+     ]
+    },
+    {
+     "marker": "ust.",
+     "label": "3",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "3. Wykaz zawiera następujące dane podmiotów, o których mowa w ust. 1:"
+      },
+      {
+       "kind": "pkt",
+       "label": "1",
+       "text": "1) firmę (nazwę) lub imię i nazwisko;"
+      },
+      {
+       "kind": "pkt",
+       "label": "2",
+       "text": "2) numer, za pomocą którego podmiot został zidentyfikowany na potrzeby podatku, jeżeli taki numer został przyznany;"
+      },
+      {
+       "kind": "pkt",
+       "label": "2a",
+       "text": "2a) status podmiotu:"
+      },
+      {
+       "kind": "lit",
+       "label": "a",
+       "text": "a) w odniesieniu do którego nie dokonano rejestracji albo który wykreślono z rejestru jako podatnika VAT,"
+      },
+      {
+       "kind": "lit",
+       "label": "b",
+       "text": "b) zarejestrowanego jako „podatnik VAT czynny” albo „podatnik VAT zwolniony”, w tym podmiotu, którego rejestracja została przywrócona;"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "113",
+   "heading_path": [
+    "DZIAŁ XII Procedury szczególne",
+    "Rozdział 1 Szczególne procedury dotyczące drobnych przedsiębiorców"
+   ],
+   "page": 5,
+   "units": [
+    {
+     "marker": "ust.",
+     "label": "1",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "1. Zwalnia się od podatku sprzedaż dokonywaną przez podatnika posiadającego siedzibę działalności gospodarczej na terytorium kraju, u którego wartość sprzedaży, z wyłączeniem podatku, nie przekroczyła w poprzednim ani bieżącym roku podatkowym kwoty 240 000 zł."
+      }
+     ]
+    },
+    {
+     "marker": "ust.",
+     "label": "2",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "2. Do wartości sprzedaży, o której mowa w ust. 1, nie wlicza się:"
+      },
+      {
+       "kind": "pkt",
+       "label": "1",
+       "text": "1) wewnątrzwspólnotowej sprzedaży towarów na odległość, która nie podlega opodatkowaniu podatkiem na terytorium kraju;"
+      },
+      {
+       "kind": "pkt",
+       "label": "1a",
+       "text": "1a) sprzedaży na odległość towarów importowanych, która nie podlega opodatkowaniu podatkiem na terytorium kraju;"
+      },
+      {
+       "kind": "pkt",
+       "label": "2",
+       "text": "2) odpłatnej dostawy towarów i odpłatnego świadczenia usług, zwolnionych od podatku na podstawie art. 43 ust. 1 lub przepisów wydanych na podstawie art. 82 ust. 3, z wyjątkiem:"
+      },
+      {
+       "kind": "lit",
+       "label": "a",
+       "text": "a) transakcji związanych z nieruchomościami,"
+      },
+      {
+       "kind": "lit",
+       "label": "b",
+       "text": "b) usług, o których mowa w art. 43 ust. 1 pkt 7, 12 i 38–41,"
+      },
+      {
+       "kind": "lit",
+       "label": "c",
+       "text": "c) usług ubezpieczeniowych i reasekuracyjnych"
+      },
+      {
+       "kind": "text",
+       "label": null,
+       "text": "– jeżeli czynności te nie mają charakteru transakcji pomocniczych;"
+      },
+      {
+       "kind": "pkt",
+       "label": "3",
+       "text": "3) odpłatnej dostawy towarów, które na podstawie przepisów o podatku dochodowym są zaliczane przez podatnika do środków trwałych oraz wartości niematerialnych i prawnych podlegających amortyzacji."
+      }
+     ]
+    },
+    {
+     "marker": "ust.",
+     "label": "3",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "3. (uchylony)"
+      }
+     ]
+    },
+    {
+     "marker": "ust.",
+     "label": "4",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "4. Podatnicy, o których mowa w ust. 1 i 9, mogą zrezygnować ze zwolnienia określonego w ust. 1 i 9 pod warunkiem zawiadomienia na piśmie o tym zamiarze naczelnika urzędu skarbowego przed początkiem miesiąca, w którym rezygnują ze zwolnienia, a w przypadku podatników rozpoczynających w trakcie roku podatkowego wykonywanie czynności określonych w art. 5, którzy chcą zrezygnować ze zwolnienia od pierwszej wykonanej czynności – przed dniem wykonania tej czynności."
+      }
+     ]
+    },
+    {
+     "marker": "ust.",
+     "label": "5",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "5. Jeżeli wartość sprzedaży zwolnionej od podatku na podstawie ust. 1 przekroczy kwotę, o której mowa w ust. 1, zwolnienie traci moc począwszy od czynności, którą przekroczono tę kwotę."
+      }
+     ]
+    },
+    {
+     "marker": "ust.",
+     "label": "6",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "6. (uchylony)"
+      }
+     ]
+    },
+    {
+     "marker": "ust.",
+     "label": "7",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "7. (uchylony)"
+      }
+     ]
+    },
+    {
+     "marker": "ust.",
+     "label": "8",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "8. (uchylony)"
+      }
+     ]
+    },
+    {
+     "marker": "ust.",
+     "label": "9",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "9. Zwalnia się od podatku sprzedaż dokonywaną przez podatnika posiadającego siedzibę działalności gospodarczej na terytorium kraju, rozpoczynającego w trakcie roku podatkowego wykonywanie czynności określonych w art. 5, jeżeli przewidywana przez niego wartość sprzedaży nie przekroczy, w proporcji do okresu prowadzonej działalności gospodarczej w roku podatkowym, kwoty określonej w ust. 1."
+      }
+     ]
+    },
+    {
+     "marker": "ust.",
+     "label": "10",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "10. Jeżeli faktyczna wartość sprzedaży zwolnionej od podatku na podstawie ust. 9, w proporcji do okresu prowadzonej działalności gospodarczej, przekroczy w trakcie roku podatkowego kwotę określoną w ust. 1, zwolnienie traci moc począwszy od czynności, którą przekroczono tę kwotę."
+      }
+     ]
+    },
+    {
+     "marker": "ust.",
+     "label": "10a",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "10a. Jeżeli udokumentowane działania organów egzekucyjnych lub komorników sądowych, o których mowa w art. 18, nie doprowadziły, na skutek braku możliwości uzyskania niezbędnych informacji od dłużnika, do potwierdzenia spełnienia warunków zastosowania do dostawy towarów, o której mowa w art. 18, zwolnień, o których mowa w ust. 1 i 9, przyjmuje się, że warunki zastosowania zwolnień od podatku nie są spełnione."
+      }
+     ]
+    },
+    {
+     "marker": "ust.",
+     "label": "11",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "11. Podatnik, który utracił prawo do zwolnienia sprzedaży od podatku lub zrezygnował z tego zwolnienia, może, niewcześniej niż po upływie roku, licząc od końca roku, w którym utracił prawo do zwolnienia lub zrezygnował z tego zwolnienia, ponownie skorzystać ze zwolnienia określonego w ust. 1."
+      }
+     ]
+    },
+    {
+     "marker": "ust.",
+     "label": "11a",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "11a. Przepis ust. 11 stosuje się odpowiednio do podatnika będącego osobą fizyczną, który przed zakończeniem działalności gospodarczej utracił prawo do zwolnienia od podatku lub zrezygnował z tego zwolnienia, a następnie rozpoczął ponownie wykonywanie czynności, o których mowa w art. 5."
+      }
+     ]
+    },
+    {
+     "marker": "ust.",
+     "label": "11",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "11. Jeżeli osoba odpowiedzialna za pobór podatku nie złoży deklaracji miesięcznej, kwotę podatku określa naczelnik urzędu celno-skarbowego w drodze decyzji."
+      }
+     ]
+    },
+    {
+     "marker": "ust.",
+     "label": "12",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "12. W przypadku, o którym mowa w ust. 1, przepis art. 33 ust. 6 stosuje się odpowiednio."
+      }
+     ]
+    },
+    {
+     "marker": "ust.",
+     "label": "13",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "13. W przypadkach, o których mowa w ust. 9–11, przepisy art. 33 ust. 6, art. 34 ust. 3–5 i art. 37 stosuje się odpowiednio."
+      }
+     ]
+    },
+    {
+     "marker": "ust.",
+     "label": "14",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "14. W przypadku gdy:"
+      },
+      {
+       "kind": "pkt",
+       "label": "1",
+       "text": "1) organ celny wyda decyzję, o której mowa w:"
+      },
+      {
+       "kind": "lit",
+       "label": "a",
+       "text": "a) ust. 9, w której określi różnicę podatku do zapłaty, albo"
+      },
+      {
+       "kind": "lit",
+       "label": "b",
+       "text": "b) ust. 11, lub"
+      },
+      {
+       "kind": "pkt",
+       "label": "2",
+       "text": "2) podatek wykazany w deklaracji miesięcznej nie został wpłacony w terminie, o którym mowa w ust. 6"
+      },
+      {
+       "kind": "text",
+       "label": null,
+       "text": "– osoba odpowiedzialna za pobór podatku może dokonywać importu towarów zgodnie z ust. 1, pod warunkiem złożenia zabezpieczenia kwoty podatku, który ma być wykazany w deklaracji miesięcznej, w trybie stosowanym przy zabezpieczeniu należności celnych na podstawie przepisów celnych."
+      }
+     ]
+    },
+    {
+     "marker": "ust.",
+     "label": "15",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "15. Zabezpieczenie, o którym mowa w ust. 14, stosuje się przez 12 miesięcy, do towarów wpisywanych do ewidencji, począwszy od pierwszego dnia miesiąca następującego po miesiącu:"
+      },
+      {
+       "kind": "pkt",
+       "label": "1",
+       "text": "1) doręczenia decyzji, o której mowa w ust. 14 pkt 1, lub"
+      },
+      {
+       "kind": "pkt",
+       "label": "2",
+       "text": "2) w którym podatek nie został wpłacony w terminie, o którym mowa w ust. 6."
+      }
+     ]
+    },
+    {
+     "marker": "ust.",
+     "label": "16",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "16. Przepisu ust. 14 pkt 1 nie stosuje się, gdy kwota podatku określona w decyzji, o której mowa w ust. 9, nie przekracza 1 % kwoty podatku w prawidłowej wysokości."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "138j",
+   "heading_path": [
+    "DZIAŁ XII Procedury szczególne",
+    "Rozdział 1 Szczególne procedury dotyczące drobnych przedsiębiorców"
+   ],
+   "page": 6,
+   "units": [
+    {
+     "marker": "ust.",
+     "label": "1",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "1. Jeżeli organ celny stwierdzi, że osoba odpowiedzialna za pobór podatku obliczyła i pobrała podatek w nieprawidłowej wysokości, naczelnik urzędu celno-skarbowego wydaje decyzję określającą różnicę między kwotą podatku w prawidłowej wysokości a kwotą podatku obliczonego i pobranego. Do zapłaty podatku jest obowiązana osoba, dla której towary były przeznaczone."
+      }
+     ]
+    },
+    {
+     "marker": "ust.",
+     "label": "2",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "2. W przypadku stwierdzenia, że osoba odpowiedzialna za pobór podatku pobrała podatek w nieprawidłowej wysokości, naczelnik urzędu celno-skarbowego ustala tej osobie dodatkowe zobowiązanie podatkowe w wysokości odpowiadającej 20 % kwoty zaniżenia kwoty podatku, jeżeli osoba odpowiedzialna za pobór podatku wiedziała lub miała uzasadnione podstawy do tego, aby przypuszczać, że kwota podatku powinna być w innej wysokości niż określona na podstawie informacji towarzyszących przesyłce. W stosunku do osób fizycznych, które za ten sam czyn ponoszą odpowiedzialność za wykroczenie skarbowe albo za przestępstwo skarbowe, dodatkowego zobowiązania podatkowego nie ustala się."
+      }
+     ]
+    },
+    {
+     "marker": "ust.",
+     "label": "3",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "3. Naczelnik urzędu celno-skarbowego nie ustala dodatkowego zobowiązania podatkowego, o którym mowa w ust. 2, jeżeli osoba odpowiedzialna za pobór podatku posiadała informacje potwierdzające, że wartość importowanego towaru jest taka sama jak wartość wynikająca z informacji towarzyszących przesyłce."
+      }
+     ]
+    },
+    {
+     "marker": "ust.",
+     "label": "4",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "4. Osoba, dla której towary są przeznaczone, może wystąpić z wnioskiem do naczelnika urzędu celno-skarbowego o wydanie decyzji określającej różnicę między kwotą podatku w prawidłowej wysokości a kwotą podatku obliczonego i pobranego."
+      }
+     ]
+    },
+    {
+     "marker": "ust.",
+     "label": "5",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "5. W przypadkach, o których mowa w ust. 1 i 4, przepisy art. 33 ust. 6, art. 34 ust. 3–5, art. 37 i art. 38 ust. 2 stosuje się odpowiednio."
+      }
+     ]
+    },
+    {
+     "marker": "ust.",
+     "label": "6",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "6. Do postępowania w sprawie ustalenia dodatkowego zobowiązania podatkowego, o którym mowa w ust. 2:"
+      },
+      {
+       "kind": "pkt",
+       "label": "1",
+       "text": "1) przepis art. 33 ust. 6 stosuje się odpowiednio;"
+      },
+      {
+       "kind": "pkt",
+       "label": "2",
+       "text": "2) przepisy Ordynacji podatkowej stosuje się."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "139–145",
+   "heading_path": [
+    "DZIAŁ XIII Zmiany w przepisach obowiązujących, przepisy epizodyczne, przepisy przejściowe i końcowe",
+    "Rozdział 1 Zmiany w przepisach obowiązujących"
+   ],
+   "page": 6,
+   "units": [
+    {
+     "marker": null,
+     "label": null,
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "(pominięte)"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chunks": [
+  {
+   "unit_path": "art. 1",
+   "paths": [
+    "art. 1",
+    "art. 1 ust. 1",
+    "art. 1 ust. 2"
+   ],
+   "text": "Art. 1.\n1. Ustawa reguluje opodatkowanie podatkiem od towarów i usług.\n2. Podatek od towarów i usług stanowi dochód budżetu państwa."
+  },
+  {
+   "unit_path": "art. 2 pkt 1–6",
+   "paths": [
+    "art. 2",
+    "art. 2 pkt 1",
+    "art. 2 pkt 2",
+    "art. 2 pkt 3",
+    "art. 2 pkt 3 lit. a",
+    "art. 2 pkt 3 lit. b",
+    "art. 2 pkt 3 lit. c",
+    "art. 2 pkt 3 lit. d",
+    "art. 2 pkt 4",
+    "art. 2 pkt 5",
+    "art. 2 pkt 5a",
+    "art. 2 pkt 6"
+   ],
+   "text": "Art. 2.\nIlekroć w dalszych przepisach jest mowa o:\n1) terytorium kraju – rozumie się przez to terytorium Rzeczypospolitej Polskiej, z zastrzeżeniem art. 2a;\n2) państwie członkowskim – rozumie się przez to państwo członkowskie Unii Europejskiej, a także Irlandię Północną w zakresie określonym w Protokole w sprawie Irlandii / Irlandii Północnej do Umowy o wystąpieniu Zjednoczonego Królestwa Wielkiej Brytanii i Irlandii Północnej z Unii Europejskiej i Europejskiej Wspólnoty Energii Atomowej (Dz. Urz. UE L 29 z 31.01.2020, str. 7, z późn. zm.);\n3) terytorium Unii Europejskiej – rozumie się przez to terytoria państw członkowskich Unii Europejskiej, z tym że na potrzeby stosowania tej ustawy:\na) Księstwo Monako traktuje się jako terytorium Republiki Francuskiej, suwerenne strefy Akrotiri i Dhekelia traktuje się jako terytorium Republiki Cypru,\nb) następujące terytoria poszczególnych państw członkowskich traktuje się jako wyłączone z terytorium Unii Europejskiej:\n– wyspę Helgoland, terytorium Buesingen – z Republiki Federalnej Niemiec,\n– Ceutę, Melillę, Wyspy Kanaryjskie – z Królestwa Hiszpanii,\n– Livigno, Campione d’Italia, włoską część jeziora Lugano – z Republiki Włoskiej,\n– francuskie terytoria, o których mowa w art. 349 i art. 355 ust. 1 Traktatu o funkcjonowaniu Unii Europejskiej – z Republiki Francuskiej,\n– Górę Athos – z Republiki Greckiej,\n– Wyspy Alandzkie – z Republiki Finlandii,\n– (uchylone)\nc) (uchylona)\nd) Irlandię Północną traktuje się jako terytorium Unii Europejskiej w zakresie określonym w Protokole w sprawie Irlandii / Irlandii Północnej do Umowy o wystąpieniu Zjednoczonego Królestwa Wielkiej Brytanii i Irlandii Północnej z Unii Europejskiej i Europejskiej Wspólnoty Energii Atomowej;\n4) terytorium państwa członkowskiego – rozumie się przez to terytorium państwa wchodzące w skład terytorium Unii Europejskiej, z zastrzeżeniem art. 2a;\n5) terytorium państwa trzeciego – rozumie się przez to terytorium państwa niewchodzące w skład terytorium Unii Europejskiej, z zastrzeżeniem art. 2a ust. 1 i 3;\n5a) (uchylony)\n6) towarach – rozumie się przez to rzeczy oraz ich części, a także wszelkie postacie energii;"
+  },
+  {
+   "unit_path": "art. 2 pkt 7",
+   "paths": [
+    "art. 2 pkt 7"
+   ],
+   "text": "Art. 2.\nIlekroć w dalszych przepisach jest mowa o:\n7) imporcie towarów – rozumie się przez to przywóz towarów z terytorium państwa trzeciego na terytorium Unii Europejskiej;\n11. (uchylony)\n12. Jeżeli dane zawarte w zgłoszeniu rejestracyjnym ulegną zmianie, podatnik jest obowiązany zgłosić zmianę do naczelnika urzędu skarbowego w terminie 7 dni, licząc od dnia, w którym nastąpiła zmiana. Obowiązek ten nie dotyczy przypadków, gdy następuje wyłącznie zmiana danych objętych obowiązkiem aktualizacji na podstawie ustawy z dnia 13 października 1995 r. o zasadach ewidencji i identyfikacji podatników i płatników. Zdanie drugie nie ma zastosowania w przypadku, gdy zgłaszana zmiana powoduje zmianę właściwości organu podatkowego.\n12a. W przypadku podatnika, o którym mowa w art. 15 ust. 1a, obowiązki określone w ust. 5 i 12 wykonuje zarządca sukcesyjny. W okresie od otwarcia spadku do dnia ustanowienia zarządu sukcesyjnego albo wygaśnięcia uprawnienia do powołania zarządcy sukcesyjnego, a także w okresie od dnia, w którym zarządca sukcesyjny przestał pełnić tę funkcję, do dnia powołania kolejnego zarządcy sukcesyjnego albo wygaśnięcia zarządu sukcesyjnego obowiązek aktualizowania danych za przedsiębiorstwo w spadku wykonują osoby, o których mowa w art. 14 ustawy o zarządzie sukcesyjnym, dokonujące czynności, o których mowa w art. 13 tej ustawy.\n13. Na wniosek zainteresowanego naczelnik urzędu skarbowego jest obowiązany potwierdzić, czy podatnik jest zarejestrowany jako podatnik VAT czynny lub zwolniony. Zainteresowanym może być zarówno sam podatnik, jak i osoba trzecia mająca interes prawny w złożeniu wniosku.\n14. Na wniosek podatnika świadczącego usługi międzynarodowego przewozu drogowego, polegającego na okazjonalnym przewozie osób autobusami zarejestrowanymi na terytorium państwa członkowskiego innym niż terytorium kraju, posiadającego siedzibę działalności gospodarczej lub stałe miejsce prowadzenia działalności gospodarczej, z którego świadczy te usługi, na terytorium państwa członkowskiego innym niż terytorium kraju, a w przypadku braku takiej siedziby działalności gospodarczej lub stałego miejsca prowadzenia działalności gospodarczej posiadającego stałe miejsce zamieszkania albo zwykłe miejsce pobytu na terytorium państwa członkowskiego innym niż terytorium kraju, naczelnik urzędu skarbowego jest obowiązany do wydania kopii potwierdzenia zarejestrowania podatnika jako podatnika VAT czynnego w liczbie wskazanej we wniosku."
+  },
+  {
+   "unit_path": "art. 96a",
+   "paths": [
+    "art. 96a",
+    "art. 96a pkt 1",
+    "art. 96a pkt 2"
+   ],
+   "text": "Art. 96a.\nW przypadku świadczenia usług międzynarodowego przewozu drogowego, polegającego na okazjonalnym przewozie osób autobusami zarejestrowanymi na terytorium państwa członkowskiego innym niż terytorium kraju, przez podatników posiadających siedzibę działalności gospodarczej lub stałe miejsce prowadzenia działalności gospodarczej, z którego świadczą te usługi, na terytorium państwa członkowskiego innym niż terytorium kraju, a w przypadku braku takiej siedziby działalności gospodarczej lub stałego miejsca prowadzenia działalności gospodarczej posiadających stałe miejsce zamieszkania albo zwykłe miejsce pobytu na terytorium państwa członkowskiego innym niż terytorium kraju, kierujący pojazdem w trakcie wykonywania tych przewozów na terytorium kraju jest obowiązany do:\n1) posiadania potwierdzenia zarejestrowania tego podatnika jako podatnika VAT czynnego lub kopii takiego potwierdzenia, o której mowa w art. 96 ust. 14 – w przypadku obowiązku złożenia przez podatnika zgłoszenia rejestracyjnego, o którym mowa w art. 96 ust. 1, albo\n2) posiadania wydruku potwierdzenia, o którym mowa w art. 134a ust. 4 – w przypadku złożenia przez podatnika zgłoszenia, o którym mowa w art. 134a ust. 1."
+  },
+  {
+   "unit_path": "art. 96b",
+   "paths": [
+    "art. 96b",
+    "art. 96b ust. 1",
+    "art. 96b ust. 1 pkt 1",
+    "art. 96b ust. 1 pkt 2",
+    "art. 96b ust. 2",
+    "art. 96b ust. 3",
+    "art. 96b ust. 3 pkt 1",
+    "art. 96b ust. 3 pkt 2",
+    "art. 96b ust. 3 pkt 2a",
+    "art. 96b ust. 3 pkt 2a lit. a",
+    "art. 96b ust. 3 pkt 2a lit. b"
+   ],
+   "text": "Art. 96b.\n1.Szef Krajowej Administracji Skarbowej prowadzi w postaci elektronicznej wykaz podmiotów:\n1) w odniesieniu do których naczelnik urzędu skarbowego nie dokonał rejestracji albo które wykreślił z rejestru jako podatników VAT;\n2) zarejestrowanych jako podatnicy VAT, w tym podmiotów, których rejestracja jako podatników VAT została przywrócona.\n2. Wykaz jest udostępniany w Biuletynie Informacji Publicznej na stronie podmiotowej urzędu obsługującego ministra właściwego do spraw finansów publicznych w sposób umożliwiający sprawdzenie, w tym automatycznie, czy podmiot znajduje się w wykazie na wybrany dzień, przypadający niewcześniej niż w okresie 5 lat poprzedzających rok, w którym podmiot jest sprawdzany. Dane tego podmiotu są udostępniane według stanu na wybrany dzień, z wyjątkiem danych, o których mowa w ust. 3 pkt 1–3, które są udostępniane według stanu na dzień sprawdzenia.\n3. Wykaz zawiera następujące dane podmiotów, o których mowa w ust. 1:\n1) firmę (nazwę) lub imię i nazwisko;\n2) numer, za pomocą którego podmiot został zidentyfikowany na potrzeby podatku, jeżeli taki numer został przyznany;\n2a) status podmiotu:\na) w odniesieniu do którego nie dokonano rejestracji albo który wykreślono z rejestru jako podatnika VAT,\nb) zarejestrowanego jako „podatnik VAT czynny” albo „podatnik VAT zwolniony”, w tym podmiotu, którego rejestracja została przywrócona;"
+  },
+  {
+   "unit_path": "art. 113 ust. 1–10a",
+   "paths": [
+    "art. 113",
+    "art. 113 ust. 1",
+    "art. 113 ust. 2",
+    "art. 113 ust. 2 pkt 1",
+    "art. 113 ust. 2 pkt 1a",
+    "art. 113 ust. 2 pkt 2",
+    "art. 113 ust. 2 pkt 2 lit. a",
+    "art. 113 ust. 2 pkt 2 lit. b",
+    "art. 113 ust. 2 pkt 2 lit. c",
+    "art. 113 ust. 2 pkt 3",
+    "art. 113 ust. 3",
+    "art. 113 ust. 4",
+    "art. 113 ust. 5",
+    "art. 113 ust. 6",
+    "art. 113 ust. 7",
+    "art. 113 ust. 8",
+    "art. 113 ust. 9",
+    "art. 113 ust. 10",
+    "art. 113 ust. 10a"
+   ],
+   "text": "Art. 113.\n1. Zwalnia się od podatku sprzedaż dokonywaną przez podatnika posiadającego siedzibę działalności gospodarczej na terytorium kraju, u którego wartość sprzedaży, z wyłączeniem podatku, nie przekroczyła w poprzednim ani bieżącym roku podatkowym kwoty 240 000 zł.\n2. Do wartości sprzedaży, o której mowa w ust. 1, nie wlicza się:\n1) wewnątrzwspólnotowej sprzedaży towarów na odległość, która nie podlega opodatkowaniu podatkiem na terytorium kraju;\n1a) sprzedaży na odległość towarów importowanych, która nie podlega opodatkowaniu podatkiem na terytorium kraju;\n2) odpłatnej dostawy towarów i odpłatnego świadczenia usług, zwolnionych od podatku na podstawie art. 43 ust. 1 lub przepisów wydanych na podstawie art. 82 ust. 3, z wyjątkiem:\na) transakcji związanych z nieruchomościami,\nb) usług, o których mowa w art. 43 ust. 1 pkt 7, 12 i 38–41,\nc) usług ubezpieczeniowych i reasekuracyjnych\n– jeżeli czynności te nie mają charakteru transakcji pomocniczych;\n3) odpłatnej dostawy towarów, które na podstawie przepisów o podatku dochodowym są zaliczane przez podatnika do środków trwałych oraz wartości niematerialnych i prawnych podlegających amortyzacji.\n3. (uchylony)\n4. Podatnicy, o których mowa w ust. 1 i 9, mogą zrezygnować ze zwolnienia określonego w ust. 1 i 9 pod warunkiem zawiadomienia na piśmie o tym zamiarze naczelnika urzędu skarbowego przed początkiem miesiąca, w którym rezygnują ze zwolnienia, a w przypadku podatników rozpoczynających w trakcie roku podatkowego wykonywanie czynności określonych w art. 5, którzy chcą zrezygnować ze zwolnienia od pierwszej wykonanej czynności – przed dniem wykonania tej czynności.\n5. Jeżeli wartość sprzedaży zwolnionej od podatku na podstawie ust. 1 przekroczy kwotę, o której mowa w ust. 1, zwolnienie traci moc począwszy od czynności, którą przekroczono tę kwotę.\n6. (uchylony)\n7. (uchylony)\n8. (uchylony)\n9. Zwalnia się od podatku sprzedaż dokonywaną przez podatnika posiadającego siedzibę działalności gospodarczej na terytorium kraju, rozpoczynającego w trakcie roku podatkowego wykonywanie czynności określonych w art. 5, jeżeli przewidywana przez niego wartość sprzedaży nie przekroczy, w proporcji do okresu prowadzonej działalności gospodarczej w roku podatkowym, kwoty określonej w ust. 1.\n10. Jeżeli faktyczna wartość sprzedaży zwolnionej od podatku na podstawie ust. 9, w proporcji do okresu prowadzonej działalności gospodarczej, przekroczy w trakcie roku podatkowego kwotę określoną w ust. 1, zwolnienie traci moc począwszy od czynności, którą przekroczono tę kwotę.\n10a. Jeżeli udokumentowane działania organów egzekucyjnych lub komorników sądowych, o których mowa w art. 18, nie doprowadziły, na skutek braku możliwości uzyskania niezbędnych informacji od dłużnika, do potwierdzenia spełnienia warunków zastosowania do dostawy towarów, o której mowa w art. 18, zwolnień, o których mowa w ust. 1 i 9, przyjmuje się, że warunki zastosowania zwolnień od podatku nie są spełnione."
+  },
+  {
+   "unit_path": "art. 113 ust. 11–16",
+   "paths": [
+    "art. 113 ust. 11",
+    "art. 113 ust. 11a",
+    "art. 113 ust. 11",
+    "art. 113 ust. 12",
+    "art. 113 ust. 13",
+    "art. 113 ust. 14",
+    "art. 113 ust. 14 pkt 1",
+    "art. 113 ust. 14 pkt 1 lit. a",
+    "art. 113 ust. 14 pkt 1 lit. b",
+    "art. 113 ust. 14 pkt 2",
+    "art. 113 ust. 15",
+    "art. 113 ust. 15 pkt 1",
+    "art. 113 ust. 15 pkt 2",
+    "art. 113 ust. 16"
+   ],
+   "text": "Art. 113.\n11. Podatnik, który utracił prawo do zwolnienia sprzedaży od podatku lub zrezygnował z tego zwolnienia, może, niewcześniej niż po upływie roku, licząc od końca roku, w którym utracił prawo do zwolnienia lub zrezygnował z tego zwolnienia, ponownie skorzystać ze zwolnienia określonego w ust. 1.\n11a. Przepis ust. 11 stosuje się odpowiednio do podatnika będącego osobą fizyczną, który przed zakończeniem działalności gospodarczej utracił prawo do zwolnienia od podatku lub zrezygnował z tego zwolnienia, a następnie rozpoczął ponownie wykonywanie czynności, o których mowa w art. 5.\n11. Jeżeli osoba odpowiedzialna za pobór podatku nie złoży deklaracji miesięcznej, kwotę podatku określa naczelnik urzędu celno-skarbowego w drodze decyzji.\n12. W przypadku, o którym mowa w ust. 1, przepis art. 33 ust. 6 stosuje się odpowiednio.\n13. W przypadkach, o których mowa w ust. 9–11, przepisy art. 33 ust. 6, art. 34 ust. 3–5 i art. 37 stosuje się odpowiednio.\n14. W przypadku gdy:\n1) organ celny wyda decyzję, o której mowa w:\na) ust. 9, w której określi różnicę podatku do zapłaty, albo\nb) ust. 11, lub\n2) podatek wykazany w deklaracji miesięcznej nie został wpłacony w terminie, o którym mowa w ust. 6\n– osoba odpowiedzialna za pobór podatku może dokonywać importu towarów zgodnie z ust. 1, pod warunkiem złożenia zabezpieczenia kwoty podatku, który ma być wykazany w deklaracji miesięcznej, w trybie stosowanym przy zabezpieczeniu należności celnych na podstawie przepisów celnych.\n15. Zabezpieczenie, o którym mowa w ust. 14, stosuje się przez 12 miesięcy, do towarów wpisywanych do ewidencji, począwszy od pierwszego dnia miesiąca następującego po miesiącu:\n1) doręczenia decyzji, o której mowa w ust. 14 pkt 1, lub\n2) w którym podatek nie został wpłacony w terminie, o którym mowa w ust. 6.\n16. Przepisu ust. 14 pkt 1 nie stosuje się, gdy kwota podatku określona w decyzji, o której mowa w ust. 9, nie przekracza 1 % kwoty podatku w prawidłowej wysokości."
+  },
+  {
+   "unit_path": "art. 138j",
+   "paths": [
+    "art. 138j",
+    "art. 138j ust. 1",
+    "art. 138j ust. 2",
+    "art. 138j ust. 3",
+    "art. 138j ust. 4",
+    "art. 138j ust. 5",
+    "art. 138j ust. 6",
+    "art. 138j ust. 6 pkt 1",
+    "art. 138j ust. 6 pkt 2"
+   ],
+   "text": "Art. 138j.\n1. Jeżeli organ celny stwierdzi, że osoba odpowiedzialna za pobór podatku obliczyła i pobrała podatek w nieprawidłowej wysokości, naczelnik urzędu celno-skarbowego wydaje decyzję określającą różnicę między kwotą podatku w prawidłowej wysokości a kwotą podatku obliczonego i pobranego. Do zapłaty podatku jest obowiązana osoba, dla której towary były przeznaczone.\n2. W przypadku stwierdzenia, że osoba odpowiedzialna za pobór podatku pobrała podatek w nieprawidłowej wysokości, naczelnik urzędu celno-skarbowego ustala tej osobie dodatkowe zobowiązanie podatkowe w wysokości odpowiadającej 20 % kwoty zaniżenia kwoty podatku, jeżeli osoba odpowiedzialna za pobór podatku wiedziała lub miała uzasadnione podstawy do tego, aby przypuszczać, że kwota podatku powinna być w innej wysokości niż określona na podstawie informacji towarzyszących przesyłce. W stosunku do osób fizycznych, które za ten sam czyn ponoszą odpowiedzialność za wykroczenie skarbowe albo za przestępstwo skarbowe, dodatkowego zobowiązania podatkowego nie ustala się.\n3. Naczelnik urzędu celno-skarbowego nie ustala dodatkowego zobowiązania podatkowego, o którym mowa w ust. 2, jeżeli osoba odpowiedzialna za pobór podatku posiadała informacje potwierdzające, że wartość importowanego towaru jest taka sama jak wartość wynikająca z informacji towarzyszących przesyłce.\n4. Osoba, dla której towary są przeznaczone, może wystąpić z wnioskiem do naczelnika urzędu celno-skarbowego o wydanie decyzji określającej różnicę między kwotą podatku w prawidłowej wysokości a kwotą podatku obliczonego i pobranego.\n5. W przypadkach, o których mowa w ust. 1 i 4, przepisy art. 33 ust. 6, art. 34 ust. 3–5, art. 37 i art. 38 ust. 2 stosuje się odpowiednio.\n6. Do postępowania w sprawie ustalenia dodatkowego zobowiązania podatkowego, o którym mowa w ust. 2:\n1) przepis art. 33 ust. 6 stosuje się odpowiednio;\n2) przepisy Ordynacji podatkowej stosuje się."
+  },
+  {
+   "unit_path": "art. 139–145",
+   "paths": [
+    "art. 139–145"
+   ],
+   "text": "Art. 139–145.\n(pominięte)"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+# Source manifest: Ustawa z dnia 13 października 1998 r. o systemie ubezpieczeń społecznych
+id: sus
+kind: statute
+authority_rank: 1  # 1 statute, 2 regulation, 3 guidance, 4 interpretation
+title: Ustawa z dnia 13 października 1998 r. o systemie ubezpieczeń społecznych
+eli: DU/1998/887  # original act; ingest resolves its latest consolidated text (tekst jednolity)

@@ -1,0 +1,6 @@
+# Source manifest: Ustawa z dnia 15 lutego 1992 r. o podatku dochodowym od osób prawnych
+id: cit
+kind: statute
+authority_rank: 1  # 1 statute, 2 regulation, 3 guidance, 4 interpretation
+title: Ustawa z dnia 15 lutego 1992 r. o podatku dochodowym od osób prawnych
+eli: DU/1992/86  # original act; ingest resolves its latest consolidated text (tekst jednolity)

@@ -1,0 +1,6 @@
+# Source manifest: Ustawa z dnia 6 marca 2018 r. – Prawo przedsiębiorców
+id: prawo_przedsiebiorcow
+kind: statute
+authority_rank: 1  # 1 statute, 2 regulation, 3 guidance, 4 interpretation
+title: Ustawa z dnia 6 marca 2018 r. – Prawo przedsiębiorców
+eli: DU/2018/646  # original act; ingest resolves its latest consolidated text (tekst jednolity)

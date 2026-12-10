@@ -1,0 +1,1202 @@
+{
+ "legal_state_date": null,
+ "warnings": [],
+ "articles": [
+  {
+   "label": "1",
+   "heading_path": [
+    "TYTUŁ I Przepisy ogólne",
+    "DZIAŁ I Przepisy wspólne"
+   ],
+   "page": 2,
+   "units": [
+    {
+     "marker": "§",
+     "label": "1",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 1. Ustawa reguluje tworzenie, organizację, funkcjonowanie, rozwiązywanie, łączenie, podział i przekształcanie spółek handlowych."
+      }
+     ]
+    },
+    {
+     "marker": "§",
+     "label": "2",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 2. Spółkami handlowymi są: spółka jawna, spółka partnerska, spółka komandytowa, spółka komandytowo-akcyjna, spółka z ograniczoną odpowiedzialnością, prosta spółka akcyjna i spółka akcyjna."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "2",
+   "heading_path": [
+    "TYTUŁ I Przepisy ogólne",
+    "DZIAŁ I Przepisy wspólne"
+   ],
+   "page": 2,
+   "units": [
+    {
+     "marker": null,
+     "label": null,
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "W sprawach określonych w art. 1 § 1 nieuregulowanych w ustawie stosuje się przepisy Kodeksu cywilnego. Jeżeli wymaga tego właściwość (natura) stosunku prawnego spółki handlowej, przepisy Kodeksu cywilnego stosuje się odpowiednio."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "3",
+   "heading_path": [
+    "TYTUŁ I Przepisy ogólne",
+    "DZIAŁ I Przepisy wspólne"
+   ],
+   "page": 2,
+   "units": [
+    {
+     "marker": null,
+     "label": null,
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "Przez umowę spółki handlowej wspólnicy albo akcjonariusze zobowiązują się dążyć do osiągnięcia wspólnego celu przez wniesienie wkładów oraz, jeżeli umowa albo statut spółki tak stanowi, przez współdziałanie w inny określony sposób."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "4",
+   "heading_path": [
+    "TYTUŁ I Przepisy ogólne",
+    "DZIAŁ I Przepisy wspólne"
+   ],
+   "page": 2,
+   "units": [
+    {
+     "marker": "§",
+     "label": "1",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 1. Użyte w ustawie określenia oznaczają:"
+      },
+      {
+       "kind": "pkt",
+       "label": "1",
+       "text": "1) spółka osobowa – spółkę jawną, spółkę partnerską, spółkę komandytową i spółkę komandytowo-akcyjną;"
+      },
+      {
+       "kind": "pkt",
+       "label": "2",
+       "text": "2) spółka kapitałowa – spółkę z ograniczoną odpowiedzialnością, prostą spółkę akcyjną i spółkę akcyjną;"
+      },
+      {
+       "kind": "pkt",
+       "label": "3",
+       "text": "3) spółka jednoosobowa – spółkę kapitałową, której wszystkie udziały albo akcje należą do jednego wspólnika albo akcjonariusza;"
+      }
+     ]
+    },
+    {
+     "marker": "§",
+     "label": "3",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 3. Odpowiedzialność osób, o których mowa w art. 13 § 1, ustaje wobec spółki z chwilą zatwierdzenia ich czynności przez zgromadzenie wspólników."
+      }
+     ]
+    },
+    {
+     "marker": "§",
+     "label": "4",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 4. Zmiana umowy spółki z ograniczoną odpowiedzialnością w organizacji wymaga zawarcia umowy przez wspólników. Przepisu nie stosuje się do umowy spółki z ograniczoną odpowiedzialnością zawartej zgodnie z art. 157^1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "161^1",
+   "heading_path": [
+    "TYTUŁ I Przepisy ogólne",
+    "DZIAŁ I Przepisy wspólne"
+   ],
+   "page": 3,
+   "units": [
+    {
+     "marker": null,
+     "label": null,
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "Spółka w organizacji umożliwia rozliczenie z tytułu wpłaty na poczet udziałów przez wykonanie transakcji płatniczej z wykorzystaniem połączenia z siecią Internet na rachunek płatniczy prowadzony przez bank, świadczący usługi na terytorium Unii Europejskiej lub państwa – strony umowy o Europejskim Obszarze Gospodarczym, oraz przedstawienie dowodu takiej transakcji z wykorzystaniem połączenia z siecią Internet."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "162",
+   "heading_path": [
+    "TYTUŁ I Przepisy ogólne",
+    "DZIAŁ I Przepisy wspólne"
+   ],
+   "page": 3,
+   "units": [
+    {
+     "marker": null,
+     "label": null,
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "W spółce jednoosobowej w organizacji jedyny wspólnik nie ma prawa reprezentowania spółki. Nie dotyczy to zgłoszenia spółki do sądu rejestrowego."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "163",
+   "heading_path": [
+    "TYTUŁ I Przepisy ogólne",
+    "DZIAŁ I Przepisy wspólne"
+   ],
+   "page": 3,
+   "units": [
+    {
+     "marker": null,
+     "label": null,
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "Do powstania spółki z ograniczoną odpowiedzialnością wymaga się:"
+      },
+      {
+       "kind": "pkt",
+       "label": "1",
+       "text": "1) zawarcia umowy spółki;"
+      },
+      {
+       "kind": "pkt",
+       "label": "2",
+       "text": "2) wniesienia przez wspólników wkładów na pokrycie całego kapitału zakładowego, a w razie objęcia udziału za cenę wyższą od wartości nominalnej, także wniesienia nadwyżki, z uwzględnieniem art. 158 § 1^1;"
+      },
+      {
+       "kind": "pkt",
+       "label": "3",
+       "text": "3) powołania zarządu;"
+      },
+      {
+       "kind": "pkt",
+       "label": "4",
+       "text": "4) ustanowienia rady nadzorczej lub komisji rewizyjnej, jeżeli wymaga tego ustawa lub umowa spółki;"
+      },
+      {
+       "kind": "pkt",
+       "label": "5",
+       "text": "5) wpisu do rejestru."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "164",
+   "heading_path": [
+    "TYTUŁ I Przepisy ogólne",
+    "DZIAŁ I Przepisy wspólne"
+   ],
+   "page": 3,
+   "units": [
+    {
+     "marker": "§",
+     "label": "1",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 1. Zarząd zgłasza zawiązanie spółki do sądu rejestrowego właściwego ze względu na siedzibę spółki w celu wpisania spółki do rejestru. Wniosek o wpis spółki do rejestru podpisują wszyscy członkowie zarządu."
+      }
+     ]
+    },
+    {
+     "marker": "§",
+     "label": "2",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 2. Do zgłoszenia spółki do sądu rejestrowego w sprawach nieuregulowanych w ustawie stosuje się przepisy o Krajowym Rejestrze Sądowym."
+      }
+     ]
+    },
+    {
+     "marker": "§",
+     "label": "3",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 3. Sąd rejestrowy nie może odmówić wpisania spółki do rejestru z powodu drobnych uchybień, które nie naruszają interesu spółki oraz interesu publicznego, a nie mogą być usunięte bez poniesienia niewspółmiernie wysokich kosztów."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "165",
+   "heading_path": [
+    "TYTUŁ I Przepisy ogólne",
+    "DZIAŁ I Przepisy wspólne"
+   ],
+   "page": 3,
+   "units": [
+    {
+     "marker": null,
+     "label": null,
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "W przypadku stwierdzenia w zgłoszeniu braku usuwalnego sąd rejestrowy wyznaczy spółce w organizacji stosowny termin do jego usunięcia pod rygorem odmowy wpisu do rejestru."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "166",
+   "heading_path": [
+    "TYTUŁ I Przepisy ogólne",
+    "DZIAŁ I Przepisy wspólne"
+   ],
+   "page": 3,
+   "units": [
+    {
+     "marker": "§",
+     "label": "1",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 1. Zgłoszenie spółki z ograniczoną odpowiedzialnością do sądu rejestrowego powinno zawierać:"
+      },
+      {
+       "kind": "pkt",
+       "label": "1",
+       "text": "1) firmę, siedzibę i adres spółki;"
+      },
+      {
+       "kind": "pkt",
+       "label": "2",
+       "text": "2) przedmiot działalności spółki;"
+      },
+      {
+       "kind": "pkt",
+       "label": "3",
+       "text": "3) wysokość kapitału zakładowego;"
+      },
+      {
+       "kind": "pkt",
+       "label": "4",
+       "text": "4) określenie, czy wspólnik może mieć więcej niż jeden udział;"
+      },
+      {
+       "kind": "pkt",
+       "label": "5",
+       "text": "5) nazwiska, imiona i adresy albo adresy do doręczeń elektronicznych członków zarządu oraz sposób reprezentowania spółki;"
+      },
+      {
+       "kind": "pkt",
+       "label": "6",
+       "text": "6) nazwiska i imiona członków rady nadzorczej lub komisji rewizyjnej, jeżeli ustawa lub umowa spółki wymaga ustanowienia rady nadzorczej lub komisji rewizyjnej;"
+      },
+      {
+       "kind": "pkt",
+       "label": "7",
+       "text": "7) jeżeli wspólnicy wnoszą do spółki wkłady niepieniężne – zaznaczenie tej okoliczności;"
+      },
+      {
+       "kind": "pkt",
+       "label": "8",
+       "text": "8) czas trwania spółki, jeżeli jest oznaczony;"
+      },
+      {
+       "kind": "pkt",
+       "label": "9",
+       "text": "9) jeżeli umowa wskazuje pismo przeznaczone do ogłoszeń spółki – oznaczenie tego pisma."
+      }
+     ]
+    },
+    {
+     "marker": "§",
+     "label": "2",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 2. Zgłoszenie do sądu rejestrowego spółki jednoosobowej powinno również zawierać nazwisko i imię albo firmę (nazwę) i siedzibę oraz adres albo adres do doręczeń elektronicznych jedynego wspólnika, a także wzmiankę, że jest on jedynym wspólnikiem spółki."
+      }
+     ]
+    },
+    {
+     "marker": "§",
+     "label": "3",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 3. Przepis § 2 stosuje się odpowiednio w przypadku nabycia przez jednego wspólnika wszystkich udziałów po zarejestrowaniu spółki."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "295",
+   "heading_path": [
+    "TYTUŁ I Przepisy ogólne",
+    "DZIAŁ I Przepisy wspólne"
+   ],
+   "page": 4,
+   "units": [
+    {
+     "marker": "§",
+     "label": "1",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 1. Jeżeli spółka nie wytoczy powództwa o naprawienie wyrządzonej jej szkody w terminie roku od dnia ujawnienia czynu wyrządzającego szkodę, każdy wspólnik może wnieść pozew o naprawienie szkody wyrządzonej spółce."
+      }
+     ]
+    },
+    {
+     "marker": "§",
+     "label": "2",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 2. Na żądanie pozwanego, zgłoszone przy pierwszej czynności procesowej, sąd może nakazać złożenie kaucji na zabezpieczenie pokrycia szkody grożącej pozwanemu. Wysokość i rodzaj kaucji sąd określa według swojego uznania. W przypadku niezłożenia kaucji w wyznaczonym przez sąd terminie pozew zostaje odrzucony."
+      }
+     ]
+    },
+    {
+     "marker": "§",
+     "label": "3",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 3. Na kaucji służy pozwanemu pierwszeństwo przed wszystkimi wierzycielami powoda."
+      }
+     ]
+    },
+    {
+     "marker": "§",
+     "label": "4",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 4. Jeżeli powództwo okaże się nieuzasadnione, a powód, wnosząc je, działał w złej wierze lub dopuścił się rażącego niedbalstwa, obowiązany jest naprawić szkodę wyrządzoną pozwanemu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "296",
+   "heading_path": [
+    "TYTUŁ I Przepisy ogólne",
+    "DZIAŁ I Przepisy wspólne"
+   ],
+   "page": 4,
+   "units": [
+    {
+     "marker": null,
+     "label": null,
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "W przypadku wytoczenia powództwa przez wspólnika na podstawie art. 295 oraz w razie upadłości spółki, osoby obowiązane do naprawienia szkody nie mogą powoływać się na uchwałę wspólników udzielającą im absolutorium ani na dokonane przez spółkę zrzeczenie się roszczeń o odszkodowanie."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "297",
+   "heading_path": [
+    "TYTUŁ I Przepisy ogólne",
+    "DZIAŁ I Przepisy wspólne"
+   ],
+   "page": 4,
+   "units": [
+    {
+     "marker": null,
+     "label": null,
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "Roszczenie o naprawienie szkody przedawnia się z upływem trzech lat od dnia, w którym spółka dowiedziała się o szkodzie i o osobie obowiązanej do jej naprawienia. Jednakże w każdym przypadku roszczenie przedawnia się z upływem dziesięciu lat od dnia, w którym nastąpiło zdarzenie wyrządzające szkodę."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "298",
+   "heading_path": [
+    "TYTUŁ I Przepisy ogólne",
+    "DZIAŁ I Przepisy wspólne"
+   ],
+   "page": 4,
+   "units": [
+    {
+     "marker": null,
+     "label": null,
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "Powództwo o odszkodowanie przeciwko członkom organów spółki oraz likwidatorom wytacza się według miejsca siedziby spółki."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "299",
+   "heading_path": [
+    "TYTUŁ I Przepisy ogólne",
+    "DZIAŁ I Przepisy wspólne"
+   ],
+   "page": 4,
+   "units": [
+    {
+     "marker": "§",
+     "label": "1",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 1. Jeżeli egzekucja przeciwko spółce okaże się bezskuteczna, członkowie zarządu odpowiadają solidarnie za jej zobowiązania."
+      }
+     ]
+    },
+    {
+     "marker": "§",
+     "label": "2",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 2. Członek zarządu może się uwolnić od odpowiedzialności, o której mowa w § 1, jeżeli wykaże, że we właściwym czasie zgłoszono wniosek o ogłoszenie upadłości lub w tym samym czasie wydano postanowienie o otwarciu postępowania restrukturyzacyjnego albo o zatwierdzeniu układu w postępowaniu w przedmiocie zatwierdzenia układu, albo że niezgłoszenie wniosku o ogłoszenie upadłości nastąpiło nie z jego winy, albo że pomimo niezgłoszenia wniosku o ogłoszenie upadłości oraz niewydania postanowienia o otwarciu postępowania restrukturyzacyjnego albo niezatwierdzenia układu w postępowaniu w przedmiocie zatwierdzenia układu wierzyciel nie poniósł szkody."
+      }
+     ]
+    },
+    {
+     "marker": "§",
+     "label": "3",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 3. Przepisy § 1 i § 2 nie naruszają przepisów ustanawiających dalej idącą odpowiedzialność członków zarządu."
+      }
+     ]
+    },
+    {
+     "marker": "§",
+     "label": "4",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 4. Osoby, o których mowa w § 1, nie ponoszą odpowiedzialności za niezłożenie wniosku o ogłoszenie upadłości w czasie, gdy prowadzona jest egzekucja przez zarząd przymusowy albo przez sprzedaż przedsiębiorstwa, na podstawie przepisów Kodeksu postępowania cywilnego, jeżeli obowiązek złożenia wniosku o ogłoszenie upadłości powstał w czasie prowadzenia egzekucji."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "299^1",
+   "heading_path": [
+    "TYTUŁ I Przepisy ogólne",
+    "DZIAŁ I Przepisy wspólne"
+   ],
+   "page": 4,
+   "units": [
+    {
+     "marker": null,
+     "label": null,
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "Do likwidatorów spółki z ograniczoną odpowiedzialnością, z wyjątkiem likwidatorów ustanowionych przez sąd, przepis art. 299 stosuje się odpowiednio."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "300",
+   "heading_path": [
+    "TYTUŁ I Przepisy ogólne",
+    "DZIAŁ I Przepisy wspólne"
+   ],
+   "page": 4,
+   "units": [
+    {
+     "marker": null,
+     "label": null,
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "Przepisy art. 291–299 nie naruszają praw wspólników oraz osób trzecich do dochodzenia naprawienia szkody na zasadach ogólnych."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "300^1",
+   "heading_path": [
+    "TYTUŁ I Przepisy ogólne",
+    "DZIAŁ IA Prosta spółka akcyjna",
+    "Rozdział 1 Powstanie spółki"
+   ],
+   "page": 4,
+   "units": [
+    {
+     "marker": "§",
+     "label": "1",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 1. Prosta spółka akcyjna może być utworzona przez jedną albo więcej osób w każdym celu prawnie dopuszczalnym, chyba że ustawa stanowi inaczej."
+      }
+     ]
+    },
+    {
+     "marker": "§",
+     "label": "2",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 2. Spółka nie może być zawiązana wyłącznie przez jednoosobową spółkę z ograniczoną odpowiedzialnością."
+      }
+     ]
+    },
+    {
+     "marker": "§",
+     "label": "3",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 3. Akcjonariusze są zobowiązani jedynie do świadczeń określonych w umowie spółki."
+      }
+     ]
+    },
+    {
+     "marker": "§",
+     "label": "4",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 4. Akcjonariusze nie odpowiadają za zobowiązania spółki."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "300^2",
+   "heading_path": [
+    "TYTUŁ I Przepisy ogólne",
+    "DZIAŁ IA Prosta spółka akcyjna",
+    "Rozdział 1 Powstanie spółki"
+   ],
+   "page": 5,
+   "units": [
+    {
+     "marker": "§",
+     "label": "1",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 1. Akcje są obejmowane w zamian za wkłady pieniężne lub niepieniężne."
+      }
+     ]
+    },
+    {
+     "marker": "§",
+     "label": "2",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 2. Wkładem niepieniężnym na pokrycie akcji może być wszelki wkład mający wartość majątkową, w szczególności świadczenie pracy lub usług."
+      }
+     ]
+    },
+    {
+     "marker": "§",
+     "label": "3",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 3. Akcje nie posiadają wartości nominalnej, nie stanowią części kapitału akcyjnego i są niepodzielne."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "300^3",
+   "heading_path": [
+    "TYTUŁ I Przepisy ogólne",
+    "DZIAŁ IA Prosta spółka akcyjna",
+    "Rozdział 1 Powstanie spółki"
+   ],
+   "page": 5,
+   "units": [
+    {
+     "marker": "§",
+     "label": "1",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 1. W spółce tworzy się wyrażony w złotych kapitał akcyjny, na który przeznacza się wniesione wkłady pieniężne oraz niepieniężne, z uwzględnieniem art. 14 § 1. Kapitał akcyjny powinien wynosić co najmniej 1 złoty."
+      }
+     ]
+    },
+    {
+     "marker": "§",
+     "label": "2",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 2. Wysokość kapitału akcyjnego nie jest określana w umowie spółki. Do zmian wysokości kapitału akcyjnego nie stosuje się przepisów o zmianie umowy spółki."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "300^4",
+   "heading_path": [
+    "TYTUŁ I Przepisy ogólne",
+    "DZIAŁ IA Prosta spółka akcyjna",
+    "Rozdział 1 Powstanie spółki"
+   ],
+   "page": 5,
+   "units": [
+    {
+     "marker": null,
+     "label": null,
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "Do powstania spółki wymaga się:"
+      },
+      {
+       "kind": "pkt",
+       "label": "1",
+       "text": "1) zawarcia umowy spółki;"
+      },
+      {
+       "kind": "pkt",
+       "label": "2",
+       "text": "2) ustanowienia organów spółki wymaganych przez ustawę lub umowę spółki;"
+      },
+      {
+       "kind": "pkt",
+       "label": "3",
+       "text": "3) wniesienia przez akcjonariuszy wkładów na pokrycie kapitału akcyjnego co najmniej w kwocie, o której mowa w art. 300^3 § 1;"
+      },
+      {
+       "kind": "pkt",
+       "label": "4",
+       "text": "4) wpisu do rejestru."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "300^5",
+   "heading_path": [
+    "TYTUŁ I Przepisy ogólne",
+    "DZIAŁ IA Prosta spółka akcyjna",
+    "Rozdział 1 Powstanie spółki"
+   ],
+   "page": 5,
+   "units": [
+    {
+     "marker": "§",
+     "label": "1",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 1. Umowa prostej spółki akcyjnej powinna określać:"
+      },
+      {
+       "kind": "pkt",
+       "label": "1",
+       "text": "1) firmę i siedzibę spółki;"
+      },
+      {
+       "kind": "pkt",
+       "label": "2",
+       "text": "2) przedmiot działalności spółki;"
+      },
+      {
+       "kind": "pkt",
+       "label": "3",
+       "text": "3) liczbę, serie i numery akcji, związane z nimi uprzywilejowanie, akcjonariuszy obejmujących poszczególne akcje oraz cenę emisyjną akcji;"
+      },
+      {
+       "kind": "pkt",
+       "label": "4",
+       "text": "4) jeżeli akcjonariusze wnoszą wkłady niepieniężne – przedmiot tych wkładów, serie i numery akcji obejmowanych za wkłady niepieniężne oraz akcjonariuszy, którzy obejmują te akcje;"
+      },
+      {
+       "kind": "pkt",
+       "label": "5",
+       "text": "5) jeżeli przedmiotem wkładu niepieniężnego jest świadczenie pracy lub usług – także rodzaj i czas świadczenia pracy lub usług;"
+      },
+      {
+       "kind": "pkt",
+       "label": "6",
+       "text": "6) organy spółki;"
+      },
+      {
+       "kind": "pkt",
+       "label": "7",
+       "text": "7) liczbę członków zarządu i rady nadzorczej, jeżeli została ustanowiona, albo co najmniej minimalną i maksymalną liczbę członków tych organów;"
+      },
+      {
+       "kind": "pkt",
+       "label": "8",
+       "text": "8) czas trwania spółki, jeżeli jest oznaczony."
+      }
+     ]
+    },
+    {
+     "marker": "§",
+     "label": "2",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 2. Umowa prostej spółki akcyjnej może określać terminy wniesienia wkładów albo zawierać upoważnienie do ich określenia w uchwale akcjonariuszy. W przeciwnym razie terminy wniesienia wkładów określa zarząd."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "300^6",
+   "heading_path": [
+    "TYTUŁ I Przepisy ogólne",
+    "DZIAŁ IA Prosta spółka akcyjna",
+    "Rozdział 1 Powstanie spółki"
+   ],
+   "page": 5,
+   "units": [
+    {
+     "marker": null,
+     "label": null,
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "Umowa prostej spółki akcyjnej powinna być zawarta w formie aktu notarialnego."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "300^7",
+   "heading_path": [
+    "TYTUŁ I Przepisy ogólne",
+    "DZIAŁ IA Prosta spółka akcyjna",
+    "Rozdział 1 Powstanie spółki"
+   ],
+   "page": 5,
+   "units": [
+    {
+     "marker": "§",
+     "label": "1",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 1. Umowa prostej spółki akcyjnej może być zawarta również przy wykorzystaniu wzorca umowy."
+      }
+     ]
+    },
+    {
+     "marker": "§",
+     "label": "2",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 2. Zawarcie umowy prostej spółki akcyjnej przy wykorzystaniu wzorca umowy wymaga wypełnienia formularza umowy udostępnionego w systemie teleinformatycznym i opatrzenia umowy kwalifikowanym podpisem elektronicznym, podpisem zaufanym albo podpisem osobistym."
+      }
+     ]
+    },
+    {
+     "marker": "§",
+     "label": "3",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 3. Umowa prostej spółki akcyjnej jest zawarta po wprowadzeniu do systemu teleinformatycznego wszystkich danych koniecznych do jej zawarcia i z chwilą opatrzenia ich podpisem elektronicznym."
+      }
+     ]
+    },
+    {
+     "marker": "§",
+     "label": "4",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 4. W przypadku spółki, której umowę zawarto przy wykorzystaniu wzorca umowy, na pokrycie akcji pierwszej emisji wnosi się wyłącznie wkłady pieniężne."
+      }
+     ]
+    },
+    {
+     "marker": "§",
+     "label": "5",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 5. Minister Sprawiedliwości określi, w drodze rozporządzenia, wzorzec umowy prostej spółki akcyjnej, a także wzorce uchwał i innych czynności wykonywanych w systemie teleinformatycznym, mając na względzie potrzebę ułatwienia zakładania spółek, zapewnienia sprawności postępowania przy ich zakładaniu oraz sprawności postępowania sądowego w przedmiocie ich rejestracji, wdrożenia ułatwień w ich funkcjonowaniu, a także konieczność zapewnienia bezpieczeństwa i pewności obrotu gospodarczego."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "300^8",
+   "heading_path": [
+    "TYTUŁ I Przepisy ogólne",
+    "DZIAŁ IA Prosta spółka akcyjna",
+    "Rozdział 1 Powstanie spółki"
+   ],
+   "page": 5,
+   "units": [
+    {
+     "marker": "§",
+     "label": "1",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 1. Firma spółki może być obrana dowolnie; powinna jednak zawierać dodatkowe oznaczenie „prosta spółka akcyjna”."
+      }
+     ]
+    },
+    {
+     "marker": "§",
+     "label": "2",
+     "blocks": [
+      {
+       "kind": "text",
+       "label": null,
+       "text": "§ 2. Dopuszczalne jest używanie w obrocie skrótu „P.S.A.”."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "chunks": [
+  {
+   "unit_path": "art. 1",
+   "paths": [
+    "art. 1",
+    "art. 1 § 1",
+    "art. 1 § 2"
+   ],
+   "text": "Art. 1.\n§ 1. Ustawa reguluje tworzenie, organizację, funkcjonowanie, rozwiązywanie, łączenie, podział i przekształcanie spółek handlowych.\n§ 2. Spółkami handlowymi są: spółka jawna, spółka partnerska, spółka komandytowa, spółka komandytowo-akcyjna, spółka z ograniczoną odpowiedzialnością, prosta spółka akcyjna i spółka akcyjna."
+  },
+  {
+   "unit_path": "art. 2",
+   "paths": [
+    "art. 2"
+   ],
+   "text": "Art. 2.\nW sprawach określonych w art. 1 § 1 nieuregulowanych w ustawie stosuje się przepisy Kodeksu cywilnego. Jeżeli wymaga tego właściwość (natura) stosunku prawnego spółki handlowej, przepisy Kodeksu cywilnego stosuje się odpowiednio."
+  },
+  {
+   "unit_path": "art. 3",
+   "paths": [
+    "art. 3"
+   ],
+   "text": "Art. 3.\nPrzez umowę spółki handlowej wspólnicy albo akcjonariusze zobowiązują się dążyć do osiągnięcia wspólnego celu przez wniesienie wkładów oraz, jeżeli umowa albo statut spółki tak stanowi, przez współdziałanie w inny określony sposób."
+  },
+  {
+   "unit_path": "art. 4",
+   "paths": [
+    "art. 4",
+    "art. 4 § 1",
+    "art. 4 § 1 pkt 1",
+    "art. 4 § 1 pkt 2",
+    "art. 4 § 1 pkt 3",
+    "art. 4 § 3",
+    "art. 4 § 4"
+   ],
+   "text": "Art. 4.\n§ 1. Użyte w ustawie określenia oznaczają:\n1) spółka osobowa – spółkę jawną, spółkę partnerską, spółkę komandytową i spółkę komandytowo-akcyjną;\n2) spółka kapitałowa – spółkę z ograniczoną odpowiedzialnością, prostą spółkę akcyjną i spółkę akcyjną;\n3) spółka jednoosobowa – spółkę kapitałową, której wszystkie udziały albo akcje należą do jednego wspólnika albo akcjonariusza;\n§ 3. Odpowiedzialność osób, o których mowa w art. 13 § 1, ustaje wobec spółki z chwilą zatwierdzenia ich czynności przez zgromadzenie wspólników.\n§ 4. Zmiana umowy spółki z ograniczoną odpowiedzialnością w organizacji wymaga zawarcia umowy przez wspólników. Przepisu nie stosuje się do umowy spółki z ograniczoną odpowiedzialnością zawartej zgodnie z art. 157^1."
+  },
+  {
+   "unit_path": "art. 161^1",
+   "paths": [
+    "art. 161^1"
+   ],
+   "text": "Art. 161^1.\nSpółka w organizacji umożliwia rozliczenie z tytułu wpłaty na poczet udziałów przez wykonanie transakcji płatniczej z wykorzystaniem połączenia z siecią Internet na rachunek płatniczy prowadzony przez bank, świadczący usługi na terytorium Unii Europejskiej lub państwa – strony umowy o Europejskim Obszarze Gospodarczym, oraz przedstawienie dowodu takiej transakcji z wykorzystaniem połączenia z siecią Internet."
+  },
+  {
+   "unit_path": "art. 162",
+   "paths": [
+    "art. 162"
+   ],
+   "text": "Art. 162.\nW spółce jednoosobowej w organizacji jedyny wspólnik nie ma prawa reprezentowania spółki. Nie dotyczy to zgłoszenia spółki do sądu rejestrowego."
+  },
+  {
+   "unit_path": "art. 163",
+   "paths": [
+    "art. 163",
+    "art. 163 pkt 1",
+    "art. 163 pkt 2",
+    "art. 163 pkt 3",
+    "art. 163 pkt 4",
+    "art. 163 pkt 5"
+   ],
+   "text": "Art. 163.\nDo powstania spółki z ograniczoną odpowiedzialnością wymaga się:\n1) zawarcia umowy spółki;\n2) wniesienia przez wspólników wkładów na pokrycie całego kapitału zakładowego, a w razie objęcia udziału za cenę wyższą od wartości nominalnej, także wniesienia nadwyżki, z uwzględnieniem art. 158 § 1^1;\n3) powołania zarządu;\n4) ustanowienia rady nadzorczej lub komisji rewizyjnej, jeżeli wymaga tego ustawa lub umowa spółki;\n5) wpisu do rejestru."
+  },
+  {
+   "unit_path": "art. 164",
+   "paths": [
+    "art. 164",
+    "art. 164 § 1",
+    "art. 164 § 2",
+    "art. 164 § 3"
+   ],
+   "text": "Art. 164.\n§ 1. Zarząd zgłasza zawiązanie spółki do sądu rejestrowego właściwego ze względu na siedzibę spółki w celu wpisania spółki do rejestru. Wniosek o wpis spółki do rejestru podpisują wszyscy członkowie zarządu.\n§ 2. Do zgłoszenia spółki do sądu rejestrowego w sprawach nieuregulowanych w ustawie stosuje się przepisy o Krajowym Rejestrze Sądowym.\n§ 3. Sąd rejestrowy nie może odmówić wpisania spółki do rejestru z powodu drobnych uchybień, które nie naruszają interesu spółki oraz interesu publicznego, a nie mogą być usunięte bez poniesienia niewspółmiernie wysokich kosztów."
+  },
+  {
+   "unit_path": "art. 165",
+   "paths": [
+    "art. 165"
+   ],
+   "text": "Art. 165.\nW przypadku stwierdzenia w zgłoszeniu braku usuwalnego sąd rejestrowy wyznaczy spółce w organizacji stosowny termin do jego usunięcia pod rygorem odmowy wpisu do rejestru."
+  },
+  {
+   "unit_path": "art. 166",
+   "paths": [
+    "art. 166",
+    "art. 166 § 1",
+    "art. 166 § 1 pkt 1",
+    "art. 166 § 1 pkt 2",
+    "art. 166 § 1 pkt 3",
+    "art. 166 § 1 pkt 4",
+    "art. 166 § 1 pkt 5",
+    "art. 166 § 1 pkt 6",
+    "art. 166 § 1 pkt 7",
+    "art. 166 § 1 pkt 8",
+    "art. 166 § 1 pkt 9",
+    "art. 166 § 2",
+    "art. 166 § 3"
+   ],
+   "text": "Art. 166.\n§ 1. Zgłoszenie spółki z ograniczoną odpowiedzialnością do sądu rejestrowego powinno zawierać:\n1) firmę, siedzibę i adres spółki;\n2) przedmiot działalności spółki;\n3) wysokość kapitału zakładowego;\n4) określenie, czy wspólnik może mieć więcej niż jeden udział;\n5) nazwiska, imiona i adresy albo adresy do doręczeń elektronicznych członków zarządu oraz sposób reprezentowania spółki;\n6) nazwiska i imiona członków rady nadzorczej lub komisji rewizyjnej, jeżeli ustawa lub umowa spółki wymaga ustanowienia rady nadzorczej lub komisji rewizyjnej;\n7) jeżeli wspólnicy wnoszą do spółki wkłady niepieniężne – zaznaczenie tej okoliczności;\n8) czas trwania spółki, jeżeli jest oznaczony;\n9) jeżeli umowa wskazuje pismo przeznaczone do ogłoszeń spółki – oznaczenie tego pisma.\n§ 2. Zgłoszenie do sądu rejestrowego spółki jednoosobowej powinno również zawierać nazwisko i imię albo firmę (nazwę) i siedzibę oraz adres albo adres do doręczeń elektronicznych jedynego wspólnika, a także wzmiankę, że jest on jedynym wspólnikiem spółki.\n§ 3. Przepis § 2 stosuje się odpowiednio w przypadku nabycia przez jednego wspólnika wszystkich udziałów po zarejestrowaniu spółki."
+  },
+  {
+   "unit_path": "art. 295",
+   "paths": [
+    "art. 295",
+    "art. 295 § 1",
+    "art. 295 § 2",
+    "art. 295 § 3",
+    "art. 295 § 4"
+   ],
+   "text": "Art. 295.\n§ 1. Jeżeli spółka nie wytoczy powództwa o naprawienie wyrządzonej jej szkody w terminie roku od dnia ujawnienia czynu wyrządzającego szkodę, każdy wspólnik może wnieść pozew o naprawienie szkody wyrządzonej spółce.\n§ 2. Na żądanie pozwanego, zgłoszone przy pierwszej czynności procesowej, sąd może nakazać złożenie kaucji na zabezpieczenie pokrycia szkody grożącej pozwanemu. Wysokość i rodzaj kaucji sąd określa według swojego uznania. W przypadku niezłożenia kaucji w wyznaczonym przez sąd terminie pozew zostaje odrzucony.\n§ 3. Na kaucji służy pozwanemu pierwszeństwo przed wszystkimi wierzycielami powoda.\n§ 4. Jeżeli powództwo okaże się nieuzasadnione, a powód, wnosząc je, działał w złej wierze lub dopuścił się rażącego niedbalstwa, obowiązany jest naprawić szkodę wyrządzoną pozwanemu."
+  },
+  {
+   "unit_path": "art. 296",
+   "paths": [
+    "art. 296"
+   ],
+   "text": "Art. 296.\nW przypadku wytoczenia powództwa przez wspólnika na podstawie art. 295 oraz w razie upadłości spółki, osoby obowiązane do naprawienia szkody nie mogą powoływać się na uchwałę wspólników udzielającą im absolutorium ani na dokonane przez spółkę zrzeczenie się roszczeń o odszkodowanie."
+  },
+  {
+   "unit_path": "art. 297",
+   "paths": [
+    "art. 297"
+   ],
+   "text": "Art. 297.\nRoszczenie o naprawienie szkody przedawnia się z upływem trzech lat od dnia, w którym spółka dowiedziała się o szkodzie i o osobie obowiązanej do jej naprawienia. Jednakże w każdym przypadku roszczenie przedawnia się z upływem dziesięciu lat od dnia, w którym nastąpiło zdarzenie wyrządzające szkodę."
+  },
+  {
+   "unit_path": "art. 298",
+   "paths": [
+    "art. 298"
+   ],
+   "text": "Art. 298.\nPowództwo o odszkodowanie przeciwko członkom organów spółki oraz likwidatorom wytacza się według miejsca siedziby spółki."
+  },
+  {
+   "unit_path": "art. 299",
+   "paths": [
+    "art. 299",
+    "art. 299 § 1",
+    "art. 299 § 2",
+    "art. 299 § 3",
+    "art. 299 § 4"
+   ],
+   "text": "Art. 299.\n§ 1. Jeżeli egzekucja przeciwko spółce okaże się bezskuteczna, członkowie zarządu odpowiadają solidarnie za jej zobowiązania.\n§ 2. Członek zarządu może się uwolnić od odpowiedzialności, o której mowa w § 1, jeżeli wykaże, że we właściwym czasie zgłoszono wniosek o ogłoszenie upadłości lub w tym samym czasie wydano postanowienie o otwarciu postępowania restrukturyzacyjnego albo o zatwierdzeniu układu w postępowaniu w przedmiocie zatwierdzenia układu, albo że niezgłoszenie wniosku o ogłoszenie upadłości nastąpiło nie z jego winy, albo że pomimo niezgłoszenia wniosku o ogłoszenie upadłości oraz niewydania postanowienia o otwarciu postępowania restrukturyzacyjnego albo niezatwierdzenia układu w postępowaniu w przedmiocie zatwierdzenia układu wierzyciel nie poniósł szkody.\n§ 3. Przepisy § 1 i § 2 nie naruszają przepisów ustanawiających dalej idącą odpowiedzialność członków zarządu.\n§ 4. Osoby, o których mowa w § 1, nie ponoszą odpowiedzialności za niezłożenie wniosku o ogłoszenie upadłości w czasie, gdy prowadzona jest egzekucja przez zarząd przymusowy albo przez sprzedaż przedsiębiorstwa, na podstawie przepisów Kodeksu postępowania cywilnego, jeżeli obowiązek złożenia wniosku o ogłoszenie upadłości powstał w czasie prowadzenia egzekucji."
+  },
+  {
+   "unit_path": "art. 299^1",
+   "paths": [
+    "art. 299^1"
+   ],
+   "text": "Art. 299^1.\nDo likwidatorów spółki z ograniczoną odpowiedzialnością, z wyjątkiem likwidatorów ustanowionych przez sąd, przepis art. 299 stosuje się odpowiednio."
+  },
+  {
+   "unit_path": "art. 300",
+   "paths": [
+    "art. 300"
+   ],
+   "text": "Art. 300.\nPrzepisy art. 291–299 nie naruszają praw wspólników oraz osób trzecich do dochodzenia naprawienia szkody na zasadach ogólnych."
+  },
+  {
+   "unit_path": "art. 300^1",
+   "paths": [
+    "art. 300^1",
+    "art. 300^1 § 1",
+    "art. 300^1 § 2",
+    "art. 300^1 § 3",
+    "art. 300^1 § 4"
+   ],
+   "text": "Art. 300^1.\n§ 1. Prosta spółka akcyjna może być utworzona przez jedną albo więcej osób w każdym celu prawnie dopuszczalnym, chyba że ustawa stanowi inaczej.\n§ 2. Spółka nie może być zawiązana wyłącznie przez jednoosobową spółkę z ograniczoną odpowiedzialnością.\n§ 3. Akcjonariusze są zobowiązani jedynie do świadczeń określonych w umowie spółki.\n§ 4. Akcjonariusze nie odpowiadają za zobowiązania spółki."
+  },
+  {
+   "unit_path": "art. 300^2",
+   "paths": [
+    "art. 300^2",
+    "art. 300^2 § 1",
+    "art. 300^2 § 2",
+    "art. 300^2 § 3"
+   ],
+   "text": "Art. 300^2.\n§ 1. Akcje są obejmowane w zamian za wkłady pieniężne lub niepieniężne.\n§ 2. Wkładem niepieniężnym na pokrycie akcji może być wszelki wkład mający wartość majątkową, w szczególności świadczenie pracy lub usług.\n§ 3. Akcje nie posiadają wartości nominalnej, nie stanowią części kapitału akcyjnego i są niepodzielne."
+  },
+  {
+   "unit_path": "art. 300^3",
+   "paths": [
+    "art. 300^3",
+    "art. 300^3 § 1",
+    "art. 300^3 § 2"
+   ],
+   "text": "Art. 300^3.\n§ 1. W spółce tworzy się wyrażony w złotych kapitał akcyjny, na który przeznacza się wniesione wkłady pieniężne oraz niepieniężne, z uwzględnieniem art. 14 § 1. Kapitał akcyjny powinien wynosić co najmniej 1 złoty.\n§ 2. Wysokość kapitału akcyjnego nie jest określana w umowie spółki. Do zmian wysokości kapitału akcyjnego nie stosuje się przepisów o zmianie umowy spółki."
+  },
+  {
+   "unit_path": "art. 300^4",
+   "paths": [
+    "art. 300^4",
+    "art. 300^4 pkt 1",
+    "art. 300^4 pkt 2",
+    "art. 300^4 pkt 3",
+    "art. 300^4 pkt 4"
+   ],
+   "text": "Art. 300^4.\nDo powstania spółki wymaga się:\n1) zawarcia umowy spółki;\n2) ustanowienia organów spółki wymaganych przez ustawę lub umowę spółki;\n3) wniesienia przez akcjonariuszy wkładów na pokrycie kapitału akcyjnego co najmniej w kwocie, o której mowa w art. 300^3 § 1;\n4) wpisu do rejestru."
+  },
+  {
+   "unit_path": "art. 300^5",
+   "paths": [
+    "art. 300^5",
+    "art. 300^5 § 1",
+    "art. 300^5 § 1 pkt 1",
+    "art. 300^5 § 1 pkt 2",
+    "art. 300^5 § 1 pkt 3",
+    "art. 300^5 § 1 pkt 4",
+    "art. 300^5 § 1 pkt 5",
+    "art. 300^5 § 1 pkt 6",
+    "art. 300^5 § 1 pkt 7",
+    "art. 300^5 § 1 pkt 8",
+    "art. 300^5 § 2"
+   ],
+   "text": "Art. 300^5.\n§ 1. Umowa prostej spółki akcyjnej powinna określać:\n1) firmę i siedzibę spółki;\n2) przedmiot działalności spółki;\n3) liczbę, serie i numery akcji, związane z nimi uprzywilejowanie, akcjonariuszy obejmujących poszczególne akcje oraz cenę emisyjną akcji;\n4) jeżeli akcjonariusze wnoszą wkłady niepieniężne – przedmiot tych wkładów, serie i numery akcji obejmowanych za wkłady niepieniężne oraz akcjonariuszy, którzy obejmują te akcje;\n5) jeżeli przedmiotem wkładu niepieniężnego jest świadczenie pracy lub usług – także rodzaj i czas świadczenia pracy lub usług;\n6) organy spółki;\n7) liczbę członków zarządu i rady nadzorczej, jeżeli została ustanowiona, albo co najmniej minimalną i maksymalną liczbę członków tych organów;\n8) czas trwania spółki, jeżeli jest oznaczony.\n§ 2. Umowa prostej spółki akcyjnej może określać terminy wniesienia wkładów albo zawierać upoważnienie do ich określenia w uchwale akcjonariuszy. W przeciwnym razie terminy wniesienia wkładów określa zarząd."
+  },
+  {
+   "unit_path": "art. 300^6",
+   "paths": [
+    "art. 300^6"
+   ],
+   "text": "Art. 300^6.\nUmowa prostej spółki akcyjnej powinna być zawarta w formie aktu notarialnego."
+  },
+  {
+   "unit_path": "art. 300^7",
+   "paths": [
+    "art. 300^7",
+    "art. 300^7 § 1",
+    "art. 300^7 § 2",
+    "art. 300^7 § 3",
+    "art. 300^7 § 4",
+    "art. 300^7 § 5"
+   ],
+   "text": "Art. 300^7.\n§ 1. Umowa prostej spółki akcyjnej może być zawarta również przy wykorzystaniu wzorca umowy.\n§ 2. Zawarcie umowy prostej spółki akcyjnej przy wykorzystaniu wzorca umowy wymaga wypełnienia formularza umowy udostępnionego w systemie teleinformatycznym i opatrzenia umowy kwalifikowanym podpisem elektronicznym, podpisem zaufanym albo podpisem osobistym.\n§ 3. Umowa prostej spółki akcyjnej jest zawarta po wprowadzeniu do systemu teleinformatycznego wszystkich danych koniecznych do jej zawarcia i z chwilą opatrzenia ich podpisem elektronicznym.\n§ 4. W przypadku spółki, której umowę zawarto przy wykorzystaniu wzorca umowy, na pokrycie akcji pierwszej emisji wnosi się wyłącznie wkłady pieniężne.\n§ 5. Minister Sprawiedliwości określi, w drodze rozporządzenia, wzorzec umowy prostej spółki akcyjnej, a także wzorce uchwał i innych czynności wykonywanych w systemie teleinformatycznym, mając na względzie potrzebę ułatwienia zakładania spółek, zapewnienia sprawności postępowania przy ich zakładaniu oraz sprawności postępowania sądowego w przedmiocie ich rejestracji, wdrożenia ułatwień w ich funkcjonowaniu, a także konieczność zapewnienia bezpieczeństwa i pewności obrotu gospodarczego."
+  },
+  {
+   "unit_path": "art. 300^8",
+   "paths": [
+    "art. 300^8",
+    "art. 300^8 § 1",
+    "art. 300^8 § 2"
+   ],
+   "text": "Art. 300^8.\n§ 1. Firma spółki może być obrana dowolnie; powinna jednak zawierać dodatkowe oznaczenie „prosta spółka akcyjna”.\n§ 2. Dopuszczalne jest używanie w obrocie skrótu „P.S.A.”."
+  }
+ ]
+}

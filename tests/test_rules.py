@@ -134,14 +134,14 @@ def write_card(tmp_path: Path, name: str, **overrides: object) -> None:
 def test_loader_rejects_bad_cards(tmp_path: Path, overrides: dict, message: str) -> None:
     write_card(tmp_path, "bad", **overrides)
     with pytest.raises(ValueError, match=message):
-        load_catalog(tmp_path, aliases={"vat": {}})
+        load_catalog(tmp_path, acts={"vat"})
 
 
 def test_loader_rejects_duplicate_ids(tmp_path: Path) -> None:
     for name in ("a", "b"):
         write_card(tmp_path, name, applies_when={"fact": "city", "eq": "Kraków"})
     with pytest.raises(ValueError, match="duplicate card id"):
-        load_catalog(tmp_path, aliases={"vat": {}})
+        load_catalog(tmp_path, acts={"vat"})
 
 
 # --- The real catalog against the eval cases ----------------------------------

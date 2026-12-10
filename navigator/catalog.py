@@ -6,6 +6,7 @@ unknown facts, impossible values, unknown acts and duplicate ids fail here,
 not in the middle of a run.
 """
 
+from collections.abc import Collection
 from datetime import date
 from pathlib import Path
 from typing import Any, Literal
@@ -76,7 +77,7 @@ for _model in (AllOf, AnyOf, NotOf):
 
 class LegalBasis(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    act: str = Field(description="Short name from data/pl/aliases.yaml, e.g. vat")
+    act: str = Field(description="Source id from data/pl/sources/, e.g. vat")
     unit: str = Field(description="Unit path as in the corpus, e.g. 'art. 96 ust. 1'")
 
 
@@ -102,17 +103,16 @@ class ObligationCard(BaseModel):
         return self
 
 
-def load_aliases(path: Path = DATA_DIR / "aliases.yaml") -> dict[str, dict[str, Any]]:
-    return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+def load_catalog(directory: Path = DATA_DIR / "catalog", acts: Collection[str] | None = None) -> list[ObligationCard]:
+    """Load and validate every card. Raises ValueError naming the file at fault.
 
-
-def load_catalog(
-    directory: Path = DATA_DIR / "catalog", aliases: dict[str, Any] | None = None
-) -> list[ObligationCard]:
-    """Load and validate every card. Raises ValueError naming the file at fault."""
+    `acts` are the valid `legal_basis.act` values; by default the ids of the
+    source manifests in data/pl/sources/.
+    """
+    from navigator.ingest.sources import load_sources
     from navigator.rules import check_condition  # rules imports this module
 
-    aliases = load_aliases() if aliases is None else aliases
+    acts = set(load_sources()) if acts is None else set(acts)
     cards: list[ObligationCard] = []
     seen: dict[str, Path] = {}
     for path in sorted(directory.glob("*.yaml")):
@@ -120,8 +120,8 @@ def load_catalog(
             card = ObligationCard.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
             check_condition(card.applies_when)
             for basis in card.legal_basis:
-                if basis.act not in aliases:
-                    raise ValueError(f"unknown act {basis.act!r}; add it to aliases.yaml")
+                if basis.act not in acts:
+                    raise ValueError(f"unknown act {basis.act!r}; add a manifest to data/pl/sources/")
         except ValueError as exc:  # pydantic's ValidationError is a ValueError
             raise ValueError(f"{path.name}: {exc}") from exc
         if card.id in seen:

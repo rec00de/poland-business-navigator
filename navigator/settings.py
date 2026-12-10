@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     corpus_db: Path = Field(default=Path("corpus.sqlite"), validation_alias="NAVIGATOR_CORPUS_DB")
     runs_db: Path = Field(default=Path("runs.sqlite"), validation_alias="NAVIGATOR_RUNS_DB")
     runs_dir: Path = Field(default=Path("runs"), validation_alias="NAVIGATOR_RUNS_DIR")
+    raw_dir: Path = Field(default=Path("data/raw"), validation_alias="NAVIGATOR_RAW_DIR")  # downloaded PDFs
 
     def require_api_key(self) -> str:
         """Return the OpenRouter key or fail with a clear message."""

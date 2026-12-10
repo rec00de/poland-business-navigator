@@ -1,0 +1,6 @@
+# Source manifest: Ustawa z dnia 11 marca 2004 r. o podatku od towarów i usług
+id: vat
+kind: statute
+authority_rank: 1  # 1 statute, 2 regulation, 3 guidance, 4 interpretation
+title: Ustawa z dnia 11 marca 2004 r. o podatku od towarów i usług
+eli: DU/2004/535  # original act; ingest resolves its latest consolidated text (tekst jednolity)
