@@ -151,7 +151,7 @@ EXPECTED = {
     "pl.zus.foreign_employer_registration": [A, N, N, A, N, N, A, N],
     "pl.ceidg.registration":                [N, A, M, N, A, N, N, N],
     "pl.ceidg.foreigner_eligibility":       [N, N, M, N, A, N, N, N],
-    "pl.vat.registration_or_exemption":     [N, A, M, N, A, N, N, N],
+    "pl.vat.registration_or_exemption":     [M, A, M, A, A, M, M, A],
     "pl.krs.sp_zoo_registration":           [M, N, M, A, N, M, M, A],
     "pl.cit.permanent_establishment_risk":  [A, N, N, A, N, A, A, N],
 }  # fmt: skip

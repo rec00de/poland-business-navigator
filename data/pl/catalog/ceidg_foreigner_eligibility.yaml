@@ -3,7 +3,8 @@ id: pl.ceidg.foreigner_eligibility
 title: Check eligibility of a non-EU citizen to run a sole proprietorship
 section: registration
 scenarios: [it_services]
-status: draft
+status: reviewed
+reviewed_on: 2026-12-12
 applies_when:
   all:
     - fact: applicant_type
@@ -15,5 +16,17 @@ applies_when:
 legal_basis:
   - act: przedsiebiorcy_zagraniczni
     unit: art. 4 ust. 2
+  - act: przedsiebiorcy_zagraniczni
+    unit: art. 4 ust. 3
+  - act: przedsiebiorcy_zagraniczni
+    unit: art. 4 ust. 9
 authority: Minister właściwy do spraw gospodarki (CEIDG)
 flags: [always_review]
+notes: >
+  Non-EU citizens may register in CEIDG only on the bases listed in art. 4 ust. 2
+  (e.g. permanent residence, EU long-term resident, some temporary residence
+  permits, refugee status, temporary protection, Karta Polaka). Not every
+  temporary permit qualifies, so residence_basis alone does not decide it.
+  Anyone else may do business only through a company: sp. k., S.K.A., sp. z o.o.,
+  PSA or S.A. (art. 4 ust. 3). A CEIDG applicant needs a PESEL number or an EU
+  cross-border identifier (art. 4 ust. 9).

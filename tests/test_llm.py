@@ -7,7 +7,7 @@ from typing import Any, Literal
 
 import pytest
 from openai.types.chat import ChatCompletion
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from navigator.config import Role, RoleConfig
 from navigator.llm import CallStatus, LLMClient, strict_json_schema
@@ -126,7 +126,7 @@ class Inner(BaseModel):
 
 
 class Outer(BaseModel):
-    inner: Inner
+    inner: Inner = Field(description="kept after inlining")
     items: list[Inner]
     note: str | None = None
 
@@ -139,6 +139,7 @@ def test_strict_json_schema() -> None:
     assert schema["required"] == ["inner", "items", "note"]
     inner = schema["properties"]["inner"]
     assert inner["required"] == ["title", "n"] and inner["additionalProperties"] is False
+    assert inner["description"] == "kept after inlining"
     assert "default" not in inner["properties"]["n"]
     assert schema["properties"]["items"]["items"]["additionalProperties"] is False
 

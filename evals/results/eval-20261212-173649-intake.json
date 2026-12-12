@@ -1,0 +1,560 @@
+{
+  "run_id": "eval-20261212-173649",
+  "stage": "intake",
+  "prompt_version": "intake@1",
+  "totals": {
+    "correct": 72,
+    "wrong": 0,
+    "missed": 8,
+    "extra": 0
+  },
+  "recall": 0.9,
+  "precision": 1.0,
+  "cost_usd": 0.14880000000000002,
+  "cases": [
+    {
+      "case": "IT-01",
+      "llm_call_id": 12,
+      "status": "ok",
+      "scores": [
+        {
+          "fact": "applicant_type",
+          "outcome": "correct",
+          "expected": "company",
+          "got": "company"
+        },
+        {
+          "fact": "company_country",
+          "outcome": "correct",
+          "expected": "DE",
+          "got": "DE"
+        },
+        {
+          "fact": "home_entity_form",
+          "outcome": "correct",
+          "expected": "GmbH",
+          "got": "GmbH"
+        },
+        {
+          "fact": "activity",
+          "outcome": "correct",
+          "expected": "software_development",
+          "got": "software_development"
+        },
+        {
+          "fact": "client_type",
+          "outcome": "correct",
+          "expected": "b2b",
+          "got": "b2b"
+        },
+        {
+          "fact": "clients_in",
+          "outcome": "correct",
+          "expected": "eu",
+          "got": "eu"
+        },
+        {
+          "fact": "city",
+          "outcome": "correct",
+          "expected": "Kraków",
+          "got": "Kraków"
+        },
+        {
+          "fact": "polish_entity",
+          "outcome": "missed",
+          "expected": "none",
+          "got": "unknown"
+        },
+        {
+          "fact": "office_in_poland",
+          "outcome": "correct",
+          "expected": "False",
+          "got": "False"
+        },
+        {
+          "fact": "employees_in_poland",
+          "outcome": "correct",
+          "expected": "2",
+          "got": "2"
+        },
+        {
+          "fact": "employees_non_eu",
+          "outcome": "correct",
+          "expected": "0",
+          "got": "0"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "case": "IT-02",
+      "llm_call_id": 13,
+      "status": "ok",
+      "scores": [
+        {
+          "fact": "applicant_type",
+          "outcome": "correct",
+          "expected": "person",
+          "got": "person"
+        },
+        {
+          "fact": "citizenship_country",
+          "outcome": "correct",
+          "expected": "IT",
+          "got": "IT"
+        },
+        {
+          "fact": "residence_basis",
+          "outcome": "missed",
+          "expected": "not_resident",
+          "got": "unknown"
+        },
+        {
+          "fact": "activity",
+          "outcome": "correct",
+          "expected": "software_development",
+          "got": "software_development"
+        },
+        {
+          "fact": "client_type",
+          "outcome": "correct",
+          "expected": "b2b",
+          "got": "b2b"
+        },
+        {
+          "fact": "clients_in",
+          "outcome": "correct",
+          "expected": "poland, eu",
+          "got": "poland, eu"
+        },
+        {
+          "fact": "city",
+          "outcome": "correct",
+          "expected": "Wrocław",
+          "got": "Wrocław"
+        },
+        {
+          "fact": "polish_entity",
+          "outcome": "correct",
+          "expected": "none",
+          "got": "none"
+        },
+        {
+          "fact": "forms_considered",
+          "outcome": "correct",
+          "expected": "sole_proprietorship",
+          "got": "sole_proprietorship"
+        },
+        {
+          "fact": "office_in_poland",
+          "outcome": "correct",
+          "expected": "False",
+          "got": "False"
+        },
+        {
+          "fact": "employees_in_poland",
+          "outcome": "correct",
+          "expected": "0",
+          "got": "0"
+        },
+        {
+          "fact": "founders",
+          "outcome": "correct",
+          "expected": "1",
+          "got": "1"
+        },
+        {
+          "fact": "expected_annual_revenue_pln",
+          "outcome": "correct",
+          "expected": "150000",
+          "got": "150000"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "case": "IT-03",
+      "llm_call_id": 14,
+      "status": "ok",
+      "scores": [
+        {
+          "fact": "applicant_type",
+          "outcome": "correct",
+          "expected": "person",
+          "got": "person"
+        },
+        {
+          "fact": "citizenship_country",
+          "outcome": "correct",
+          "expected": "IN",
+          "got": "IN"
+        },
+        {
+          "fact": "residence_basis",
+          "outcome": "correct",
+          "expected": "not_resident",
+          "got": "not_resident"
+        },
+        {
+          "fact": "activity",
+          "outcome": "correct",
+          "expected": "software_development",
+          "got": "software_development"
+        },
+        {
+          "fact": "client_type",
+          "outcome": "correct",
+          "expected": "b2b",
+          "got": "b2b"
+        },
+        {
+          "fact": "clients_in",
+          "outcome": "correct",
+          "expected": "eu, non_eu",
+          "got": "non_eu, eu"
+        },
+        {
+          "fact": "city",
+          "outcome": "correct",
+          "expected": "Warsaw",
+          "got": "Warsaw"
+        },
+        {
+          "fact": "polish_entity",
+          "outcome": "correct",
+          "expected": "none",
+          "got": "none"
+        },
+        {
+          "fact": "manages_polish_company",
+          "outcome": "correct",
+          "expected": "True",
+          "got": "True"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "case": "IT-04",
+      "llm_call_id": 15,
+      "status": "ok",
+      "scores": [
+        {
+          "fact": "applicant_type",
+          "outcome": "correct",
+          "expected": "company",
+          "got": "company"
+        },
+        {
+          "fact": "company_country",
+          "outcome": "correct",
+          "expected": "US",
+          "got": "US"
+        },
+        {
+          "fact": "home_entity_form",
+          "outcome": "correct",
+          "expected": "LLC",
+          "got": "LLC"
+        },
+        {
+          "fact": "activity",
+          "outcome": "correct",
+          "expected": "software_development",
+          "got": "software_development"
+        },
+        {
+          "fact": "client_type",
+          "outcome": "correct",
+          "expected": "b2b",
+          "got": "b2b"
+        },
+        {
+          "fact": "clients_in",
+          "outcome": "correct",
+          "expected": "non_eu",
+          "got": "non_eu"
+        },
+        {
+          "fact": "polish_entity",
+          "outcome": "missed",
+          "expected": "none",
+          "got": "unknown"
+        },
+        {
+          "fact": "forms_considered",
+          "outcome": "correct",
+          "expected": "sp_zoo, branch, none",
+          "got": "sp_zoo, branch, none"
+        },
+        {
+          "fact": "employees_in_poland",
+          "outcome": "correct",
+          "expected": "5",
+          "got": "5"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "case": "IT-05",
+      "llm_call_id": 16,
+      "status": "ok",
+      "scores": [
+        {
+          "fact": "applicant_type",
+          "outcome": "correct",
+          "expected": "person",
+          "got": "person"
+        },
+        {
+          "fact": "citizenship_country",
+          "outcome": "correct",
+          "expected": "UA",
+          "got": "UA"
+        },
+        {
+          "fact": "residence_basis",
+          "outcome": "correct",
+          "expected": "temporary_residence_permit",
+          "got": "temporary_residence_permit"
+        },
+        {
+          "fact": "activity",
+          "outcome": "correct",
+          "expected": "software_development",
+          "got": "software_development"
+        },
+        {
+          "fact": "client_type",
+          "outcome": "missed",
+          "expected": "b2b",
+          "got": "unknown"
+        },
+        {
+          "fact": "clients_in",
+          "outcome": "correct",
+          "expected": "poland, non_eu",
+          "got": "poland, non_eu"
+        },
+        {
+          "fact": "city",
+          "outcome": "correct",
+          "expected": "Gdańsk",
+          "got": "Gdańsk"
+        },
+        {
+          "fact": "polish_entity",
+          "outcome": "missed",
+          "expected": "none",
+          "got": "unknown"
+        },
+        {
+          "fact": "forms_considered",
+          "outcome": "correct",
+          "expected": "sole_proprietorship",
+          "got": "sole_proprietorship"
+        },
+        {
+          "fact": "employees_in_poland",
+          "outcome": "missed",
+          "expected": "0",
+          "got": "unknown"
+        },
+        {
+          "fact": "founders",
+          "outcome": "missed",
+          "expected": "1",
+          "got": "unknown"
+        },
+        {
+          "fact": "expected_annual_revenue_pln",
+          "outcome": "correct",
+          "expected": "declined",
+          "got": "declined"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "case": "IT-06",
+      "llm_call_id": 17,
+      "status": "ok",
+      "scores": [
+        {
+          "fact": "applicant_type",
+          "outcome": "correct",
+          "expected": "company",
+          "got": "company"
+        },
+        {
+          "fact": "company_country",
+          "outcome": "correct",
+          "expected": "NL",
+          "got": "NL"
+        },
+        {
+          "fact": "home_entity_form",
+          "outcome": "correct",
+          "expected": "BV",
+          "got": "BV"
+        },
+        {
+          "fact": "activity",
+          "outcome": "correct",
+          "expected": "it_consulting",
+          "got": "it_consulting"
+        },
+        {
+          "fact": "client_type",
+          "outcome": "correct",
+          "expected": "b2b",
+          "got": "b2b"
+        },
+        {
+          "fact": "clients_in",
+          "outcome": "correct",
+          "expected": "poland",
+          "got": "poland"
+        },
+        {
+          "fact": "polish_entity",
+          "outcome": "missed",
+          "expected": "none",
+          "got": "unknown"
+        },
+        {
+          "fact": "office_in_poland",
+          "outcome": "correct",
+          "expected": "False",
+          "got": "False"
+        },
+        {
+          "fact": "employees_in_poland",
+          "outcome": "correct",
+          "expected": "0",
+          "got": "0"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "case": "IT-07",
+      "llm_call_id": 18,
+      "status": "ok",
+      "scores": [
+        {
+          "fact": "applicant_type",
+          "outcome": "correct",
+          "expected": "company",
+          "got": "company"
+        },
+        {
+          "fact": "company_country",
+          "outcome": "correct",
+          "expected": "GB",
+          "got": "GB"
+        },
+        {
+          "fact": "home_entity_form",
+          "outcome": "correct",
+          "expected": "Ltd",
+          "got": "Ltd"
+        },
+        {
+          "fact": "activity",
+          "outcome": "correct",
+          "expected": "software_development",
+          "got": "software_development"
+        },
+        {
+          "fact": "city",
+          "outcome": "correct",
+          "expected": "Łódź",
+          "got": "Łódź"
+        },
+        {
+          "fact": "polish_entity",
+          "outcome": "correct",
+          "expected": "none",
+          "got": "none"
+        },
+        {
+          "fact": "employees_in_poland",
+          "outcome": "correct",
+          "expected": "4",
+          "got": "4"
+        },
+        {
+          "fact": "employees_non_eu",
+          "outcome": "correct",
+          "expected": "4",
+          "got": "4"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "case": "IT-08",
+      "llm_call_id": 19,
+      "status": "ok",
+      "scores": [
+        {
+          "fact": "applicant_type",
+          "outcome": "correct",
+          "expected": "person",
+          "got": "person"
+        },
+        {
+          "fact": "citizenship_country",
+          "outcome": "correct",
+          "expected": "FR",
+          "got": "FR"
+        },
+        {
+          "fact": "residence_basis",
+          "outcome": "correct",
+          "expected": "eu_registered_residence",
+          "got": "eu_registered_residence"
+        },
+        {
+          "fact": "activity",
+          "outcome": "correct",
+          "expected": "saas",
+          "got": "saas"
+        },
+        {
+          "fact": "city",
+          "outcome": "correct",
+          "expected": "Warsaw",
+          "got": "Warsaw"
+        },
+        {
+          "fact": "polish_entity",
+          "outcome": "correct",
+          "expected": "none",
+          "got": "none"
+        },
+        {
+          "fact": "forms_considered",
+          "outcome": "correct",
+          "expected": "sp_zoo, psa",
+          "got": "sp_zoo, psa"
+        },
+        {
+          "fact": "founders",
+          "outcome": "correct",
+          "expected": "2",
+          "got": "2"
+        },
+        {
+          "fact": "plans_equity_incentives",
+          "outcome": "correct",
+          "expected": "True",
+          "got": "True"
+        }
+      ],
+      "issues": []
+    }
+  ]
+}

@@ -3,7 +3,8 @@ id: pl.ceidg.registration
 title: Register the business in CEIDG
 section: registration
 scenarios: [it_services]
-status: draft
+status: reviewed
+reviewed_on: 2026-12-12
 applies_when:
   all:
     - fact: applicant_type
@@ -16,4 +17,13 @@ applies_when:
 legal_basis:
   - act: prawo_przedsiebiorcow
     unit: art. 17
+  - act: prawo_przedsiebiorcow
+    unit: art. 5 ust. 1
 authority: Minister właściwy do spraw gospodarki (CEIDG)
+notes: >
+  Business may start on the day the CEIDG application is filed (art. 17).
+  Exception: very small activity (revenue up to 225% of the minimum wage in every
+  quarter, no business in the last 60 months) is not a business and needs no
+  registration (art. 5 ust. 1); once the limit is exceeded, register within 7 days
+  (art. 5 ust. 4). Foreigners not covered by art. 4 ust. 1–2 of the foreign
+  entrepreneurs act cannot use this exception (art. 5 ust. 7).

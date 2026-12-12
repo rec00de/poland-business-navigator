@@ -3,7 +3,8 @@ id: pl.krs.sp_zoo_registration
 title: Register a sp. z o.o. in the KRS
 section: legal_form
 scenarios: [it_services]
-status: draft
+status: reviewed
+reviewed_on: 2026-12-12
 applies_when:
   fact: forms_considered
   contains: sp_zoo
@@ -12,4 +13,12 @@ legal_basis:
     unit: art. 163
   - act: ksh
     unit: art. 164 § 1
+  - act: ksh
+    unit: art. 169 § 1
 authority: Sąd rejestrowy (KRS)
+notes: >
+  The company exists from entry in the register (art. 164 § 1). File with the
+  registry court within 6 months of signing the articles of association, or the
+  agreement is dissolved (art. 169 § 1); 7 days when the articles were signed
+  using the online template (art. 169 § 2). The KSH text is from 2023 with later
+  amendments not yet applied.

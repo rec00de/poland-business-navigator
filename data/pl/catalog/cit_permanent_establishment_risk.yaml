@@ -4,7 +4,8 @@ id: pl.cit.permanent_establishment_risk
 title: Assess permanent-establishment risk
 section: tax
 scenarios: [it_services]
-status: draft
+status: reviewed
+reviewed_on: 2026-12-12
 applies_when:
   all:
     - fact: applicant_type
@@ -14,6 +15,18 @@ applies_when:
 legal_basis:
   - act: cit
     unit: art. 4a pkt 11
+  - act: cit
+    unit: art. 3 ust. 2
+  - act: cit
+    unit: art. 3 ust. 3 pkt 1
 authority: Krajowa Administracja Skarbowa
 flags: [always_review]
-notes: The relevant double tax treaty decides in the end; treaties are added with the corpus.
+notes: >
+  A foreign company pays Polish CIT only on income earned in Poland (art. 3 ust. 2),
+  including income through a permanent establishment ("zakład", art. 3 ust. 3
+  pkt 1; definition in art. 4a pkt 11: a fixed place of business, a construction
+  site, or a person acting on its behalf). Staff or an office in Poland raise the
+  risk; fully remote work with no people or premises in Poland keeps it low. The
+  card applies to every foreign company without a Polish entity so that the
+  answer can also say when the risk is low. The double tax treaty decides in the
+  end; treaties are not in the corpus yet.

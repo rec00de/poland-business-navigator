@@ -1,18 +1,35 @@
-# A sole trader either registers for VAT or uses the small-business exemption.
+# A Polish business either registers for VAT or uses the small-business exemption.
 id: pl.vat.registration_or_exemption
 title: Register for VAT or use the small-business exemption
 section: vat
 scenarios: [it_services]
-status: draft
+status: reviewed
+reviewed_on: 2026-12-12
 applies_when:
-  all:
-    - fact: applicant_type
-      eq: person
+  any:
     - fact: forms_considered
       contains: sole_proprietorship
+    - fact: forms_considered
+      contains: sp_zoo
+    - fact: forms_considered
+      contains: psa
+    - fact: polish_entity
+      in: [sole_proprietorship, sp_zoo, psa]
 legal_basis:
   - act: vat
     unit: art. 96 ust. 1
   - act: vat
     unit: art. 113 ust. 1
+  - act: vat
+    unit: art. 113 ust. 13
+  - act: vat
+    unit: art. 97 ust. 3
 authority: Naczelnik urzędu skarbowego
+notes: >
+  Register (VAT-R) before the first taxable sale (art. 96 ust. 1), unless the
+  exemption applies: seat in Poland and sales below 240 000 zł in the previous
+  and current year (art. 113 ust. 1). The exemption does not apply to legal or
+  advisory services (art. 113 ust. 13 pkt 2), which may include IT consulting.
+  Selling B2B services to clients in other EU countries requires VAT-UE
+  registration (art. 97 ust. 3) even for exempt businesses. A branch of a foreign
+  company has no seat in Poland, so it cannot use the exemption.

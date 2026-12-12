@@ -27,9 +27,11 @@ Every statement in the report points to the exact article of Polish law or offic
 | FactSheet schema, rules engine, 8 eval cases | ✅ Done |
 | Corpus ingestion: 7 acts from the Sejm ELI API, PDF parser, chunks, `navigator show` | ✅ Done |
 | Polish lemmas, embeddings, cross-references | ⏳ Planned |
-| Obligation catalog (6 draft cards of 15–20) | 🔨 In progress |
-| Pipeline: intake → classify → plan → draft → verify → write | ⏳ Planned |
-| Evaluation (8 IT-services cases) and CI | ⏳ Planned |
+| Obligation catalog (6 reviewed cards of 15–20) | 🔨 In progress |
+| Pipeline: intake, follow-up questions, confirm, applicable obligations (`navigator run`) | ✅ Done |
+| Pipeline: plan → draft → verify → write (cited report) | ⏳ Planned |
+| Evaluation: intake scoring on 8 cases (`navigator eval`) | ✅ Done |
+| Evaluation of later stages, CI | ⏳ Planned |
 
 ## Getting started
 
@@ -42,6 +44,8 @@ uv run pytest                 # tests run offline, no key needed
 uv run navigator ingest       # download and parse the acts into corpus.sqlite (no key needed)
 uv run navigator show vat "art. 113 ust. 1"   # print one provision in Polish
 uv run navigator ping         # one live call through OpenRouter (a fraction of a cent)
+uv run navigator run          # describe your situation; get facts, questions and obligations
+uv run navigator eval         # score intake on the 8 eval cases (about $0.15)
 ```
 
 ## Project layout

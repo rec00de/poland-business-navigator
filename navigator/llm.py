@@ -64,7 +64,10 @@ def strict_json_schema(model: type[BaseModel]) -> dict[str, Any]:
         if not isinstance(node, dict):
             return node
         if "$ref" in node:
-            return walk(copy.deepcopy(defs[node["$ref"].rsplit("/", 1)[-1]]))
+            # Keep keys set next to the $ref (e.g. a field's description).
+            target = copy.deepcopy(defs[node["$ref"].rsplit("/", 1)[-1]])
+            target.update({k: v for k, v in node.items() if k != "$ref"})
+            return walk(target)
         out: dict[str, Any] = {}
         for key, value in node.items():
             if key == "properties":

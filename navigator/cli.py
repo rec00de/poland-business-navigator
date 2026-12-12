@@ -1,29 +1,162 @@
 """Command-line interface: `navigator run`, `ingest`, `show`, `eval`, `label`, `export-pairs`, `ping`."""
 
 import json
+import uuid
+from datetime import datetime
+from pathlib import Path
 from typing import Literal
 
 import typer
 from pydantic import BaseModel
 from rich.console import Console
+from rich.table import Table
 
+from navigator.catalog import load_catalog
 from navigator.config import Role
 from navigator.corpus import get_unit, open_corpus_db
+from navigator.evaluation import Totals, load_cases, score_intake
+from navigator.evaluation import show as show_fact
 from navigator.ingest.build import ingest_source
 from navigator.ingest.chunker import normalize_unit_path
 from navigator.ingest.eli import EliClient
 from navigator.ingest.sources import load_sources
+from navigator.intake import PROMPT_VERSION, Issue, confirm_all, extract, follow_up_questions, merge
 from navigator.llm import LLMClient
+from navigator.rules import Applicability, evaluate_catalog
+from navigator.schemas import FactSheet, FactStatus
 from navigator.settings import get_settings
 from navigator.store import open_runs_db
 
 app = typer.Typer(help="Poland Business Navigator v0.", no_args_is_help=True)
 
 
+DISCLAIMER = (
+    "Poland Business Navigator is a first-pass navigator, not legal or tax advice.\n"
+    "Your description is sent to model providers through OpenRouter (zero data retention only).\n"
+    "Describe your situation in categories: do not include names, ID numbers or addresses."
+)
+MAX_QUESTION_ROUNDS = 2
+
+
+def make_llm_client() -> LLMClient:
+    settings = get_settings()
+    return LLMClient(open_runs_db(settings.runs_db), settings=settings)
+
+
+def print_facts(console: Console, sheet: FactSheet) -> None:
+    table = Table(show_header=True, header_style="bold", box=None)
+    table.add_column("fact")
+    table.add_column("value")
+    for name in FactSheet.model_fields:
+        fact = sheet.get(name)
+        if fact.status is not FactStatus.UNKNOWN:
+            style = "yellow" if fact.status is FactStatus.DECLINED else ""
+            table.add_row(name, f"[{style}]{show_fact(fact)}[/]" if style else show_fact(fact))
+    console.print(table)
+    unknown = sheet.unknown_keys()
+    if unknown:
+        console.print(f"[dim]unknown: {', '.join(unknown)}[/]")
+
+
+def print_issues(console: Console, issues: list[Issue]) -> None:
+    for issue in issues:
+        console.print(f"[dim]dropped {issue.fact} = {issue.value!r}: {issue.reason}[/]")
+
+
 @app.command()
-def run() -> None:
-    """Interview the user and write a cited Markdown report plus a JSON trace."""
-    raise NotImplementedError
+def run(
+    text: str = typer.Argument(None, help="Your situation in a few sentences (asked for if omitted)."),
+    no_input: bool = typer.Option(False, "--no-input", help="No questions or confirmation: extract and stop."),
+) -> None:
+    """Interview the user: extract facts, ask follow-up questions, confirm, and list applicable obligations."""
+    console = Console()
+    settings = get_settings()
+    console.print(f"[dim]{DISCLAIMER}[/]\n")
+    if not no_input and not typer.confirm("Continue?", default=True):
+        raise typer.Exit(0)
+    if not text:
+        text = typer.prompt("Describe your situation")
+
+    run_id = datetime.now().strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:6]
+    client = make_llm_client()
+    cards = load_catalog()
+    transcript = text
+    calls = []
+
+    with console.status("Reading your description…"):
+        result = extract(client, transcript, run_id=run_id)
+    calls.append(result.call)
+    sheet, issues = result.sheet, result.issues
+
+    # Follow-up questions for facts that block a card. Empty answer = skip.
+    rounds = 0 if no_input else MAX_QUESTION_ROUNDS
+    asked: set[str] = set()
+    for _ in range(rounds):
+        questions = [q for q in follow_up_questions(cards, sheet) if q.fact not in asked]
+        if not questions:
+            break
+        console.print("\n[bold]A few questions[/] (press Enter to skip):")
+        answers = []
+        for q in questions:
+            asked.add(q.fact)
+            answer = typer.prompt(q.text, default="", show_default=False).strip()
+            if answer:
+                answers.append(f"Q: {q.text}\nA: {answer}")
+        if not answers:
+            break
+        transcript += "\n\n" + "\n\n".join(answers)
+        with console.status("Updating facts…"):
+            result = extract(client, transcript, run_id=run_id)
+        calls.append(result.call)
+        sheet, issues = merge(sheet, result.sheet), result.issues
+
+    console.print("\n[bold]Facts[/]")
+    print_facts(console, sheet)
+    print_issues(console, issues)
+
+    # Confirm step: the user approves or corrects the facts.
+    confirmed = False
+    while not no_input:
+        if typer.confirm("\nAre these facts correct?", default=True):
+            sheet, confirmed = confirm_all(sheet), True
+            break
+        correction = typer.prompt("What should be changed?").strip()
+        transcript += f"\n\nCorrection: {correction}"
+        with console.status("Updating facts…"):
+            result = extract(client, transcript, run_id=run_id)
+        calls.append(result.call)
+        sheet = merge(sheet, result.sheet)
+        print_facts(console, sheet)
+        print_issues(console, result.issues)
+
+    results = evaluate_catalog(cards, sheet)
+    titles = {card.id: card.title for card in cards}
+    console.print("\n[bold]Obligations[/]")
+    for card_id, res in results.items():
+        if res.status is Applicability.APPLIES:
+            console.print(f"  [green]applies[/]      {titles[card_id]}")
+        elif res.status is Applicability.DEPENDS_ON_MISSING_FACT:
+            console.print(f"  [yellow]open[/]         {titles[card_id]} [dim](depends on {', '.join(res.missing_facts)})[/]")
+    skipped = sum(r.status is Applicability.DOES_NOT_APPLY for r in results.values())
+    console.print(f"  [dim]{skipped} other obligation(s) do not apply[/]")
+
+    cost = sum(c.cost_usd or 0 for c in calls)
+    trace = {
+        "run_id": run_id,
+        "prompt_version": PROMPT_VERSION,
+        "confirmed_by_user": confirmed,
+        "transcript": transcript,
+        "factsheet": sheet.model_dump(mode="json"),
+        "issues": [vars(i) for i in issues],
+        "cards": {card_id: {"status": r.status.value, "missing_facts": list(r.missing_facts)} for card_id, r in results.items()},
+        "llm_call_ids": [c.call_id for c in calls],
+        "cost_usd": cost,
+    }
+    settings.runs_dir.mkdir(parents=True, exist_ok=True)
+    trace_path = settings.runs_dir / f"{run_id}.json"
+    trace_path.write_text(json.dumps(trace, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
+    console.print(f"\n[dim]{len(calls)} model call(s), ${cost:.4f}. Trace: {trace_path}[/]")
+    console.print("[dim]The cited report is not built yet: next pipeline steps.[/]")
 
 
 @app.command()
@@ -86,9 +219,61 @@ def show(
 
 
 @app.command("eval")
-def eval_() -> None:
-    """Run the eval cases."""
-    raise NotImplementedError
+def eval_(
+    stage: str = typer.Option("intake", help="Pipeline stage to evaluate (only intake so far)."),
+    case: list[str] = typer.Option(None, help="Case id(s) to run, e.g. --case IT-03 (default: all)."),
+) -> None:
+    """Run the eval cases with live model calls and score them."""
+    console = Console()
+    if stage != "intake":
+        console.print(f"[red]Unknown stage {stage!r}: only intake is built.[/]")
+        raise typer.Exit(1)
+    cases = load_cases(only=case)
+    if not cases:
+        console.print("[red]No matching cases.[/]")
+        raise typer.Exit(1)
+
+    client = make_llm_client()
+    run_id = "eval-" + datetime.now().strftime("%Y%m%d-%H%M%S")
+    totals, report, cost = Totals(), [], 0.0
+    for c in cases:
+        with console.status(f"{c.id}: extracting…"):
+            result = extract(client, c.description, run_id=run_id)
+        cost += result.call.cost_usd or 0
+        scores = score_intake(c.expected, result.sheet)
+        case_totals = Totals()
+        case_totals.add(scores)
+        totals.add(scores)
+        console.print(
+            f"[bold]{c.id}[/] {case_totals.correct} correct, {case_totals.wrong} wrong, "
+            f"{case_totals.missed} missed, {case_totals.extra} extra  [dim]({result.call.latency_ms} ms)[/]"
+        )
+        for s in scores:
+            if s.outcome != "correct":
+                colour = {"wrong": "red", "missed": "yellow", "extra": "cyan"}[s.outcome]
+                console.print(f"  [{colour}]{s.outcome:<6}[/] {s.fact}: expected {s.expected!r}, got {s.got!r}")
+        print_issues(console, result.issues)
+        report.append(
+            {
+                "case": c.id,
+                "llm_call_id": result.call.call_id,
+                "status": result.call.status.value,
+                "scores": [vars(s) for s in scores],
+                "issues": [vars(i) for i in result.issues],
+            }
+        )
+
+    console.print(
+        f"\n[bold]Total[/] recall {totals.recall:.0%}, precision {totals.precision:.0%}  "
+        f"({totals.correct} correct, {totals.wrong} wrong, {totals.missed} missed, {totals.extra} extra), cost ${cost:.4f}"
+    )
+    out_dir = Path("evals/results")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out = out_dir / f"{run_id}-{stage}.json"
+    summary = {"run_id": run_id, "stage": stage, "prompt_version": PROMPT_VERSION, "totals": vars(totals),
+               "recall": totals.recall, "precision": totals.precision, "cost_usd": cost, "cases": report}  # fmt: skip
+    out.write_text(json.dumps(summary, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
+    console.print(f"[dim]Results: {out}[/]")
 
 
 @app.command()

@@ -3,7 +3,8 @@ id: pl.zus.foreign_employer_registration
 title: Register as a contribution payer with ZUS
 section: zus_employment
 scenarios: [it_services]
-status: draft
+status: reviewed
+reviewed_on: 2026-12-12
 applies_when:
   all:
     - fact: applicant_type
@@ -14,6 +15,14 @@ applies_when:
       eq: none
 legal_basis:
   - act: sus
-    unit: art. 36 ust. 1
+    unit: art. 43 ust. 1
+  - act: sus
+    unit: art. 36 ust. 2
 authority: ZUS
 flags: [always_review]
+notes: >
+  The payer files "zgłoszenie płatnika składek" within 7 days of hiring the first
+  employee (art. 43 ust. 1) and registers each employee within 7 days (art. 36
+  ust. 2 and 4). If the employer has no seat in Poland, the employer and employee
+  may agree that the employee pays the contributions (EU Regulation 987/2009,
+  art. 21 ust. 2), which is outside this corpus, hence always_review.
