@@ -1,0 +1,31 @@
+# A non-EU managing director of a Polish company needs a work and residence basis.
+id: pl.residence.managing_director
+title: Work and residence basis for a non-EU managing director
+section: immigration
+scenarios: [it_services]
+status: reviewed
+reviewed_on: 2026-12-13
+applies_when:
+  all:
+    - fact: applicant_type
+      eq: person
+    - fact: citizenship_eu_eea
+      eq: false
+    - fact: manages_polish_company
+      eq: true
+legal_basis:
+  - act: praca_cudzoziemcow
+    unit: art. 6 ust. 1
+  - act: praca_cudzoziemcow
+    unit: art. 3 ust. 2
+  - act: cudzoziemcy
+    unit: art. 142 ust. 1
+authority: Wojewoda
+flags: [always_review]
+notes: >
+  A non-EU board member who stays in Poland needs a work permit (art. 6 ust. 1
+  pkt 2) unless an exemption applies. For residence, the foreigners act offers
+  a temporary residence permit for business activity (art. 142), subject to
+  conditions on insurance, income, accommodation and the company's results;
+  that permit also allows work in the cases listed in art. 3 ust. 2 of the
+  employment act. Visa and long-term rules beyond these units are not covered.

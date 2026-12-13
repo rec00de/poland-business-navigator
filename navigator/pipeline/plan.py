@@ -11,16 +11,17 @@ obligations exist".
 from dataclasses import dataclass, field
 
 from navigator.catalog import ObligationCard
-from navigator.rules import Applicability, evaluate_catalog
+from navigator.rules import DERIVED_FROM, Applicability, evaluate_catalog
 from navigator.schemas import FactSheet, FactStatus
 
 # Section key (a card's `section`) -> heading, in report order.
 SECTIONS: dict[str, str] = {
     "legal_form": "Legal form",
     "registration": "Registration",
+    "immigration": "Work and residence permits",
     "tax": "Income tax",
     "vat": "VAT",
-    "zus_employment": "Social insurance and employment",
+    "zus_employment": "Social insurance and payroll",
 }
 
 
@@ -60,10 +61,6 @@ class Plan:
         return [card for section in self.sections for card in section.cards]
 
 
-# Derived facts are reported as the fact they come from.
-_SOURCE_FACT = {"citizenship_eu_eea": "citizenship_country"}
-
-
 def make_plan(cards: list[ObligationCard], sheet: FactSheet) -> Plan:
     results = evaluate_catalog(cards, sheet)
     by_id = {card.id: card for card in cards}
@@ -77,7 +74,7 @@ def make_plan(cards: list[ObligationCard], sheet: FactSheet) -> Plan:
             title = SECTIONS.get(card.section, card.section.replace("_", " ").capitalize())
             sections.setdefault(card.section, Section(card.section, title)).cards.append(card)
         elif result.status is Applicability.DEPENDS_ON_MISSING_FACT:
-            facts = list(dict.fromkeys(_SOURCE_FACT.get(f, f) for f in result.missing_facts))
+            facts = list(dict.fromkeys(DERIVED_FROM.get(f, f) for f in result.missing_facts))
             declined = [f for f in facts if sheet.get(f).status is FactStatus.DECLINED]
             open_items.append(OpenItem(card, [f for f in facts if f not in declined], declined))
         else:

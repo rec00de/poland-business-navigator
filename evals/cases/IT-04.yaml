@@ -15,6 +15,17 @@ expected_factsheet:
   polish_entity: none
   forms_considered: [sp_zoo, branch, none]
   employees_in_poland: 5
+# Catalog cards that should apply (coverage gate). Add ids as new cards are written.
+gold_obligations:
+  - pl.zus.foreign_employer_registration
+  - pl.cit.permanent_establishment_risk
+  - pl.krs.sp_zoo_registration
+  - pl.vat.registration_or_exemption
+  - pl.cit.polish_company
+  - pl.pit.employer_withholding
+  - pl.pit.foreign_employer_employees
+  - pl.branch.registration
+  - pl.ksh.sp_zoo_capital
 must_cover:
   - Trade-offs between subsidiary, branch and no presence
   - Branch registration and its conditions

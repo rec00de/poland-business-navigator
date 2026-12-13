@@ -28,7 +28,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from navigator.catalog import ObligationCard
 from navigator.config import Role
 from navigator.llm import CallResult, LLMClient
-from navigator.rules import Applicability, evaluate_catalog
+from navigator.rules import DERIVED_FROM, Applicability, evaluate_catalog
 from navigator.schemas import Fact, FactSheet, FactStatus
 
 PROMPT_VERSION = "intake@1"
@@ -263,8 +263,6 @@ QUESTIONS: dict[str, str] = {
     "expected_annual_revenue_pln": "Roughly what annual revenue do you expect, in PLN?",
 }
 
-# Derived facts are asked through the fact they come from.
-_ASK_INSTEAD = {"citizenship_eu_eea": "citizenship_country"}
 
 
 @dataclass
@@ -284,7 +282,7 @@ def follow_up_questions(cards: list[ObligationCard], sheet: FactSheet, limit: in
         if result.status is not Applicability.DEPENDS_ON_MISSING_FACT:
             continue
         for fact in result.missing_facts:
-            fact = _ASK_INSTEAD.get(fact, fact)
+            fact = DERIVED_FROM.get(fact, fact)
             if sheet.get(fact).status is FactStatus.UNKNOWN:
                 blocked.setdefault(fact, []).append(card_id)
     order = list(FactSheet.model_fields)

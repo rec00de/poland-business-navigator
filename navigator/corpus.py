@@ -189,6 +189,10 @@ def get_unit(conn: sqlite3.Connection, source_id: str, unit_path: str) -> sqlite
     ).fetchone()
 
 
+def get_chunk(conn: sqlite3.Connection, chunk_id: str) -> sqlite3.Row | None:
+    return conn.execute("SELECT * FROM chunk WHERE id = ?", (chunk_id,)).fetchone()
+
+
 def snapshot(conn: sqlite3.Connection) -> dict[str, dict[str, object]]:
     """Which text of each act is active: stored with every run so a report can be dated."""
     rows = conn.execute(

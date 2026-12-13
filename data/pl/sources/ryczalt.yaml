@@ -1,0 +1,6 @@
+# Source manifest: Ustawa z dnia 20 listopada 1998 r. o zryczałtowanym podatku dochodowym od niektórych przychodów osiąganych przez osoby fizyczne
+id: ryczalt
+kind: statute
+authority_rank: 1  # 1 statute, 2 regulation, 3 guidance, 4 interpretation
+title: Ustawa z dnia 20 listopada 1998 r. o zryczałtowanym podatku dochodowym od niektórych przychodów osiąganych przez osoby fizyczne
+eli: DU/1998/930  # original act; ingest resolves its latest consolidated text (tekst jednolity)

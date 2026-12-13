@@ -1,0 +1,6 @@
+# Source manifest: Ustawa z dnia 20 marca 2025 r. o warunkach dopuszczalności powierzania pracy cudzoziemcom na terytorium Rzeczypospolitej Polskiej
+id: praca_cudzoziemcow
+kind: statute
+authority_rank: 1  # 1 statute, 2 regulation, 3 guidance, 4 interpretation
+title: Ustawa z dnia 20 marca 2025 r. o warunkach dopuszczalności powierzania pracy cudzoziemcom na terytorium Rzeczypospolitej Polskiej
+eli: DU/2025/621  # original act; ingest resolves its latest consolidated text (tekst jednolity)

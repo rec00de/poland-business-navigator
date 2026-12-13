@@ -13,6 +13,12 @@ expected_factsheet:
   polish_entity: none
   employees_in_poland: 4
   employees_non_eu: 4
+# Catalog cards that should apply (coverage gate). Add ids as new cards are written.
+gold_obligations:
+  - pl.zus.foreign_employer_registration
+  - pl.cit.permanent_establishment_risk
+  - pl.pit.foreign_employer_employees
+  - pl.work.permit_non_eu_employees
 must_cover:
   - An employer entity in Poland is needed
   - Work permit procedure

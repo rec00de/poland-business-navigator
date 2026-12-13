@@ -1,0 +1,34 @@
+# A Polish company (sp. z o.o., PSA) pays CIT on its worldwide income.
+id: pl.cit.polish_company
+title: Corporate income tax (CIT) for a Polish company
+section: tax
+scenarios: [it_services]
+status: reviewed
+reviewed_on: 2026-12-13
+applies_when:
+  any:
+    - fact: forms_considered
+      contains: sp_zoo
+    - fact: forms_considered
+      contains: psa
+    - fact: polish_entity
+      in: [sp_zoo, psa]
+    - all:  # a non-EU founder living abroad can only use a company
+        - fact: applicant_type
+          eq: person
+        - fact: citizenship_eu_eea
+          eq: false
+        - fact: residence_basis
+          in: [not_resident, visa]
+legal_basis:
+  - act: cit
+    unit: art. 3 ust. 1
+  - act: cit
+    unit: art. 19 ust. 1
+authority: Krajowa Administracja Skarbowa
+notes: >
+  A company with its seat or management in Poland pays CIT on all its income
+  (art. 3 ust. 1). The rate is 19%, or 9% for revenue other than capital gains
+  when revenue does not exceed the PLN equivalent of EUR 2,000,000 (art. 19
+  ust. 1, with exceptions). Estonian CIT (art. 28c onward) is not covered by
+  this card.

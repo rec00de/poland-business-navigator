@@ -1,0 +1,34 @@
+# Non-EU employees need a work permit, applied for by a Polish employer.
+id: pl.work.permit_non_eu_employees
+title: Get work permits for non-EU employees
+section: immigration
+scenarios: [it_services]
+status: reviewed
+reviewed_on: 2026-12-13
+applies_when:
+  all:
+    - fact: employees_in_poland
+      gt: 0
+    - fact: employees_non_eu
+      gt: 0
+legal_basis:
+  - act: praca_cudzoziemcow
+    unit: art. 6 ust. 1
+  - act: praca_cudzoziemcow
+    unit: art. 2 pkt 6
+  - act: praca_cudzoziemcow
+    unit: art. 8 ust. 1
+  - act: praca_cudzoziemcow
+    unit: art. 15
+  - act: praca_cudzoziemcow
+    unit: art. 3 ust. 1
+authority: Wojewoda
+flags: [always_review]
+notes: >
+  The employer applies for the work permit (art. 8 ust. 1). For local hiring,
+  the contract must be with a Polish employer: one with its seat or permanent
+  residence in Poland, a branch included (art. 6 ust. 1 pkt 1, art. 2 pkt 6). A
+  foreign employer without one can only post its own employees (art. 6 ust. 1
+  pkt 3). Permits last at most 3 years (art. 15). Some foreigners have free
+  access to the labour market (art. 3 ust. 1). Processing times are not set out
+  in the corpus.

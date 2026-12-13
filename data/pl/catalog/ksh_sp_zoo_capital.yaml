@@ -1,0 +1,22 @@
+# Capital rules for a sp. z o.o.
+id: pl.ksh.sp_zoo_capital
+title: Share capital of a sp. z o.o.
+section: legal_form
+scenarios: [it_services]
+status: reviewed
+reviewed_on: 2026-12-13
+applies_when:
+  fact: forms_considered
+  contains: sp_zoo
+legal_basis:
+  - act: ksh
+    unit: art. 151 § 1
+  - act: ksh
+    unit: art. 154 § 1
+  - act: ksh
+    unit: art. 154 § 2
+authority: Sąd rejestrowy (KRS)
+notes: >
+  A sp. z o.o. may be formed by one or more persons (art. 151 § 1). Share
+  capital is at least PLN 5,000 (art. 154 § 1) and each share has a nominal
+  value of at least PLN 50 (art. 154 § 2).

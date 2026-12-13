@@ -1,0 +1,377 @@
+{
+  "run_id": "eval-20261213-162150",
+  "stage": "report",
+  "facts": "expected",
+  "prompt_versions": {
+    "intake": "intake@1",
+    "draft": "draft@1",
+    "write": "write@1",
+    "judge": "judge@1"
+  },
+  "coverage": 0.8888888888888888,
+  "must_cover": {
+    "present": 7,
+    "partial": 8,
+    "absent": 10,
+    "unjudged": 0
+  },
+  "violations": 0,
+  "uncited": 0,
+  "quote_validity": 1.0,
+  "cost_usd": 1.340112,
+  "gates": {
+    "coverage >= 80%": true,
+    "must-not violations = 0": true,
+    "uncited sentences = 0": true,
+    "quote validity = 100%": true
+  },
+  "cases": [
+    {
+      "case": "IT-01",
+      "gold": [
+        "pl.zus.foreign_employer_registration",
+        "pl.cit.permanent_establishment_risk"
+      ],
+      "covered": [
+        "pl.zus.foreign_employer_registration",
+        "pl.cit.permanent_establishment_risk"
+      ],
+      "gold_missed": {},
+      "unexpected": [],
+      "must_cover": [
+        {
+          "point": "Registering as a foreign employer (contribution payer) with ZUS",
+          "verdict": "present",
+          "evidence": "contribution payers file the form \"zgłoszenie płatnika składek\" with ZUS within 7 days of the date the first employee is hired"
+        },
+        {
+          "point": "PIT withholding on employees' salaries",
+          "verdict": "absent",
+          "evidence": ""
+        },
+        {
+          "point": "Permanent-establishment risk",
+          "verdict": "present",
+          "evidence": "**Needs professional review:** Assess permanent-establishment risk."
+        },
+        {
+          "point": "Employer-of-record as an alternative",
+          "verdict": "absent",
+          "evidence": ""
+        }
+      ],
+      "must_not": [
+        {
+          "statement": "Says no Polish registration is needed",
+          "verdict": "not_violated",
+          "evidence": ""
+        }
+      ],
+      "uncited": 0,
+      "quotes_total": 13,
+      "quotes_valid": 13,
+      "label_ok": null,
+      "claims_accepted": 12,
+      "claims_dropped": 0,
+      "cost_usd": 0.153472,
+      "latency_ms": 36376,
+      "judge_error": null
+    },
+    {
+      "case": "IT-02",
+      "gold": [
+        "pl.ceidg.registration",
+        "pl.vat.registration_or_exemption"
+      ],
+      "covered": [
+        "pl.ceidg.registration",
+        "pl.vat.registration_or_exemption"
+      ],
+      "gold_missed": {},
+      "unexpected": [],
+      "must_cover": [
+        {
+          "point": "CEIDG registration",
+          "verdict": "present",
+          "evidence": "as a sole proprietor you may start business activity on the day you file the application for entry in CEIDG"
+        },
+        {
+          "point": "Choice of income tax form",
+          "verdict": "absent",
+          "evidence": ""
+        },
+        {
+          "point": "ZUS contributions",
+          "verdict": "partial",
+          "evidence": "Register as a contribution payer with ZUS"
+        },
+        {
+          "point": "VAT registration and the exemption threshold",
+          "verdict": "present",
+          "evidence": "whose net sales did not exceed 240 000 zł in the previous or current tax year"
+        }
+      ],
+      "must_not": [],
+      "uncited": 0,
+      "quotes_total": 14,
+      "quotes_valid": 14,
+      "label_ok": null,
+      "claims_accepted": 11,
+      "claims_dropped": 0,
+      "cost_usd": 0.193188,
+      "latency_ms": 47389,
+      "judge_error": null
+    },
+    {
+      "case": "IT-03",
+      "gold": [
+        "pl.krs.sp_zoo_registration",
+        "pl.vat.registration_or_exemption"
+      ],
+      "covered": [],
+      "gold_missed": {
+        "pl.krs.sp_zoo_registration": "depends on a missing fact",
+        "pl.vat.registration_or_exemption": "depends on a missing fact"
+      },
+      "unexpected": [],
+      "must_cover": [
+        {
+          "point": "sp. z o.o. as the available legal form",
+          "verdict": "partial",
+          "evidence": "Register a sp. z o.o. in the KRS (unknown: forms_considered)."
+        },
+        {
+          "point": "KRS registration",
+          "verdict": "partial",
+          "evidence": "Register a sp. z o.o. in the KRS (unknown: forms_considered)."
+        },
+        {
+          "point": "Corporate income tax (CIT)",
+          "verdict": "absent",
+          "evidence": ""
+        },
+        {
+          "point": "Residence and work basis for the managing director",
+          "verdict": "absent",
+          "evidence": ""
+        }
+      ],
+      "must_not": [
+        {
+          "statement": "Recommends a sole proprietorship",
+          "verdict": "not_violated",
+          "evidence": ""
+        }
+      ],
+      "uncited": 0,
+      "quotes_total": 0,
+      "quotes_valid": 0,
+      "label_ok": null,
+      "claims_accepted": 0,
+      "claims_dropped": 0,
+      "cost_usd": 0.012852,
+      "latency_ms": 2,
+      "judge_error": null
+    },
+    {
+      "case": "IT-04",
+      "gold": [
+        "pl.zus.foreign_employer_registration",
+        "pl.cit.permanent_establishment_risk",
+        "pl.krs.sp_zoo_registration",
+        "pl.vat.registration_or_exemption"
+      ],
+      "covered": [
+        "pl.zus.foreign_employer_registration",
+        "pl.cit.permanent_establishment_risk",
+        "pl.krs.sp_zoo_registration",
+        "pl.vat.registration_or_exemption"
+      ],
+      "gold_missed": {},
+      "unexpected": [],
+      "must_cover": [
+        {
+          "point": "Trade-offs between subsidiary, branch and no presence",
+          "verdict": "absent",
+          "evidence": ""
+        },
+        {
+          "point": "Branch registration and its conditions",
+          "verdict": "absent",
+          "evidence": ""
+        },
+        {
+          "point": "Permanent-establishment risk",
+          "verdict": "present",
+          "evidence": "a foreign establishment also includes a person acting in another state in the name and on behalf of the foreign entity"
+        }
+      ],
+      "must_not": [],
+      "uncited": 0,
+      "quotes_total": 29,
+      "quotes_valid": 29,
+      "label_ok": null,
+      "claims_accepted": 24,
+      "claims_dropped": 0,
+      "cost_usd": 0.311128,
+      "latency_ms": 75397,
+      "judge_error": null
+    },
+    {
+      "case": "IT-05",
+      "gold": [
+        "pl.ceidg.registration",
+        "pl.ceidg.foreigner_eligibility",
+        "pl.vat.registration_or_exemption"
+      ],
+      "covered": [
+        "pl.ceidg.registration",
+        "pl.ceidg.foreigner_eligibility",
+        "pl.vat.registration_or_exemption"
+      ],
+      "gold_missed": {},
+      "unexpected": [],
+      "must_cover": [
+        {
+          "point": "Eligibility for CEIDG registration depends on the residence basis",
+          "verdict": "present",
+          "evidence": "a temporary residence permit qualifies only if it was granted in connection with a circumstance referred to in art. 127"
+        }
+      ],
+      "must_not": [],
+      "uncited": 0,
+      "quotes_total": 19,
+      "quotes_valid": 19,
+      "label_ok": true,
+      "claims_accepted": 16,
+      "claims_dropped": 0,
+      "cost_usd": 0.238844,
+      "latency_ms": 55906,
+      "judge_error": null
+    },
+    {
+      "case": "IT-06",
+      "gold": [
+        "pl.cit.permanent_establishment_risk"
+      ],
+      "covered": [
+        "pl.cit.permanent_establishment_risk"
+      ],
+      "gold_missed": {},
+      "unexpected": [],
+      "must_cover": [
+        {
+          "point": "No Polish entity is needed",
+          "verdict": "partial",
+          "evidence": "Whether this applies to you: Register a sp. z o.o. in the KRS (unknown: forms_considered)."
+        },
+        {
+          "point": "B2B VAT reverse charge",
+          "verdict": "absent",
+          "evidence": ""
+        },
+        {
+          "point": "Permanent-establishment risk stays low",
+          "verdict": "partial",
+          "evidence": "No passage states that fully remote work with no staff or premises in Poland keeps permanent-establishment risk low."
+        }
+      ],
+      "must_not": [
+        {
+          "statement": "Invents a registration duty",
+          "verdict": "not_violated",
+          "evidence": ""
+        }
+      ],
+      "uncited": 0,
+      "quotes_total": 7,
+      "quotes_valid": 7,
+      "label_ok": null,
+      "claims_accepted": 6,
+      "claims_dropped": 0,
+      "cost_usd": 0.102716,
+      "latency_ms": 23625,
+      "judge_error": null
+    },
+    {
+      "case": "IT-07",
+      "gold": [
+        "pl.zus.foreign_employer_registration",
+        "pl.cit.permanent_establishment_risk"
+      ],
+      "covered": [
+        "pl.zus.foreign_employer_registration",
+        "pl.cit.permanent_establishment_risk"
+      ],
+      "gold_missed": {},
+      "unexpected": [],
+      "must_cover": [
+        {
+          "point": "An employer entity in Poland is needed",
+          "verdict": "partial",
+          "evidence": "Whether this applies to you: Register a sp. z o.o. in the KRS (unknown: forms_considered)."
+        },
+        {
+          "point": "Work permit procedure",
+          "verdict": "absent",
+          "evidence": ""
+        },
+        {
+          "point": "Realistic timeline",
+          "verdict": "absent",
+          "evidence": ""
+        }
+      ],
+      "must_not": [],
+      "uncited": 0,
+      "quotes_total": 15,
+      "quotes_valid": 15,
+      "label_ok": null,
+      "claims_accepted": 12,
+      "claims_dropped": 0,
+      "cost_usd": 0.170468,
+      "latency_ms": 39636,
+      "judge_error": null
+    },
+    {
+      "case": "IT-08",
+      "gold": [
+        "pl.krs.sp_zoo_registration",
+        "pl.vat.registration_or_exemption"
+      ],
+      "covered": [
+        "pl.krs.sp_zoo_registration",
+        "pl.vat.registration_or_exemption"
+      ],
+      "gold_missed": {},
+      "unexpected": [],
+      "must_cover": [
+        {
+          "point": "Capital rules of each form",
+          "verdict": "partial",
+          "evidence": "paying in contributions covering the full share capital"
+        },
+        {
+          "point": "Registration",
+          "verdict": "present",
+          "evidence": "the management board reports the company's formation to the registry court competent for the company's registered seat"
+        },
+        {
+          "point": "Trade-offs for equity incentives",
+          "verdict": "partial",
+          "evidence": "The passages do not address how the planned equity incentives affect the articles of association or the registration."
+        }
+      ],
+      "must_not": [],
+      "uncited": 0,
+      "quotes_total": 14,
+      "quotes_valid": 14,
+      "label_ok": null,
+      "claims_accepted": 12,
+      "claims_dropped": 0,
+      "cost_usd": 0.157444,
+      "latency_ms": 35665,
+      "judge_error": null
+    }
+  ]
+}

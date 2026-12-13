@@ -3,7 +3,9 @@
 import json
 import sqlite3
 import subprocess
+import time
 import uuid
+from dataclasses import asdict
 from datetime import date, datetime
 from pathlib import Path
 from typing import Literal
@@ -17,7 +19,18 @@ from rich.table import Table
 from navigator.catalog import load_catalog
 from navigator.config import ROLES, Role
 from navigator.corpus import get_unit, open_corpus_db, snapshot
-from navigator.evaluation import Totals, load_cases, score_intake
+from navigator.evaluation import (
+    JUDGE_PROMPT_VERSION,
+    EvalCase,
+    Judgement,
+    ReportScore,
+    ReportTotals,
+    Totals,
+    judge_messages,
+    load_cases,
+    score_intake,
+    score_report,
+)
 from navigator.evaluation import show as show_fact
 from navigator.ingest.build import ingest_source
 from navigator.ingest.chunker import normalize_unit_path
@@ -265,23 +278,123 @@ def show(
     console.print(row["text_pl"], highlight=False, markup=False)
 
 
+def eval_report(console: Console, cases: list[EvalCase], run_id: str, facts: str) -> None:
+    """Build a report per case and score it against the case's gold obligations and rubric."""
+    settings = get_settings()
+    corpus_conn = open_corpus_db(settings.corpus_db)
+    corpus = snapshot(corpus_conn)
+    if not corpus:
+        console.print("[red]The corpus is empty.[/] Run `navigator ingest` first.")
+        raise typer.Exit(1)
+    runs_conn = open_runs_db(settings.runs_db)
+    client = make_llm_client(runs_conn)
+    cards = load_catalog()
+    known_ids = {card.id for card in cards}
+    for c in cases:
+        unknown = [i for i in c.gold_obligations if i not in known_ids]
+        if unknown:
+            console.print(f"[red]{c.id}: gold_obligations not in the catalog: {', '.join(unknown)}[/]")
+            raise typer.Exit(1)
+
+    out_dir = Path("evals/results") / f"{run_id}-report"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    config = {role.value: cfg.model for role, cfg in ROLES.items()}
+    scores: list[ReportScore] = []
+    for c in cases:
+        case_run = f"{run_id}-{c.id}"
+        insert_run(runs_conn, case_run, as_of_date=date.today().isoformat(), corpus=corpus,
+                   catalog_git_sha=git_sha(), config=config)  # fmt: skip
+        start = time.perf_counter()
+        with console.status(f"{c.id}: building report…") as status:
+            sheet = c.expected
+            if facts == "intake":
+                status.update(f"{c.id}: extracting facts…")
+                sheet = extract(client, c.description, run_id=case_run).sheet
+            save_facts(runs_conn, case_run, sheet.model_dump(mode="json"))
+            report = build_report(
+                client, corpus_conn, runs_conn, cards, sheet, run_id=case_run, as_of=date.today().isoformat(),
+                corpus=corpus, confirmed=False, progress=lambda msg: status.update(f"{c.id}: {msg}…"),
+            )  # fmt: skip
+            latency = int((time.perf_counter() - start) * 1000)
+            status.update(f"{c.id}: judging…")
+            judge = client.structured(
+                Role.WRITER, judge_messages(c, report.markdown), Judgement,
+                prompt_version=JUDGE_PROMPT_VERSION, run_id=case_run,
+            )  # fmt: skip
+        cost = finish_run(runs_conn, case_run)
+        score = score_report(c, report, corpus_conn, judge, cost_usd=cost, latency_ms=latency)
+        scores.append(score)
+        (out_dir / f"{c.id}.md").write_text(report.markdown, encoding="utf-8")
+
+        mc = {v: sum(p["verdict"] == v for p in score.must_cover) for v in ("present", "partial", "absent")}
+        console.print(
+            f"[bold]{c.id}[/] coverage {len(score.covered)}/{len(score.gold)}, must-cover {mc['present']} present "
+            f"{mc['partial']} partial {mc['absent']} absent, {score.violations} violation(s), "
+            f"{score.claims_accepted} claims ({score.claims_dropped} dropped), "
+            f"[dim]${cost:.3f}, {latency / 1000:.0f} s[/]"
+        )
+        for card_id, why in score.gold_missed.items():
+            console.print(f"  [yellow]missed card[/] {card_id}: {why}")
+        for card_id in score.unexpected:
+            console.print(f"  [cyan]extra card[/]  {card_id} applied but is not gold")
+        for p in score.must_cover:
+            if p["verdict"] != "present":
+                console.print(f"  [yellow]{p['verdict']:<7}[/] {p['point']}")
+        for p in score.must_not:
+            if p["verdict"] != "not_violated":
+                console.print(f"  [red]{p['verdict']}[/] {p['statement']}: {p['evidence']!r}")
+        if score.label_ok is False:
+            console.print("  [red]expected 'needs professional review' label is missing[/]")
+        if score.uncited or score.quotes_valid != score.quotes_total:
+            console.print(f"  [red]{score.uncited} uncited sentence(s), {score.quotes_valid}/{score.quotes_total} valid quotes[/]")
+        if score.judge_error:
+            console.print(f"  [red]judge failed: {score.judge_error}[/]")
+
+    totals = ReportTotals(scores)
+    mc = totals.must_cover
+    console.print(
+        f"\n[bold]Total[/] coverage {totals.coverage:.0%}, must-cover {mc['present']} present / {mc['partial']} partial / "
+        f"{mc['absent']} absent, {totals.violations} violation(s), {totals.uncited} uncited, "
+        f"quote validity {totals.quote_validity:.0%}, cost ${totals.cost_usd:.2f}"
+    )
+    for gate, ok in totals.gates().items():
+        console.print(f"  {'[green]pass[/]' if ok else '[red]fail[/]'}  {gate}")
+    summary = {
+        "run_id": run_id, "stage": "report", "facts": facts,
+        "prompt_versions": {"intake": INTAKE_PROMPT, "draft": DRAFT_PROMPT, "write": WRITE_PROMPT, "judge": JUDGE_PROMPT_VERSION},
+        "coverage": totals.coverage, "must_cover": mc, "violations": totals.violations, "uncited": totals.uncited,
+        "quote_validity": totals.quote_validity, "cost_usd": totals.cost_usd, "gates": totals.gates(),
+        "cases": [asdict(s) for s in scores],
+    }  # fmt: skip
+    out = out_dir / "summary.json"
+    out.write_text(json.dumps(summary, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
+    console.print(f"[dim]Reports and results: {out_dir}[/]")
+
+
 @app.command("eval")
 def eval_(
-    stage: str = typer.Option("intake", help="Pipeline stage to evaluate (only intake so far)."),
+    stage: str = typer.Option("intake", help="Stage to evaluate: intake or report."),
     case: list[str] = typer.Option(None, help="Case id(s) to run, e.g. --case IT-03 (default: all)."),
+    facts: str = typer.Option("expected", help="report stage: build from the case's expected facts, or from intake."),
 ) -> None:
     """Run the eval cases with live model calls and score them."""
     console = Console()
-    if stage != "intake":
-        console.print(f"[red]Unknown stage {stage!r}: only intake is built.[/]")
+    if stage not in ("intake", "report"):
+        console.print(f"[red]Unknown stage {stage!r}: use intake or report.[/]")
+        raise typer.Exit(1)
+    if facts not in ("expected", "intake"):
+        console.print(f"[red]--facts must be expected or intake, got {facts!r}.[/]")
         raise typer.Exit(1)
     cases = load_cases(only=case)
     if not cases:
         console.print("[red]No matching cases.[/]")
         raise typer.Exit(1)
+    run_id = "eval-" + datetime.now().strftime("%Y%m%d-%H%M%S")
+    if stage == "report":
+        eval_report(console, cases, run_id, facts)
+        return
 
     client = make_llm_client(open_runs_db(get_settings().runs_db))
-    run_id = "eval-" + datetime.now().strftime("%Y%m%d-%H%M%S")
     totals, report, cost = Totals(), [], 0.0
     for c in cases:
         with console.status(f"{c.id}: extracting…"):

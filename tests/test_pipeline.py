@@ -107,10 +107,15 @@ def test_plan_groups_sections_and_lists_open_items() -> None:
     )
     plan = make_plan(cards, sheet)
     assert [s.key for s in plan.sections] == ["tax", "zus_employment"]  # fixed section order
-    assert {c.id for c in plan.cards} == {"pl.cit.permanent_establishment_risk", "pl.zus.foreign_employer_registration"}
+    assert {c.id for c in plan.cards} == {
+        "pl.cit.permanent_establishment_risk",
+        "pl.zus.foreign_employer_registration",
+        "pl.pit.foreign_employer_employees",
+    }
     open_ids = {i.card.id: i for i in plan.open_items}
     assert open_ids["pl.krs.sp_zoo_registration"].unknown_facts == ["forms_considered"]
-    assert len(plan.not_applicable) == 2
+    # Every card lands in exactly one place.
+    assert len(plan.cards) + len(plan.open_items) + len(plan.not_applicable) == len(cards)
 
 
 def test_open_item_separates_declined_facts() -> None:
@@ -239,7 +244,7 @@ def test_build_report_end_to_end() -> None:
     )  # fmt: skip
 
     md = report.markdown
-    assert "## Social insurance and employment" in md
+    assert "## Social insurance and payroll" in md
     assert "**Needs professional review:** Register as a contribution payer with ZUS." in md
     assert "- You file within 7 days. [C1]" in md
     assert f"**[C1]** sus art. 43 ust. 1 (DU/2026/1474, legal state 2026-10-04): „{GOOD_QUOTE}”" in md

@@ -1,0 +1,24 @@
+# The simple joint-stock company (PSA): low capital, shares for work.
+id: pl.ksh.psa_formation
+title: Form a simple joint-stock company (PSA)
+section: legal_form
+scenarios: [it_services]
+status: reviewed
+reviewed_on: 2026-12-13
+applies_when:
+  fact: forms_considered
+  contains: psa
+legal_basis:
+  - act: ksh
+    unit: art. 300^1 § 1
+  - act: ksh
+    unit: art. 300^2 § 2
+  - act: ksh
+    unit: art. 300^3 § 1
+authority: Sąd rejestrowy (KRS)
+notes: >
+  A PSA may be formed by one or more persons (art. 300^1 § 1). Shares may be
+  issued for any contribution with economic value, including work or services
+  (art. 300^2 § 2), which suits equity for early employees. Shares have no
+  nominal value and the share capital is at least PLN 1 (art. 300^2 § 3,
+  art. 300^3 § 1).

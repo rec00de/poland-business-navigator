@@ -1,0 +1,30 @@
+# A Polish employer withholds monthly PIT advances from salaries.
+id: pl.pit.employer_withholding
+title: Withhold PIT advances from employees' salaries
+section: zus_employment
+scenarios: [it_services]
+status: reviewed
+reviewed_on: 2026-12-13
+applies_when:
+  all:
+    - fact: employees_in_poland
+      gt: 0
+    - any:
+        - fact: forms_considered
+          contains: sp_zoo
+        - fact: forms_considered
+          contains: psa
+        - fact: forms_considered
+          contains: branch
+        - fact: polish_entity
+          in: [sp_zoo, psa, branch]
+legal_basis:
+  - act: pit
+    unit: art. 32 ust. 1
+  - act: pit
+    unit: art. 38 ust. 1
+authority: Naczelnik urzędu skarbowego
+notes: >
+  An employer (zakład pracy) acts as payer: it calculates and withholds monthly
+  PIT advances from salaries (art. 32 ust. 1) and transfers them to the tax
+  office by the 20th of the following month (art. 38 ust. 1).

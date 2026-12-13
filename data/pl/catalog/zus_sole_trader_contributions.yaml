@@ -1,0 +1,34 @@
+# A sole trader is compulsorily insured and registers themselves with ZUS.
+id: pl.zus.sole_trader_contributions
+title: Register yourself with ZUS and pay social insurance contributions
+section: zus_employment
+scenarios: [it_services]
+status: reviewed
+reviewed_on: 2026-12-13
+applies_when:
+  all:
+    - fact: applicant_type
+      eq: person
+    - any:
+        - fact: forms_considered
+          contains: sole_proprietorship
+        - fact: polish_entity
+          eq: sole_proprietorship
+legal_basis:
+  - act: sus
+    unit: art. 6 ust. 1 pkt 5
+  - act: sus
+    unit: art. 36 ust. 3
+  - act: sus
+    unit: art. 18a ust. 1
+  - act: prawo_przedsiebiorcow
+    unit: art. 18 ust. 1
+authority: ZUS
+notes: >
+  People running a business are compulsorily covered by pension and disability
+  insurance (sus art. 6 ust. 1 pkt 5) and register themselves within 7 days
+  (art. 36 ust. 3 and 4). New businesses may skip social contributions for 6
+  months ("ulga na start", Prawo przedsiębiorców art. 18) and then use a reduced
+  base for 24 months (sus art. 18a). Health insurance contributions are in a
+  separate act, not in the corpus; so is coordination with another EU state's
+  insurance (A1).

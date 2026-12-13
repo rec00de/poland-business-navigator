@@ -29,17 +29,28 @@ EU_EEA_CH = frozenset(
 )
 
 
-def _citizenship_eu_eea(sheet: FactSheet) -> Fact[bool]:
-    source = sheet.citizenship_country
+def _in_eu_eea(source: Fact[str]) -> Fact[bool]:
     if not source.known:
         return Fact(status=source.status)
     return Fact(value=source.value in EU_EEA_CH, status=FactStatus.KNOWN)
 
 
+def _citizenship_eu_eea(sheet: FactSheet) -> Fact[bool]:
+    return _in_eu_eea(sheet.citizenship_country)
+
+
+def _company_eu_eea(sheet: FactSheet) -> Fact[bool]:
+    return _in_eu_eea(sheet.company_country)
+
+
 # Facts computed in code from other facts, usable in conditions like stored ones.
 DERIVED_FACTS: dict[str, tuple[type, Callable[[FactSheet], Fact[Any]]]] = {
     "citizenship_eu_eea": (bool, _citizenship_eu_eea),
+    "company_eu_eea": (bool, _company_eu_eea),
 }
+
+# The stored fact each derived fact comes from: what to ask, or report as missing.
+DERIVED_FROM: dict[str, str] = {"citizenship_eu_eea": "citizenship_country", "company_eu_eea": "company_country"}
 
 
 class Applicability(StrEnum):

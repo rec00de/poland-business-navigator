@@ -15,6 +15,11 @@ expected_factsheet:
   city: Warsaw
   polish_entity: none
   manages_polish_company: true
+# Catalog cards that should apply (coverage gate). Add ids as new cards are written.
+gold_obligations:
+  - pl.legal_form.non_eu_company_forms_only
+  - pl.cit.polish_company
+  - pl.residence.managing_director
 must_cover:
   - sp. z o.o. as the available legal form
   - KRS registration

@@ -16,6 +16,13 @@ expected_factsheet:
   forms_considered: [sp_zoo, psa]
   founders: 2
   plans_equity_incentives: true
+# Catalog cards that should apply (coverage gate). Add ids as new cards are written.
+gold_obligations:
+  - pl.krs.sp_zoo_registration
+  - pl.vat.registration_or_exemption
+  - pl.cit.polish_company
+  - pl.ksh.sp_zoo_capital
+  - pl.ksh.psa_formation
 must_cover:
   - Capital rules of each form
   - Registration

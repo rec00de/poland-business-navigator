@@ -1,0 +1,30 @@
+# Non-EU citizens without a qualifying stay in Poland may do business only through a company.
+id: pl.legal_form.non_eu_company_forms_only
+title: Use a company form (no sole proprietorship) as a non-EU founder living abroad
+section: legal_form
+scenarios: [it_services]
+status: reviewed
+reviewed_on: 2026-12-13
+applies_when:
+  all:
+    - fact: applicant_type
+      eq: person
+    - fact: citizenship_eu_eea
+      eq: false
+    - fact: residence_basis
+      in: [not_resident, visa]
+legal_basis:
+  - act: przedsiebiorcy_zagraniczni
+    unit: art. 4 ust. 3
+  - act: przedsiebiorcy_zagraniczni
+    unit: art. 4 ust. 2
+  - act: ksh
+    unit: art. 151 § 1
+authority: Minister właściwy do spraw gospodarki
+flags: [always_review]
+notes: >
+  Non-EU citizens who do not hold one of the residence bases in art. 4 ust. 2
+  (e.g. they live abroad or stay on a visa) may do business in Poland only as a
+  limited partnership, partnership limited by shares, sp. z o.o., PSA or S.A.
+  (art. 4 ust. 3), unless an international agreement says otherwise. A
+  sp. z o.o. may be formed by one person (KSH art. 151 § 1).

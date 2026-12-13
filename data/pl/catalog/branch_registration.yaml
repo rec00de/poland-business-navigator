@@ -1,0 +1,32 @@
+# A foreign company may operate in Poland through a branch registered in the KRS.
+id: pl.branch.registration
+title: Register a branch of your foreign company in the KRS
+section: legal_form
+scenarios: [it_services]
+status: reviewed
+reviewed_on: 2026-12-13
+applies_when:
+  any:
+    - fact: forms_considered
+      contains: branch
+    - fact: polish_entity
+      eq: branch
+legal_basis:
+  - act: przedsiebiorcy_zagraniczni
+    unit: art. 14
+  - act: przedsiebiorcy_zagraniczni
+    unit: art. 15
+  - act: przedsiebiorcy_zagraniczni
+    unit: art. 16
+  - act: przedsiebiorcy_zagraniczni
+    unit: art. 17
+  - act: przedsiebiorcy_zagraniczni
+    unit: art. 19
+authority: Sąd rejestrowy (KRS)
+notes: >
+  EU/EEA companies may set up a branch; others only on reciprocity, unless a
+  ratified agreement provides otherwise (art. 14). A branch may only carry out
+  the activity the company carries out abroad (art. 15), needs a person
+  authorised to represent the company (art. 16), may start only after its KRS
+  entry (art. 17), and keeps separate accounts in Polish under the name
+  "oddział w Polsce" (art. 19).

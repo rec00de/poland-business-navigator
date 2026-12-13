@@ -15,6 +15,11 @@ expected_factsheet:
   polish_entity: none
   office_in_poland: false
   employees_in_poland: 0
+# Catalog cards that should apply (coverage gate). Add ids as new cards are written.
+gold_obligations:
+  - pl.cit.permanent_establishment_risk
+  - pl.vat.reverse_charge_foreign_supplier
+  - pl.cross_border.eu_temporary_services
 must_cover:
   - No Polish entity is needed
   - B2B VAT reverse charge

@@ -1,0 +1,29 @@
+# B2B services from a foreign supplier to Polish businesses: the client accounts for VAT.
+id: pl.vat.reverse_charge_foreign_supplier
+title: VAT on B2B services to Polish clients without a Polish establishment (reverse charge)
+section: vat
+scenarios: [it_services]
+status: reviewed
+reviewed_on: 2026-12-13
+applies_when:
+  all:
+    - fact: applicant_type
+      eq: company
+    - fact: polish_entity
+      eq: none
+    - fact: client_type
+      in: [b2b, both]
+    - fact: clients_in
+      contains: poland
+legal_basis:
+  - act: vat
+    unit: art. 28b ust. 1
+  - act: vat
+    unit: art. 17 ust. 1 pkt 4
+authority: Naczelnik urzędu skarbowego
+notes: >
+  B2B services are supplied where the client has its seat (art. 28b ust. 1), so
+  services to Polish businesses are supplied in Poland. When the supplier has no
+  seat or fixed establishment in Poland, the Polish business client is the
+  taxpayer (art. 17 ust. 1 pkt 4: reverse charge). B2C sales and services with
+  special place-of-supply rules are not covered.

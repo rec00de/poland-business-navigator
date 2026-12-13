@@ -1,0 +1,31 @@
+# An EU company may provide services in Poland temporarily without registering there.
+id: pl.cross_border.eu_temporary_services
+title: Provide services temporarily from another EU country without a Polish registration
+section: registration
+scenarios: [it_services]
+status: reviewed
+reviewed_on: 2026-12-13
+applies_when:
+  all:
+    - fact: applicant_type
+      eq: company
+    - fact: company_eu_eea
+      eq: true
+    - fact: polish_entity
+      eq: none
+    - fact: employees_in_poland
+      lte: 0
+    - fact: office_in_poland
+      eq: false
+legal_basis:
+  - act: przedsiebiorcy_zagraniczni
+    unit: art. 5 ust. 1
+  - act: przedsiebiorcy_zagraniczni
+    unit: art. 5 ust. 2
+authority: Minister właściwy do spraw gospodarki
+notes: >
+  A service provider from an EU/EEA state may provide services in Poland
+  temporarily without an entry in the KRS or CEIDG (art. 5 ust. 1). Regulated
+  activities may still need a licence or permit (art. 5 ust. 2). Whether the
+  activity stays "temporary" depends on its duration, frequency and continuity,
+  which the statute does not quantify.

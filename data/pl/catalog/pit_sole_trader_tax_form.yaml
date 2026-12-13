@@ -1,0 +1,37 @@
+# A sole trader chooses how business income is taxed: scale, flat 19% or lump sum.
+id: pl.pit.sole_trader_tax_form
+title: Choose how your business income is taxed
+section: tax
+scenarios: [it_services]
+status: reviewed
+reviewed_on: 2026-12-13
+applies_when:
+  all:
+    - fact: applicant_type
+      eq: person
+    - any:
+        - fact: forms_considered
+          contains: sole_proprietorship
+        - fact: polish_entity
+          eq: sole_proprietorship
+legal_basis:
+  - act: pit
+    unit: art. 9a ust. 1
+  - act: pit
+    unit: art. 9a ust. 2
+  - act: pit
+    unit: art. 27 ust. 1
+  - act: pit
+    unit: art. 30c ust. 1
+  - act: ryczalt
+    unit: art. 9 ust. 1
+  - act: ryczalt
+    unit: art. 12 ust. 1
+authority: Naczelnik urzędu skarbowego
+notes: >
+  By default, business income is taxed on the progressive scale, 12% and 32%
+  above PLN 120,000 (PIT art. 9a ust. 1, art. 27 ust. 1). Instead you can choose
+  the flat 19% rate (art. 9a ust. 2, art. 30c) or the lump sum on revenue
+  (ryczałt), by a written statement filed by the 20th of the month after the
+  first revenue (art. 9a ust. 2; ryczałt act art. 9 ust. 1). Lump-sum rates
+  depend on the activity (ryczałt act art. 12 ust. 1).

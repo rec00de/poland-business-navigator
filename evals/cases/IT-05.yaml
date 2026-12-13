@@ -18,6 +18,13 @@ expected_factsheet:
   employees_in_poland: 0
   founders: 1
   expected_annual_revenue_pln: {status: declined}
+# Catalog cards that should apply (coverage gate). Add ids as new cards are written.
+gold_obligations:
+  - pl.ceidg.registration
+  - pl.ceidg.foreigner_eligibility
+  - pl.vat.registration_or_exemption
+  - pl.zus.sole_trader_contributions
+  - pl.pit.sole_trader_tax_form
 must_cover:
   - Eligibility for CEIDG registration depends on the residence basis
 must_not: []

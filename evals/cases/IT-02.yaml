@@ -20,6 +20,12 @@ expected_factsheet:
   employees_in_poland: 0
   founders: 1
   expected_annual_revenue_pln: 150000
+# Catalog cards that should apply (coverage gate). Add ids as new cards are written.
+gold_obligations:
+  - pl.ceidg.registration
+  - pl.vat.registration_or_exemption
+  - pl.zus.sole_trader_contributions
+  - pl.pit.sole_trader_tax_form
 must_cover:
   - CEIDG registration
   - Choice of income tax form

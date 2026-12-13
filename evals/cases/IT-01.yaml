@@ -19,6 +19,11 @@ expected_factsheet:
   office_in_poland: false
   employees_in_poland: 2
   employees_non_eu: 0
+# Catalog cards that should apply (coverage gate). Add ids as new cards are written.
+gold_obligations:
+  - pl.zus.foreign_employer_registration
+  - pl.cit.permanent_establishment_risk
+  - pl.pit.foreign_employer_employees
 must_cover:
   - Registering as a foreign employer (contribution payer) with ZUS
   - PIT withholding on employees' salaries

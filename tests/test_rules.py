@@ -148,12 +148,25 @@ def test_loader_rejects_duplicate_ids(tmp_path: Path) -> None:
 
 # Rows: card ids. Columns: IT-01 … IT-08.
 EXPECTED = {
-    "pl.zus.foreign_employer_registration": [A, N, N, A, N, N, A, N],
-    "pl.ceidg.registration":                [N, A, M, N, A, N, N, N],
-    "pl.ceidg.foreigner_eligibility":       [N, N, M, N, A, N, N, N],
-    "pl.vat.registration_or_exemption":     [M, A, M, A, A, M, M, A],
-    "pl.krs.sp_zoo_registration":           [M, N, M, A, N, M, M, A],
-    "pl.cit.permanent_establishment_risk":  [A, N, N, A, N, A, A, N],
+    "pl.branch.registration":                      [M, N, M, A, N, M, M, N],
+    "pl.ceidg.foreigner_eligibility":              [N, N, M, N, A, N, N, N],
+    "pl.ceidg.registration":                       [N, A, M, N, A, N, N, N],
+    "pl.cit.permanent_establishment_risk":         [A, N, N, A, N, A, A, N],
+    "pl.cit.polish_company":                       [M, N, A, A, N, M, M, A],
+    "pl.cross_border.eu_temporary_services":       [N, N, N, N, N, A, N, N],
+    "pl.krs.sp_zoo_registration":                  [M, N, M, A, N, M, M, A],
+    "pl.ksh.psa_formation":                        [M, N, M, N, N, M, M, A],
+    "pl.ksh.sp_zoo_capital":                       [M, N, M, A, N, M, M, A],
+    "pl.legal_form.non_eu_company_forms_only":     [N, N, A, N, N, N, N, N],
+    "pl.pit.employer_withholding":                 [M, N, M, A, N, N, M, M],
+    "pl.pit.foreign_employer_employees":           [A, N, N, A, N, N, A, N],
+    "pl.pit.sole_trader_tax_form":                 [N, A, M, N, A, N, N, N],
+    "pl.residence.managing_director":              [N, N, A, N, M, N, N, N],
+    "pl.vat.registration_or_exemption":            [M, A, M, A, A, M, M, A],
+    "pl.vat.reverse_charge_foreign_supplier":      [N, N, N, N, N, A, M, N],
+    "pl.work.permit_non_eu_employees":             [N, N, M, M, N, N, A, M],
+    "pl.zus.foreign_employer_registration":        [A, N, N, A, N, N, A, N],
+    "pl.zus.sole_trader_contributions":            [N, A, M, N, A, N, N, N],
 }  # fmt: skip
 
 

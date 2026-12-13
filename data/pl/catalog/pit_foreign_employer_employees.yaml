@@ -1,0 +1,27 @@
+# Employees of a foreign employer with no Polish payer pay their own PIT advances.
+id: pl.pit.foreign_employer_employees
+title: PIT on salaries paid by a foreign employer without a Polish entity
+section: zus_employment
+scenarios: [it_services]
+status: reviewed
+reviewed_on: 2026-12-13
+applies_when:
+  all:
+    - fact: applicant_type
+      eq: company
+    - fact: employees_in_poland
+      gt: 0
+    - fact: polish_entity
+      eq: none
+legal_basis:
+  - act: pit
+    unit: art. 44 ust. 1a
+  - act: pit
+    unit: art. 32 ust. 1
+authority: Naczelnik urzędu skarbowego
+flags: [always_review]
+notes: >
+  Employees who receive salary from a foreign employer without a Polish payer
+  pay their monthly PIT advances themselves (art. 44 ust. 1a pkt 1). Whether the
+  foreign employer becomes a payer (e.g. through a permanent establishment) and
+  how the double tax treaty allocates taxing rights are not in the corpus.
