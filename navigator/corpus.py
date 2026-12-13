@@ -180,11 +180,30 @@ def _delete_version(conn: sqlite3.Connection, version_id: int) -> None:
 def get_unit(conn: sqlite3.Connection, source_id: str, unit_path: str) -> sqlite3.Row | None:
     """The chunk holding `unit_path` in the active version of a source, or None."""
     return conn.execute(
-        "SELECT c.*, sv.text_eli, sv.legal_state_date, sv.announced_on, sv.amendments_after_json "
+        "SELECT c.*, sv.source_id, sv.text_eli, sv.legal_state_date, sv.announced_on, sv.amendments_after_json, "
+        "s.title AS act_title, s.kind AS source_kind "
         "FROM unit_index u JOIN source_version sv ON sv.id = u.version_id JOIN chunk c ON c.id = u.chunk_id "
+        "JOIN source s ON s.id = sv.source_id "
         "WHERE sv.source_id = ? AND sv.status = 'active' AND u.unit_path = ?",
         (source_id, normalize_unit_path(unit_path)),
     ).fetchone()
+
+
+def snapshot(conn: sqlite3.Connection) -> dict[str, dict[str, object]]:
+    """Which text of each act is active: stored with every run so a report can be dated."""
+    rows = conn.execute(
+        "SELECT source_id, text_eli, legal_state_date, announced_on, amendments_after_json "
+        "FROM source_version WHERE status = 'active' ORDER BY source_id"
+    ).fetchall()
+    return {
+        r["source_id"]: {
+            "text_eli": r["text_eli"],
+            "legal_state_date": r["legal_state_date"],
+            "announced_on": r["announced_on"],
+            "amendments_after": len(json.loads(r["amendments_after_json"])),
+        }
+        for r in rows
+    }
 
 
 def search(conn: sqlite3.Connection, query: str, limit: int = 6) -> list[sqlite3.Row]:

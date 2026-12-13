@@ -12,7 +12,7 @@ from navigator import cli
 from navigator.catalog import load_catalog
 from navigator.config import ROLES, Role
 from navigator.evaluation import Totals, load_cases, score_intake
-from navigator.intake import (
+from navigator.pipeline.intake import (
     PROMPT_VERSION,
     QUESTIONS,
     SYSTEM_PROMPT,
@@ -203,21 +203,23 @@ def test_eval_cases_load_and_score_perfectly_against_themselves() -> None:
     assert [c.id for c in load_cases(only=["IT-03"])] == ["IT-03"]
 
 
-def test_run_no_input_writes_trace(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+def test_run_facts_only_writes_trace(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     client, _ = fake_client(GOOD_REPLY)
-    monkeypatch.setattr(cli, "make_llm_client", lambda: client)
-    monkeypatch.setenv("NAVIGATOR_RUNS_DIR", str(tmp_path))
+    monkeypatch.setattr(cli, "make_llm_client", lambda db: client)
+    monkeypatch.setenv("NAVIGATOR_RUNS_DIR", str(tmp_path / "runs"))
+    monkeypatch.setenv("NAVIGATOR_RUNS_DB", str(tmp_path / "runs.sqlite"))
+    monkeypatch.setenv("NAVIGATOR_CORPUS_DB", str(tmp_path / "corpus.sqlite"))  # empty: fine with --facts-only
     cli.get_settings.cache_clear()
     try:
-        result = CliRunner().invoke(cli.app, ["run", "--no-input", TEXT])
+        result = CliRunner().invoke(cli.app, ["run", "--no-input", "--facts-only", TEXT])
     finally:
         cli.get_settings.cache_clear()
 
     assert result.exit_code == 0, result.output
     assert "Warsaw" in result.output
-    [trace_file] = tmp_path.glob("*.json")
+    [trace_file] = (tmp_path / "runs").glob("*.json")
     trace = json.loads(trace_file.read_text())
-    assert trace["prompt_version"] == PROMPT_VERSION
+    assert trace["prompt_versions"]["intake"] == PROMPT_VERSION
     assert trace["confirmed_by_user"] is False
     assert trace["factsheet"]["citizenship_country"]["value"] == "IN"
     assert trace["cards"]["pl.ceidg.foreigner_eligibility"]["status"] == "depends_on_missing_fact"

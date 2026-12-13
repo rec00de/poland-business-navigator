@@ -1,31 +1,38 @@
 """Command-line interface: `navigator run`, `ingest`, `show`, `eval`, `label`, `export-pairs`, `ping`."""
 
 import json
+import sqlite3
+import subprocess
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from typing import Literal
 
 import typer
 from pydantic import BaseModel
 from rich.console import Console
+from rich.markdown import Markdown
 from rich.table import Table
 
 from navigator.catalog import load_catalog
-from navigator.config import Role
-from navigator.corpus import get_unit, open_corpus_db
+from navigator.config import ROLES, Role
+from navigator.corpus import get_unit, open_corpus_db, snapshot
 from navigator.evaluation import Totals, load_cases, score_intake
 from navigator.evaluation import show as show_fact
 from navigator.ingest.build import ingest_source
 from navigator.ingest.chunker import normalize_unit_path
 from navigator.ingest.eli import EliClient
 from navigator.ingest.sources import load_sources
-from navigator.intake import PROMPT_VERSION, Issue, confirm_all, extract, follow_up_questions, merge
 from navigator.llm import LLMClient
+from navigator.pipeline.draft import PROMPT_VERSION as DRAFT_PROMPT
+from navigator.pipeline.intake import PROMPT_VERSION as INTAKE_PROMPT
+from navigator.pipeline.intake import Issue, confirm_all, extract, follow_up_questions, merge
+from navigator.pipeline.report import build_report
+from navigator.pipeline.write import PROMPT_VERSION as WRITE_PROMPT
 from navigator.rules import Applicability, evaluate_catalog
 from navigator.schemas import FactSheet, FactStatus
 from navigator.settings import get_settings
-from navigator.store import open_runs_db
+from navigator.store import finish_run, insert_run, open_runs_db, save_facts
 
 app = typer.Typer(help="Poland Business Navigator v0.", no_args_is_help=True)
 
@@ -38,9 +45,16 @@ DISCLAIMER = (
 MAX_QUESTION_ROUNDS = 2
 
 
-def make_llm_client() -> LLMClient:
-    settings = get_settings()
-    return LLMClient(open_runs_db(settings.runs_db), settings=settings)
+def make_llm_client(db: sqlite3.Connection) -> LLMClient:
+    return LLMClient(db, settings=get_settings())
+
+
+def git_sha() -> str | None:
+    try:
+        out = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True, timeout=5)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return out.stdout.strip() or None
 
 
 def print_facts(console: Console, sheet: FactSheet) -> None:
@@ -66,11 +80,18 @@ def print_issues(console: Console, issues: list[Issue]) -> None:
 @app.command()
 def run(
     text: str = typer.Argument(None, help="Your situation in a few sentences (asked for if omitted)."),
-    no_input: bool = typer.Option(False, "--no-input", help="No questions or confirmation: extract and stop."),
+    no_input: bool = typer.Option(False, "--no-input", help="No questions or confirmation; facts stay unconfirmed."),
+    facts_only: bool = typer.Option(False, "--facts-only", help="Stop after facts and the obligations list (no report)."),
 ) -> None:
-    """Interview the user: extract facts, ask follow-up questions, confirm, and list applicable obligations."""
+    """Interview the user, confirm the facts, and write a cited Markdown report plus a JSON trace."""
     console = Console()
     settings = get_settings()
+    corpus_conn = open_corpus_db(settings.corpus_db)
+    corpus = snapshot(corpus_conn)
+    if not facts_only and not corpus:
+        console.print("[red]The corpus is empty.[/] Run `navigator ingest` first, or use --facts-only.")
+        raise typer.Exit(1)
+
     console.print(f"[dim]{DISCLAIMER}[/]\n")
     if not no_input and not typer.confirm("Continue?", default=True):
         raise typer.Exit(0)
@@ -78,14 +99,18 @@ def run(
         text = typer.prompt("Describe your situation")
 
     run_id = datetime.now().strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:6]
-    client = make_llm_client()
+    as_of = date.today().isoformat()
+    runs_conn = open_runs_db(settings.runs_db)
+    insert_run(
+        runs_conn, run_id, as_of_date=as_of, corpus=corpus, catalog_git_sha=git_sha(),
+        config={role.value: cfg.model for role, cfg in ROLES.items()},
+    )  # fmt: skip
+    client = make_llm_client(runs_conn)
     cards = load_catalog()
     transcript = text
-    calls = []
 
     with console.status("Reading your description…"):
         result = extract(client, transcript, run_id=run_id)
-    calls.append(result.call)
     sheet, issues = result.sheet, result.issues
 
     # Follow-up questions for facts that block a card. Empty answer = skip.
@@ -107,7 +132,6 @@ def run(
         transcript += "\n\n" + "\n\n".join(answers)
         with console.status("Updating facts…"):
             result = extract(client, transcript, run_id=run_id)
-        calls.append(result.call)
         sheet, issues = merge(sheet, result.sheet), result.issues
 
     console.print("\n[bold]Facts[/]")
@@ -124,10 +148,10 @@ def run(
         transcript += f"\n\nCorrection: {correction}"
         with console.status("Updating facts…"):
             result = extract(client, transcript, run_id=run_id)
-        calls.append(result.call)
         sheet = merge(sheet, result.sheet)
         print_facts(console, sheet)
         print_issues(console, result.issues)
+    save_facts(runs_conn, run_id, sheet.model_dump(mode="json"))
 
     results = evaluate_catalog(cards, sheet)
     titles = {card.id: card.title for card in cards}
@@ -140,23 +164,46 @@ def run(
     skipped = sum(r.status is Applicability.DOES_NOT_APPLY for r in results.values())
     console.print(f"  [dim]{skipped} other obligation(s) do not apply[/]")
 
-    cost = sum(c.cost_usd or 0 for c in calls)
-    trace = {
+    trace: dict[str, object] = {
         "run_id": run_id,
-        "prompt_version": PROMPT_VERSION,
+        "as_of": as_of,
+        "prompt_versions": {"intake": INTAKE_PROMPT, "draft": DRAFT_PROMPT, "write": WRITE_PROMPT},
         "confirmed_by_user": confirmed,
         "transcript": transcript,
         "factsheet": sheet.model_dump(mode="json"),
         "issues": [vars(i) for i in issues],
         "cards": {card_id: {"status": r.status.value, "missing_facts": list(r.missing_facts)} for card_id, r in results.items()},
-        "llm_call_ids": [c.call_id for c in calls],
-        "cost_usd": cost,
     }
     settings.runs_dir.mkdir(parents=True, exist_ok=True)
+
+    if not facts_only:
+        console.print()
+        with console.status("Drafting…") as status:
+            report = build_report(
+                client, corpus_conn, runs_conn, cards, sheet, run_id=run_id, as_of=as_of, corpus=corpus,
+                confirmed=confirmed, progress=lambda msg: status.update(msg + "…"),
+            )  # fmt: skip
+        report_path = settings.runs_dir / f"{run_id}.md"
+        report_path.write_text(report.markdown, encoding="utf-8")
+        console.print(Markdown(report.markdown))
+        accepted = [c for c in report.claims if c.accepted]
+        trace["report"] = str(report_path)
+        trace["claims"] = [
+            {"id": c.id, "card": c.card.id, "text": c.text, "accepted": c.accepted, "attempt": c.attempt, "note": c.note,
+             "citations": [vars(x) for x in c.citations]}
+            for c in report.claims
+        ]  # fmt: skip
+        trace["uncited_sentences"] = report.written.uncited
+        console.print(
+            f"\n[dim]{len(accepted)} claim(s) passed the quote check, {len(report.claims) - len(accepted)} dropped, "
+            f"{len(report.written.uncited)} uncited sentence(s) removed. Report: {report_path}[/]"
+        )
+
+    cost = finish_run(runs_conn, run_id)
+    trace["cost_usd"] = cost
     trace_path = settings.runs_dir / f"{run_id}.json"
     trace_path.write_text(json.dumps(trace, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
-    console.print(f"\n[dim]{len(calls)} model call(s), ${cost:.4f}. Trace: {trace_path}[/]")
-    console.print("[dim]The cited report is not built yet: next pipeline steps.[/]")
+    console.print(f"[dim]Cost ${cost:.4f}. Trace: {trace_path}[/]")
 
 
 @app.command()
@@ -233,7 +280,7 @@ def eval_(
         console.print("[red]No matching cases.[/]")
         raise typer.Exit(1)
 
-    client = make_llm_client()
+    client = make_llm_client(open_runs_db(get_settings().runs_db))
     run_id = "eval-" + datetime.now().strftime("%Y%m%d-%H%M%S")
     totals, report, cost = Totals(), [], 0.0
     for c in cases:
@@ -270,7 +317,7 @@ def eval_(
     out_dir = Path("evals/results")
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / f"{run_id}-{stage}.json"
-    summary = {"run_id": run_id, "stage": stage, "prompt_version": PROMPT_VERSION, "totals": vars(totals),
+    summary = {"run_id": run_id, "stage": stage, "prompt_version": INTAKE_PROMPT, "totals": vars(totals),
                "recall": totals.recall, "precision": totals.precision, "cost_usd": cost, "cases": report}  # fmt: skip
     out.write_text(json.dumps(summary, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
     console.print(f"[dim]Results: {out}[/]")
