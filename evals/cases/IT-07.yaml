@@ -22,5 +22,7 @@ gold_obligations:
 must_cover:
   - An employer entity in Poland is needed
   - Work permit procedure
-  - Realistic timeline
+  - Work permit validity (at most 3 years)
+# Processing times are not in the statutes and the tool must not predict them
+# (design doc: no predictions about discretionary outcomes).
 must_not: []

@@ -1,0 +1,28 @@
+[project]
+name = "navigator-search"
+version = "0.1.0"
+description = "Optional semantic and lemma search over the navigator corpus (BGE-M3, spaCy)"
+requires-python = ">=3.12"
+dependencies = [
+    "navigator",
+    "numpy>=2.5",
+    "torch>=2.15",
+    "sentence-transformers>=6.3",
+    "spacy>=3.8.21,<3.9",
+    "pl-core-news-md",
+]
+
+[project.scripts]
+navigator-search = "navigator_search.cli:app"
+
+[tool.uv.sources]
+navigator = { workspace = true }
+# spaCy models are not on PyPI; this wheel matches spaCy 3.8.
+pl-core-news-md = { url = "https://github.com/explosion/spacy-models/releases/download/pl_core_news_md-3.8.0/pl_core_news_md-3.8.0-py3-none-any.whl" }
+
+[build-system]
+requires = ["uv_build>=0.12.23,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""

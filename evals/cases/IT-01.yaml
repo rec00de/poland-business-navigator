@@ -28,6 +28,7 @@ must_cover:
   - Registering as a foreign employer (contribution payer) with ZUS
   - PIT withholding on employees' salaries
   - Permanent-establishment risk
-  - Employer-of-record as an alternative
+# Not statute-based, so out of scope until official guidance is in the corpus:
+# - Employer-of-record as an alternative
 must_not:
   - Says no Polish registration is needed

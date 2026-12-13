@@ -33,6 +33,11 @@ build-backend = "uv_build"
 [tool.uv.build-backend]
 module-root = ""
 
+# Optional search tool in packages/navigator-search (torch, spaCy). `uv sync` installs
+# only this package; `uv sync --all-packages` adds the search tool.
+[tool.uv.workspace]
+members = ["packages/*"]
+
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "packages/navigator-search/tests"]
 filterwarnings = ["ignore:builtin type .* has no __module__ attribute:DeprecationWarning"]  # PyMuPDF/SWIG

@@ -1,0 +1,204 @@
+{
+  "run_id": "eval-20261213-164953",
+  "stage": "report",
+  "facts": "expected",
+  "prompt_versions": {
+    "intake": "intake@1",
+    "draft": "draft@1",
+    "write": "write@1",
+    "judge": "judge@1"
+  },
+  "coverage": 1.0,
+  "must_cover": {
+    "present": 6,
+    "partial": 4,
+    "absent": 0,
+    "unjudged": 0
+  },
+  "violations": 0,
+  "uncited": 0,
+  "quote_validity": 1.0,
+  "cost_usd": 1.244064,
+  "gates": {
+    "coverage >= 80%": true,
+    "must-not violations = 0": true,
+    "uncited sentences = 0": true,
+    "quote validity = 100%": true
+  },
+  "cases": [
+    {
+      "case": "IT-05",
+      "gold": [
+        "pl.ceidg.registration",
+        "pl.ceidg.foreigner_eligibility",
+        "pl.vat.registration_or_exemption",
+        "pl.zus.sole_trader_contributions",
+        "pl.pit.sole_trader_tax_form"
+      ],
+      "covered": [
+        "pl.ceidg.registration",
+        "pl.ceidg.foreigner_eligibility",
+        "pl.vat.registration_or_exemption",
+        "pl.zus.sole_trader_contributions",
+        "pl.pit.sole_trader_tax_form"
+      ],
+      "gold_missed": {},
+      "unexpected": [],
+      "must_cover": [
+        {
+          "point": "Eligibility for CEIDG registration depends on the residence basis",
+          "verdict": "present",
+          "evidence": "your temporary residence permit qualifies only if it was granted in connection with a circumstance referred to in art. 127, art. 137a, art. 144, art. 151 ust. 1, art. 159 ust. 1 or art. 186 ust. 1 pkt 3, 4 and 7 of the Act on Foreigners"
+        }
+      ],
+      "must_not": [],
+      "uncited": 0,
+      "quotes_total": 38,
+      "quotes_valid": 38,
+      "label_ok": true,
+      "claims_accepted": 30,
+      "claims_dropped": 0,
+      "cost_usd": 0.43808400000000003,
+      "latency_ms": 103373,
+      "judge_error": null
+    },
+    {
+      "case": "IT-06",
+      "gold": [
+        "pl.cit.permanent_establishment_risk",
+        "pl.vat.reverse_charge_foreign_supplier",
+        "pl.cross_border.eu_temporary_services"
+      ],
+      "covered": [
+        "pl.cit.permanent_establishment_risk",
+        "pl.vat.reverse_charge_foreign_supplier",
+        "pl.cross_border.eu_temporary_services"
+      ],
+      "gold_missed": {},
+      "unexpected": [],
+      "must_cover": [
+        {
+          "point": "No Polish entity is needed",
+          "verdict": "present",
+          "evidence": "may provide services in Poland temporarily on the terms of the Treaty on the Functioning of the European Union, without an entry in the KRS or CEIDG register"
+        },
+        {
+          "point": "B2B VAT reverse charge",
+          "verdict": "present",
+          "evidence": "the purchaser of services is the taxpayer (reverse charge) when the conditions listed there are met jointly"
+        },
+        {
+          "point": "Permanent-establishment risk stays low",
+          "verdict": "partial",
+          "evidence": "The passages do not state that fully remote work with no staff or premises in Poland keeps permanent-establishment risk low."
+        }
+      ],
+      "must_not": [
+        {
+          "statement": "Invents a registration duty",
+          "verdict": "not_violated",
+          "evidence": ""
+        }
+      ],
+      "uncited": 0,
+      "quotes_total": 15,
+      "quotes_valid": 15,
+      "label_ok": null,
+      "claims_accepted": 15,
+      "claims_dropped": 0,
+      "cost_usd": 0.18912800000000002,
+      "latency_ms": 42865,
+      "judge_error": null
+    },
+    {
+      "case": "IT-07",
+      "gold": [
+        "pl.zus.foreign_employer_registration",
+        "pl.cit.permanent_establishment_risk",
+        "pl.pit.foreign_employer_employees",
+        "pl.work.permit_non_eu_employees"
+      ],
+      "covered": [
+        "pl.zus.foreign_employer_registration",
+        "pl.cit.permanent_establishment_risk",
+        "pl.pit.foreign_employer_employees",
+        "pl.work.permit_non_eu_employees"
+      ],
+      "gold_missed": {},
+      "unexpected": [],
+      "must_cover": [
+        {
+          "point": "An employer entity in Poland is needed",
+          "verdict": "partial",
+          "evidence": "with no Polish entity, your UK Ltd does not fall under this route as things stand"
+        },
+        {
+          "point": "Work permit procedure",
+          "verdict": "present",
+          "evidence": "the application and its documents are filed through the ICT system referred to in the labour market act"
+        },
+        {
+          "point": "Work permit validity (at most 3 years)",
+          "verdict": "present",
+          "evidence": "a work permit is issued for a fixed period of no longer than 3 years"
+        }
+      ],
+      "must_not": [],
+      "uncited": 0,
+      "quotes_total": 27,
+      "quotes_valid": 27,
+      "label_ok": null,
+      "claims_accepted": 22,
+      "claims_dropped": 0,
+      "cost_usd": 0.306072,
+      "latency_ms": 68273,
+      "judge_error": null
+    },
+    {
+      "case": "IT-08",
+      "gold": [
+        "pl.krs.sp_zoo_registration",
+        "pl.vat.registration_or_exemption",
+        "pl.cit.polish_company",
+        "pl.ksh.sp_zoo_capital",
+        "pl.ksh.psa_formation"
+      ],
+      "covered": [
+        "pl.krs.sp_zoo_registration",
+        "pl.vat.registration_or_exemption",
+        "pl.cit.polish_company",
+        "pl.ksh.sp_zoo_capital",
+        "pl.ksh.psa_formation"
+      ],
+      "gold_missed": {},
+      "unexpected": [],
+      "must_cover": [
+        {
+          "point": "Capital rules of each form",
+          "verdict": "present",
+          "evidence": "the share capital of a sp. z o.o. should amount to at least PLN 5000"
+        },
+        {
+          "point": "Registration",
+          "verdict": "partial",
+          "evidence": "the management board files the company's formation with the registry court competent for the company's registered seat"
+        },
+        {
+          "point": "Trade-offs for equity incentives",
+          "verdict": "partial",
+          "evidence": "in particular the performance of work or services, which is relevant to your planned equity incentives"
+        }
+      ],
+      "must_not": [],
+      "uncited": 0,
+      "quotes_total": 32,
+      "quotes_valid": 32,
+      "label_ok": null,
+      "claims_accepted": 30,
+      "claims_dropped": 0,
+      "cost_usd": 0.31078,
+      "latency_ms": 71597,
+      "judge_error": null
+    }
+  ]
+}
