@@ -1,0 +1,1024 @@
+{
+  "k": 6,
+  "methods": {
+    "fts_and": {
+      "summary": {
+        "recall": 0.0,
+        "hit": 0.0
+      },
+      "queries": [
+        {
+          "card_id": "pl.branch.registration",
+          "query": "Register a branch of your foreign company in the KRS",
+          "method": "fts_and",
+          "results": [],
+          "found": [],
+          "missed": [
+            "przedsiebiorcy_zagraniczni art. 14",
+            "przedsiebiorcy_zagraniczni art. 15",
+            "przedsiebiorcy_zagraniczni art. 16",
+            "przedsiebiorcy_zagraniczni art. 17",
+            "przedsiebiorcy_zagraniczni art. 19"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.ceidg.foreigner_eligibility",
+          "query": "Check eligibility of a non-EU citizen to run a sole proprietorship",
+          "method": "fts_and",
+          "results": [],
+          "found": [],
+          "missed": [
+            "przedsiebiorcy_zagraniczni art. 4 ust. 2",
+            "przedsiebiorcy_zagraniczni art. 4 ust. 3",
+            "przedsiebiorcy_zagraniczni art. 4 ust. 9"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.ceidg.registration",
+          "query": "Register the business in CEIDG",
+          "method": "fts_and",
+          "results": [],
+          "found": [],
+          "missed": [
+            "prawo_przedsiebiorcow art. 17",
+            "prawo_przedsiebiorcow art. 5 ust. 1"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.cit.permanent_establishment_risk",
+          "query": "Assess permanent-establishment risk",
+          "method": "fts_and",
+          "results": [],
+          "found": [],
+          "missed": [
+            "cit art. 4a pkt 11",
+            "cit art. 3 ust. 2",
+            "cit art. 3 ust. 3 pkt 1"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.cit.polish_company",
+          "query": "Corporate income tax (CIT) for a Polish company",
+          "method": "fts_and",
+          "results": [],
+          "found": [],
+          "missed": [
+            "cit art. 3 ust. 1",
+            "cit art. 19 ust. 1"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.cross_border.eu_temporary_services",
+          "query": "Provide services temporarily from another EU country without a Polish registration",
+          "method": "fts_and",
+          "results": [],
+          "found": [],
+          "missed": [
+            "przedsiebiorcy_zagraniczni art. 5 ust. 1",
+            "przedsiebiorcy_zagraniczni art. 5 ust. 2"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.krs.sp_zoo_registration",
+          "query": "Register a sp. z o.o. in the KRS",
+          "method": "fts_and",
+          "results": [],
+          "found": [],
+          "missed": [
+            "ksh art. 163",
+            "ksh art. 164 § 1",
+            "ksh art. 169 § 1"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.ksh.psa_formation",
+          "query": "Form a simple joint-stock company (PSA)",
+          "method": "fts_and",
+          "results": [],
+          "found": [],
+          "missed": [
+            "ksh art. 300^1 § 1",
+            "ksh art. 300^2 § 2",
+            "ksh art. 300^3 § 1"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.ksh.sp_zoo_capital",
+          "query": "Share capital of a sp. z o.o.",
+          "method": "fts_and",
+          "results": [],
+          "found": [],
+          "missed": [
+            "ksh art. 151 § 1",
+            "ksh art. 154 § 1",
+            "ksh art. 154 § 2"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.legal_form.non_eu_company_forms_only",
+          "query": "Use a company form (no sole proprietorship) as a non-EU founder living abroad",
+          "method": "fts_and",
+          "results": [],
+          "found": [],
+          "missed": [
+            "przedsiebiorcy_zagraniczni art. 4 ust. 3",
+            "przedsiebiorcy_zagraniczni art. 4 ust. 2",
+            "ksh art. 151 § 1"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.pit.employer_withholding",
+          "query": "Withhold PIT advances from employees' salaries",
+          "method": "fts_and",
+          "results": [],
+          "found": [],
+          "missed": [
+            "pit art. 32 ust. 1",
+            "pit art. 38 ust. 1"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.pit.foreign_employer_employees",
+          "query": "PIT on salaries paid by a foreign employer without a Polish entity",
+          "method": "fts_and",
+          "results": [],
+          "found": [],
+          "missed": [
+            "pit art. 44 ust. 1a",
+            "pit art. 32 ust. 1"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.pit.sole_trader_tax_form",
+          "query": "Choose how your business income is taxed",
+          "method": "fts_and",
+          "results": [],
+          "found": [],
+          "missed": [
+            "pit art. 9a ust. 1",
+            "pit art. 9a ust. 2",
+            "pit art. 27 ust. 1",
+            "pit art. 30c ust. 1",
+            "ryczalt art. 9 ust. 1",
+            "ryczalt art. 12 ust. 1"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.residence.managing_director",
+          "query": "Work and residence basis for a non-EU managing director",
+          "method": "fts_and",
+          "results": [],
+          "found": [],
+          "missed": [
+            "praca_cudzoziemcow art. 6 ust. 1",
+            "praca_cudzoziemcow art. 3 ust. 2",
+            "cudzoziemcy art. 142 ust. 1"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.vat.registration_or_exemption",
+          "query": "Register for VAT or use the small-business exemption",
+          "method": "fts_and",
+          "results": [],
+          "found": [],
+          "missed": [
+            "vat art. 96 ust. 1",
+            "vat art. 113 ust. 1",
+            "vat art. 113 ust. 13",
+            "vat art. 97 ust. 3"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.vat.reverse_charge_foreign_supplier",
+          "query": "VAT on B2B services to Polish clients without a Polish establishment (reverse charge)",
+          "method": "fts_and",
+          "results": [],
+          "found": [],
+          "missed": [
+            "vat art. 28b ust. 1",
+            "vat art. 17 ust. 1 pkt 4"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.work.permit_non_eu_employees",
+          "query": "Get work permits for non-EU employees",
+          "method": "fts_and",
+          "results": [],
+          "found": [],
+          "missed": [
+            "praca_cudzoziemcow art. 6 ust. 1",
+            "praca_cudzoziemcow art. 2 pkt 6",
+            "praca_cudzoziemcow art. 8 ust. 1",
+            "praca_cudzoziemcow art. 15",
+            "praca_cudzoziemcow art. 3 ust. 1"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.zus.foreign_employer_registration",
+          "query": "Register as a contribution payer with ZUS",
+          "method": "fts_and",
+          "results": [],
+          "found": [],
+          "missed": [
+            "sus art. 43 ust. 1",
+            "sus art. 36 ust. 2"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.zus.sole_trader_contributions",
+          "query": "Register yourself with ZUS and pay social insurance contributions",
+          "method": "fts_and",
+          "results": [],
+          "found": [],
+          "missed": [
+            "sus art. 6 ust. 1 pkt 5",
+            "sus art. 36 ust. 3",
+            "sus art. 18a ust. 1",
+            "prawo_przedsiebiorcow art. 18 ust. 1"
+          ],
+          "first_rank": null
+        }
+      ]
+    },
+    "fts_or": {
+      "summary": {
+        "recall": 0.0,
+        "hit": 0.0
+      },
+      "queries": [
+        {
+          "card_id": "pl.branch.registration",
+          "query": "Register a branch of your foreign company in the KRS",
+          "method": "fts_or",
+          "results": [
+            "praca_cudzoziemcow:DU-2026-1603:art-2-pkt-9",
+            "vat:DU-2026-1263:art-145c",
+            "praca_cudzoziemcow:DU-2026-1603:art-6",
+            "praca_cudzoziemcow:DU-2026-1603:art-36",
+            "vat:DU-2026-1263:art-2-pkt-15–22",
+            "praca_cudzoziemcow:DU-2026-1603:art-17-ust-1–2"
+          ],
+          "found": [],
+          "missed": [
+            "przedsiebiorcy_zagraniczni art. 14",
+            "przedsiebiorcy_zagraniczni art. 15",
+            "przedsiebiorcy_zagraniczni art. 16",
+            "przedsiebiorcy_zagraniczni art. 17",
+            "przedsiebiorcy_zagraniczni art. 19"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.ceidg.foreigner_eligibility",
+          "query": "Check eligibility of a non-EU citizen to run a sole proprietorship",
+          "method": "fts_or",
+          "results": [
+            "cit:DU-2026-554:art-16n-ust-1-pkt-1–12",
+            "pit:DU-2026-592:art-5a-pkt-39–48",
+            "pit:DU-2026-592:art-5a-pkt-1–13",
+            "cit:DU-2026-554:art-17a",
+            "pit:DU-2026-592:art-23a",
+            "vat:DU-2026-1263:art-130a"
+          ],
+          "found": [],
+          "missed": [
+            "przedsiebiorcy_zagraniczni art. 4 ust. 2",
+            "przedsiebiorcy_zagraniczni art. 4 ust. 3",
+            "przedsiebiorcy_zagraniczni art. 4 ust. 9"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.ceidg.registration",
+          "query": "Register the business in CEIDG",
+          "method": "fts_or",
+          "results": [
+            "ryczalt:DU-2025-843:art-36-ust-7–9",
+            "ryczalt:DU-2025-843:art-9-ust-1–5",
+            "vat:DU-2026-1263:art-145c",
+            "ryczalt:DU-2025-843:art-29",
+            "pit:DU-2026-592:art-9a-ust-1–4a",
+            "cit:DU-2026-554:art-2"
+          ],
+          "found": [],
+          "missed": [
+            "prawo_przedsiebiorcow art. 17",
+            "prawo_przedsiebiorcow art. 5 ust. 1"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.cit.permanent_establishment_risk",
+          "query": "Assess permanent-establishment risk",
+          "method": "fts_or",
+          "results": [],
+          "found": [],
+          "missed": [
+            "cit art. 4a pkt 11",
+            "cit art. 3 ust. 2",
+            "cit art. 3 ust. 3 pkt 1"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.cit.polish_company",
+          "query": "Corporate income tax (CIT) for a Polish company",
+          "method": "fts_or",
+          "results": [
+            "vat:DU-2026-1263:art-127a",
+            "vat:DU-2026-1263:art-128",
+            "vat:DU-2026-1263:art-129",
+            "vat:DU-2026-1263:art-127-ust-1–9",
+            "vat:DU-2026-1263:art-130",
+            "vat:DU-2026-1263:art-109-ust-11f–11j"
+          ],
+          "found": [],
+          "missed": [
+            "cit art. 3 ust. 1",
+            "cit art. 19 ust. 1"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.cross_border.eu_temporary_services",
+          "query": "Provide services temporarily from another EU country without a Polish registration",
+          "method": "fts_or",
+          "results": [
+            "praca_cudzoziemcow:DU-2026-1603:art-108",
+            "cudzoziemcy:DU-2025-1079:art-438-ust-1-pkt-10",
+            "cit:DU-2026-554:art-16-ust-2a-pkt-1–3",
+            "cudzoziemcy:DU-2025-1079:art-430-ust-2-pkt-6a–7",
+            "cudzoziemcy:DU-2025-1079:art-430-ust-1–1",
+            "ksh:DU-2024-18:art-550^18"
+          ],
+          "found": [],
+          "missed": [
+            "przedsiebiorcy_zagraniczni art. 5 ust. 1",
+            "przedsiebiorcy_zagraniczni art. 5 ust. 2"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.krs.sp_zoo_registration",
+          "query": "Register a sp. z o.o. in the KRS",
+          "method": "fts_or",
+          "results": [
+            "ksh:DU-2024-18:art-90",
+            "praca_cudzoziemcow:DU-2026-1603:art-2-pkt-9",
+            "ksh:DU-2024-18:art-160",
+            "ksh:DU-2024-18:art-24",
+            "ksh:DU-2024-18:art-104",
+            "vat:DU-2026-1263:art-145c"
+          ],
+          "found": [],
+          "missed": [
+            "ksh art. 163",
+            "ksh art. 164 § 1",
+            "ksh art. 169 § 1"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.ksh.psa_formation",
+          "query": "Form a simple joint-stock company (PSA)",
+          "method": "fts_or",
+          "results": [
+            "vat:DU-2026-1263:art-13a",
+            "vat:DU-2026-1263:art-13h",
+            "vat:DU-2026-1263:art-109-ust-11–11e",
+            "vat:DU-2026-1263:art-13b",
+            "vat:DU-2026-1263:art-13i",
+            "pit:DU-2026-592:art-26-ust-7b–7d"
+          ],
+          "found": [],
+          "missed": [
+            "ksh art. 300^1 § 1",
+            "ksh art. 300^2 § 2",
+            "ksh art. 300^3 § 1"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.ksh.sp_zoo_capital",
+          "query": "Share capital of a sp. z o.o.",
+          "method": "fts_or",
+          "results": [
+            "ksh:DU-2024-18:art-90",
+            "ksh:DU-2024-18:art-160",
+            "ksh:DU-2024-18:art-24",
+            "ksh:DU-2024-18:art-104",
+            "pit:DU-2026-592:art-26hc",
+            "praca_cudzoziemcow:DU-2026-1603:art-108"
+          ],
+          "found": [],
+          "missed": [
+            "ksh art. 151 § 1",
+            "ksh art. 154 § 1",
+            "ksh art. 154 § 2"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.legal_form.non_eu_company_forms_only",
+          "query": "Use a company form (no sole proprietorship) as a non-EU founder living abroad",
+          "method": "fts_or",
+          "results": [
+            "vat:DU-2026-1263:art-5",
+            "cudzoziemcy:DU-2025-1079:art-7",
+            "pit:DU-2026-592:art-9a-ust-5–9",
+            "prawo_przedsiebiorcow:DU-2026-1484:art-22",
+            "cit:DU-2026-554:art-15-ust-1ha–1hb",
+            "pit:DU-2026-592:art-14-ust-2-pkt-1–7ca"
+          ],
+          "found": [],
+          "missed": [
+            "przedsiebiorcy_zagraniczni art. 4 ust. 3",
+            "przedsiebiorcy_zagraniczni art. 4 ust. 2",
+            "ksh art. 151 § 1"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.pit.employer_withholding",
+          "query": "Withhold PIT advances from employees' salaries",
+          "method": "fts_or",
+          "results": [],
+          "found": [],
+          "missed": [
+            "pit art. 32 ust. 1",
+            "pit art. 38 ust. 1"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.pit.foreign_employer_employees",
+          "query": "PIT on salaries paid by a foreign employer without a Polish entity",
+          "method": "fts_or",
+          "results": [
+            "cudzoziemcy:DU-2025-1079:art-215",
+            "cudzoziemcy:DU-2025-1079:art-197",
+            "vat:DU-2026-1263:art-2-pkt-10–14a",
+            "sus:DU-2026-1474:art-77a",
+            "sus:DU-2026-1474:art-50-ust-1–1e",
+            "ksh:DU-2024-18:art-319"
+          ],
+          "found": [],
+          "missed": [
+            "pit art. 44 ust. 1a",
+            "pit art. 32 ust. 1"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.pit.sole_trader_tax_form",
+          "query": "Choose how your business income is taxed",
+          "method": "fts_or",
+          "results": [
+            "pit:DU-2026-592:art-21-ust-1-pkt-141–147a",
+            "cit:DU-2026-554:art-17-ust-1-pkt-42–47",
+            "cit:DU-2026-554:art-21-ust-1–2",
+            "pit:DU-2026-592:art-22b",
+            "cit:DU-2026-554:art-16b",
+            "pit:DU-2026-592:art-29-ust-1–3"
+          ],
+          "found": [],
+          "missed": [
+            "pit art. 9a ust. 1",
+            "pit art. 9a ust. 2",
+            "pit art. 27 ust. 1",
+            "pit art. 30c ust. 1",
+            "ryczalt art. 9 ust. 1",
+            "ryczalt art. 12 ust. 1"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.residence.managing_director",
+          "query": "Work and residence basis for a non-EU managing director",
+          "method": "fts_or",
+          "results": [
+            "praca_cudzoziemcow:DU-2026-1603:art-108",
+            "cudzoziemcy:DU-2025-1079:art-438-ust-1-pkt-10",
+            "cit:DU-2026-554:art-16-ust-2a-pkt-1–3",
+            "cudzoziemcy:DU-2025-1079:art-430-ust-2-pkt-6a–7",
+            "cudzoziemcy:DU-2025-1079:art-430-ust-1–1",
+            "ksh:DU-2024-18:art-550^18"
+          ],
+          "found": [],
+          "missed": [
+            "praca_cudzoziemcow art. 6 ust. 1",
+            "praca_cudzoziemcow art. 3 ust. 2",
+            "cudzoziemcy art. 142 ust. 1"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.vat.registration_or_exemption",
+          "query": "Register for VAT or use the small-business exemption",
+          "method": "fts_or",
+          "results": [
+            "vat:DU-2026-1263:art-15a-ust-1–12a",
+            "vat:DU-2026-1263:art-8c",
+            "vat:DU-2026-1263:art-116-ust-3–3k",
+            "vat:DU-2026-1263:art-15a-ust-13–15",
+            "vat:DU-2026-1263:art-138g",
+            "vat:DU-2026-1263:art-135"
+          ],
+          "found": [],
+          "missed": [
+            "vat art. 96 ust. 1",
+            "vat art. 113 ust. 1",
+            "vat art. 113 ust. 13",
+            "vat art. 97 ust. 3"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.vat.reverse_charge_foreign_supplier",
+          "query": "VAT on B2B services to Polish clients without a Polish establishment (reverse charge)",
+          "method": "fts_or",
+          "results": [
+            "vat:DU-2026-1263:art-135",
+            "vat:DU-2026-1263:art-96-ust-5–7bb",
+            "vat:DU-2026-1263:art-131",
+            "vat:DU-2026-1263:art-2-pkt-47–52",
+            "vat:DU-2026-1263:art-138",
+            "vat:DU-2026-1263:art-2-pkt-10–14a"
+          ],
+          "found": [],
+          "missed": [
+            "vat art. 28b ust. 1",
+            "vat art. 17 ust. 1 pkt 4"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.work.permit_non_eu_employees",
+          "query": "Get work permits for non-EU employees",
+          "method": "fts_or",
+          "results": [],
+          "found": [],
+          "missed": [
+            "praca_cudzoziemcow art. 6 ust. 1",
+            "praca_cudzoziemcow art. 2 pkt 6",
+            "praca_cudzoziemcow art. 8 ust. 1",
+            "praca_cudzoziemcow art. 15",
+            "praca_cudzoziemcow art. 3 ust. 1"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.zus.foreign_employer_registration",
+          "query": "Register as a contribution payer with ZUS",
+          "method": "fts_or",
+          "results": [
+            "praca_cudzoziemcow:DU-2026-1603:art-108",
+            "cudzoziemcy:DU-2025-1079:art-438-ust-1-pkt-10",
+            "cit:DU-2026-554:art-16-ust-2a-pkt-1–3",
+            "cudzoziemcy:DU-2025-1079:art-430-ust-2-pkt-6a–7",
+            "cudzoziemcy:DU-2025-1079:art-430-ust-1–1",
+            "ksh:DU-2024-18:art-550^18"
+          ],
+          "found": [],
+          "missed": [
+            "sus art. 43 ust. 1",
+            "sus art. 36 ust. 2"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.zus.sole_trader_contributions",
+          "query": "Register yourself with ZUS and pay social insurance contributions",
+          "method": "fts_or",
+          "results": [],
+          "found": [],
+          "missed": [
+            "sus art. 6 ust. 1 pkt 5",
+            "sus art. 36 ust. 3",
+            "sus art. 18a ust. 1",
+            "prawo_przedsiebiorcow art. 18 ust. 1"
+          ],
+          "first_rank": null
+        }
+      ]
+    },
+    "vector": {
+      "summary": {
+        "recall": 0.3333333333333333,
+        "hit": 0.631578947368421
+      },
+      "queries": [
+        {
+          "card_id": "pl.branch.registration",
+          "query": "Register a branch of your foreign company in the KRS",
+          "method": "vector",
+          "results": [
+            "przedsiebiorcy_zagraniczni:DU-2026-1313:art-17",
+            "przedsiebiorcy_zagraniczni:DU-2026-1313:art-18",
+            "przedsiebiorcy_zagraniczni:DU-2026-1313:art-19",
+            "przedsiebiorcy_zagraniczni:DU-2026-1313:art-14",
+            "przedsiebiorcy_zagraniczni:DU-2026-1313:art-24",
+            "przedsiebiorcy_zagraniczni:DU-2026-1313:art-16"
+          ],
+          "found": [
+            "przedsiebiorcy_zagraniczni art. 14",
+            "przedsiebiorcy_zagraniczni art. 16",
+            "przedsiebiorcy_zagraniczni art. 17",
+            "przedsiebiorcy_zagraniczni art. 19"
+          ],
+          "missed": [
+            "przedsiebiorcy_zagraniczni art. 15"
+          ],
+          "first_rank": 1
+        },
+        {
+          "card_id": "pl.ceidg.foreigner_eligibility",
+          "query": "Check eligibility of a non-EU citizen to run a sole proprietorship",
+          "method": "vector",
+          "results": [
+            "przedsiebiorcy_zagraniczni:DU-2026-1313:art-4-ust-3a–9",
+            "przedsiebiorcy_zagraniczni:DU-2026-1313:art-4-ust-1–3",
+            "vat:DU-2026-1263:art-132",
+            "przedsiebiorcy_zagraniczni:DU-2026-1313:art-7",
+            "cudzoziemcy:DU-2025-1079:art-25-ust-1aa–3",
+            "przedsiebiorcy_zagraniczni:DU-2026-1313:art-5"
+          ],
+          "found": [
+            "przedsiebiorcy_zagraniczni art. 4 ust. 2",
+            "przedsiebiorcy_zagraniczni art. 4 ust. 3",
+            "przedsiebiorcy_zagraniczni art. 4 ust. 9"
+          ],
+          "missed": [],
+          "first_rank": 1
+        },
+        {
+          "card_id": "pl.ceidg.registration",
+          "query": "Register the business in CEIDG",
+          "method": "vector",
+          "results": [
+            "ryczalt:DU-2025-843:art-9-ust-1–5",
+            "ryczalt:DU-2025-843:art-29",
+            "prawo_przedsiebiorcow:DU-2026-1484:art-17",
+            "prawo_przedsiebiorcow:DU-2026-1484:art-20",
+            "vat:DU-2026-1263:art-96-ust-1–3e",
+            "sus:DU-2026-1474:art-36b"
+          ],
+          "found": [
+            "prawo_przedsiebiorcow art. 17"
+          ],
+          "missed": [
+            "prawo_przedsiebiorcow art. 5 ust. 1"
+          ],
+          "first_rank": 3
+        },
+        {
+          "card_id": "pl.cit.permanent_establishment_risk",
+          "query": "Assess permanent-establishment risk",
+          "method": "vector",
+          "results": [
+            "cit:DU-2026-554:art-16j-ust-7–13",
+            "pit:DU-2026-592:art-22j-ust-7–13",
+            "pit:DU-2026-592:art-22j-ust-1–6",
+            "cit:DU-2026-554:art-16j-ust-1–6",
+            "cudzoziemcy:DU-2025-1079:art-198",
+            "cudzoziemcy:DU-2025-1079:art-151-ust-1c–5"
+          ],
+          "found": [],
+          "missed": [
+            "cit art. 4a pkt 11",
+            "cit art. 3 ust. 2",
+            "cit art. 3 ust. 3 pkt 1"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.cit.polish_company",
+          "query": "Corporate income tax (CIT) for a Polish company",
+          "method": "vector",
+          "results": [
+            "cit:DU-2026-554:art-7b-ust-1-pkt-1b–6",
+            "cit:DU-2026-554:art-1a-ust-1–3",
+            "cit:DU-2026-554:art-20-ust-1–2a",
+            "cit:DU-2026-554:art-24a-ust-2-pkt-1–3",
+            "cit:DU-2026-554:art-20-ust-2b–9",
+            "cit:DU-2026-554:art-21-ust-3–4"
+          ],
+          "found": [],
+          "missed": [
+            "cit art. 3 ust. 1",
+            "cit art. 19 ust. 1"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.cross_border.eu_temporary_services",
+          "query": "Provide services temporarily from another EU country without a Polish registration",
+          "method": "vector",
+          "results": [
+            "przedsiebiorcy_zagraniczni:DU-2026-1313:art-5",
+            "vat:DU-2026-1263:art-28l",
+            "vat:DU-2026-1263:art-132",
+            "przedsiebiorcy_zagraniczni:DU-2026-1313:art-7",
+            "przedsiebiorcy_zagraniczni:DU-2026-1313:art-11-ust-1–2",
+            "przedsiebiorcy_zagraniczni:DU-2026-1313:art-4-ust-1–3"
+          ],
+          "found": [
+            "przedsiebiorcy_zagraniczni art. 5 ust. 1",
+            "przedsiebiorcy_zagraniczni art. 5 ust. 2"
+          ],
+          "missed": [],
+          "first_rank": 1
+        },
+        {
+          "card_id": "pl.krs.sp_zoo_registration",
+          "query": "Register a sp. z o.o. in the KRS",
+          "method": "vector",
+          "results": [
+            "ksh:DU-2024-18:art-166",
+            "ksh:DU-2024-18:art-164",
+            "ksh:DU-2024-18:art-300^12",
+            "ksh:DU-2024-18:art-168",
+            "ksh:DU-2024-18:art-167",
+            "ksh:DU-2024-18:art-160"
+          ],
+          "found": [
+            "ksh art. 164 § 1"
+          ],
+          "missed": [
+            "ksh art. 163",
+            "ksh art. 169 § 1"
+          ],
+          "first_rank": 2
+        },
+        {
+          "card_id": "pl.ksh.psa_formation",
+          "query": "Form a simple joint-stock company (PSA)",
+          "method": "vector",
+          "results": [
+            "ksh:DU-2024-18:art-300^8",
+            "ksh:DU-2024-18:art-300^1",
+            "ksh:DU-2024-18:art-300^4",
+            "ksh:DU-2024-18:art-300^11",
+            "ksh:DU-2024-18:art-300^6",
+            "ksh:DU-2024-18:art-300^7"
+          ],
+          "found": [
+            "ksh art. 300^1 § 1"
+          ],
+          "missed": [
+            "ksh art. 300^2 § 2",
+            "ksh art. 300^3 § 1"
+          ],
+          "first_rank": 2
+        },
+        {
+          "card_id": "pl.ksh.sp_zoo_capital",
+          "query": "Share capital of a sp. z o.o.",
+          "method": "vector",
+          "results": [
+            "ksh:DU-2024-18:art-152",
+            "ksh:DU-2024-18:art-300^3",
+            "ksh:DU-2024-18:art-242",
+            "ksh:DU-2024-18:art-14",
+            "ksh:DU-2024-18:art-160",
+            "ksh:DU-2024-18:art-158"
+          ],
+          "found": [],
+          "missed": [
+            "ksh art. 151 § 1",
+            "ksh art. 154 § 1",
+            "ksh art. 154 § 2"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.legal_form.non_eu_company_forms_only",
+          "query": "Use a company form (no sole proprietorship) as a non-EU founder living abroad",
+          "method": "vector",
+          "results": [
+            "przedsiebiorcy_zagraniczni:DU-2026-1313:art-4-ust-3a–9",
+            "przedsiebiorcy_zagraniczni:DU-2026-1313:art-4-ust-1–3",
+            "ksh:DU-2024-18:art-307",
+            "cit:DU-2026-554:art-26-ust-1d–1g",
+            "przedsiebiorcy_zagraniczni:DU-2026-1313:art-14",
+            "vat:DU-2026-1263:art-28l"
+          ],
+          "found": [
+            "przedsiebiorcy_zagraniczni art. 4 ust. 3",
+            "przedsiebiorcy_zagraniczni art. 4 ust. 2"
+          ],
+          "missed": [
+            "ksh art. 151 § 1"
+          ],
+          "first_rank": 2
+        },
+        {
+          "card_id": "pl.pit.employer_withholding",
+          "query": "Withhold PIT advances from employees' salaries",
+          "method": "vector",
+          "results": [
+            "cit:DU-2026-554:art-18eg-ust-1–6",
+            "cit:DU-2026-554:art-18ef-ust-1–7",
+            "pit:DU-2026-592:art-21-ust-1-pkt-52–58ac",
+            "pit:DU-2026-592:art-26hd-ust-1–7",
+            "cit:DU-2026-554:art-18eb-ust-1–8",
+            "pit:DU-2026-592:art-30a-ust-1-pkt-11b–13"
+          ],
+          "found": [],
+          "missed": [
+            "pit art. 32 ust. 1",
+            "pit art. 38 ust. 1"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.pit.foreign_employer_employees",
+          "query": "PIT on salaries paid by a foreign employer without a Polish entity",
+          "method": "vector",
+          "results": [
+            "cit:DU-2026-554:art-26-ust-1d–1g",
+            "cit:DU-2026-554:art-20-ust-1–2a",
+            "pit:DU-2026-592:art-30k",
+            "cit:DU-2026-554:art-16-ust-1-pkt-57aa–63",
+            "cit:DU-2026-554:art-24a-ust-19–20",
+            "cit:DU-2026-554:art-28p"
+          ],
+          "found": [],
+          "missed": [
+            "pit art. 44 ust. 1a",
+            "pit art. 32 ust. 1"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.pit.sole_trader_tax_form",
+          "query": "Choose how your business income is taxed",
+          "method": "vector",
+          "results": [
+            "pit:DU-2026-592:art-9a-ust-5–9",
+            "pit:DU-2026-592:art-9a-ust-1–4a",
+            "ryczalt:DU-2025-843:art-2",
+            "ryczalt:DU-2025-843:art-9-ust-1–5",
+            "ryczalt:DU-2025-843:art-6-ust-1g–8",
+            "pit:DU-2026-592:art-24b"
+          ],
+          "found": [
+            "pit art. 9a ust. 1",
+            "pit art. 9a ust. 2",
+            "ryczalt art. 9 ust. 1"
+          ],
+          "missed": [
+            "pit art. 27 ust. 1",
+            "pit art. 30c ust. 1",
+            "ryczalt art. 12 ust. 1"
+          ],
+          "first_rank": 2
+        },
+        {
+          "card_id": "pl.residence.managing_director",
+          "query": "Work and residence basis for a non-EU managing director",
+          "method": "vector",
+          "results": [
+            "cudzoziemcy:DU-2025-1079:art-139n-ust-3–6",
+            "cudzoziemcy:DU-2025-1079:art-195-ust-1-pkt-10",
+            "cudzoziemcy:DU-2025-1079:art-22-ust-1-pkt-8",
+            "cudzoziemcy:DU-2025-1079:art-139o",
+            "cudzoziemcy:DU-2025-1079:art-22-ust-1-pkt-8a",
+            "cudzoziemcy:DU-2025-1079:art-139n-ust-1–2"
+          ],
+          "found": [],
+          "missed": [
+            "praca_cudzoziemcow art. 6 ust. 1",
+            "praca_cudzoziemcow art. 3 ust. 2",
+            "cudzoziemcy art. 142 ust. 1"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.vat.registration_or_exemption",
+          "query": "Register for VAT or use the small-business exemption",
+          "method": "vector",
+          "results": [
+            "vat:DU-2026-1263:art-96-ust-5–7bb",
+            "vat:DU-2026-1263:art-97-ust-1–14",
+            "vat:DU-2026-1263:art-113b-ust-1–5",
+            "vat:DU-2026-1263:art-97-ust-15–21",
+            "vat:DU-2026-1263:art-96-ust-8b–9a",
+            "vat:DU-2026-1263:art-113b-ust-12–18"
+          ],
+          "found": [
+            "vat art. 97 ust. 3"
+          ],
+          "missed": [
+            "vat art. 96 ust. 1",
+            "vat art. 113 ust. 1",
+            "vat art. 113 ust. 13"
+          ],
+          "first_rank": 2
+        },
+        {
+          "card_id": "pl.vat.reverse_charge_foreign_supplier",
+          "query": "VAT on B2B services to Polish clients without a Polish establishment (reverse charge)",
+          "method": "vector",
+          "results": [
+            "vat:DU-2026-1263:art-8c",
+            "vat:DU-2026-1263:art-130a",
+            "vat:DU-2026-1263:art-28l",
+            "vat:DU-2026-1263:art-130c-ust-5–8",
+            "vat:DU-2026-1263:art-28h",
+            "vat:DU-2026-1263:art-131"
+          ],
+          "found": [],
+          "missed": [
+            "vat art. 28b ust. 1",
+            "vat art. 17 ust. 1 pkt 4"
+          ],
+          "first_rank": null
+        },
+        {
+          "card_id": "pl.work.permit_non_eu_employees",
+          "query": "Get work permits for non-EU employees",
+          "method": "vector",
+          "results": [
+            "praca_cudzoziemcow:DU-2026-1603:art-3-ust-3–4",
+            "cudzoziemcy:DU-2025-1079:art-137a",
+            "cudzoziemcy:DU-2025-1079:art-139n-ust-3–6",
+            "cudzoziemcy:DU-2025-1079:art-60-ust-1–2",
+            "praca_cudzoziemcow:DU-2026-1603:art-3-ust-2",
+            "praca_cudzoziemcow:DU-2026-1603:art-3-ust-1-pkt-1–15"
+          ],
+          "found": [
+            "praca_cudzoziemcow art. 3 ust. 1"
+          ],
+          "missed": [
+            "praca_cudzoziemcow art. 6 ust. 1",
+            "praca_cudzoziemcow art. 2 pkt 6",
+            "praca_cudzoziemcow art. 8 ust. 1",
+            "praca_cudzoziemcow art. 15"
+          ],
+          "first_rank": 6
+        },
+        {
+          "card_id": "pl.zus.foreign_employer_registration",
+          "query": "Register as a contribution payer with ZUS",
+          "method": "vector",
+          "results": [
+            "sus:DU-2026-1474:art-43-ust-5b–8",
+            "sus:DU-2026-1474:art-39a",
+            "sus:DU-2026-1474:art-107",
+            "sus:DU-2026-1474:art-36-ust-5–13",
+            "sus:DU-2026-1474:art-43-ust-1–5aa",
+            "sus:DU-2026-1474:art-50-ust-28–32"
+          ],
+          "found": [
+            "sus art. 43 ust. 1"
+          ],
+          "missed": [
+            "sus art. 36 ust. 2"
+          ],
+          "first_rank": 5
+        },
+        {
+          "card_id": "pl.zus.sole_trader_contributions",
+          "query": "Register yourself with ZUS and pay social insurance contributions",
+          "method": "vector",
+          "results": [
+            "sus:DU-2026-1474:art-36-ust-5–13",
+            "sus:DU-2026-1474:art-36c-ust-1–7",
+            "sus:DU-2026-1474:art-36-ust-1–4e",
+            "sus:DU-2026-1474:art-50a",
+            "sus:DU-2026-1474:art-43-ust-5b–8",
+            "sus:DU-2026-1474:art-107"
+          ],
+          "found": [
+            "sus art. 36 ust. 3"
+          ],
+          "missed": [
+            "sus art. 6 ust. 1 pkt 5",
+            "sus art. 18a ust. 1",
+            "prawo_przedsiebiorcow art. 18 ust. 1"
+          ],
+          "first_rank": 3
+        }
+      ]
+    }
+  }
+}
