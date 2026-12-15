@@ -1,4 +1,4 @@
-"""Command-line interface: `navigator-search info | embed | eval | query`."""
+"""Command-line interface: `navigator-search info | embed | lemmatize | eval | query`."""
 
 import importlib.metadata
 import importlib.util
@@ -18,6 +18,7 @@ from navigator.corpus import get_chunk, open_corpus_db
 from navigator.settings import get_settings
 from navigator_search.embed import MODEL_NAME, BgeM3, coverage, embed_chunks, plan_embedding
 from navigator_search.evaluate import evaluate, gold_queries, summary
+from navigator_search.lemmas import get_lemmatizer, lemma_coverage, lemmatize_chunks, plan_lemmas
 from navigator_search.methods import METHODS
 
 app = typer.Typer(help="Optional search over the navigator corpus.", no_args_is_help=True)
@@ -39,6 +40,8 @@ def info() -> None:
         console.print(f"{'device':22} {device}")
     embedded, total = coverage(open_corpus_db(get_settings().corpus_db), MODEL_NAME)
     console.print(f"{'embedded chunks':22} {embedded} / {total} ({MODEL_NAME})")
+    lemmatized, total = lemma_coverage(open_corpus_db(get_settings().corpus_db))
+    console.print(f"{'lemmatized chunks':22} {lemmatized} / {total}")
 
 
 @app.command()
@@ -72,13 +75,45 @@ def embed(
     console.print(f"Embedded {done} chunk(s) in {time.perf_counter() - start:.0f} s. Corpus: {embedded} / {total}.")
 
 
+@app.command()
+def lemmatize(
+    force: bool = typer.Option(False, help="Redo every chunk (e.g. after a spaCy model update)."),
+) -> None:
+    """Lemmatize new or re-ingested chunks with spaCy and index the lemmas. Safe to re-run."""
+    console = Console()
+    conn = open_corpus_db(get_settings().corpus_db)
+    todo = plan_lemmas(conn, force=force)
+    done, total = lemma_coverage(conn)
+    console.print(f"{len(todo)} chunk(s) to lemmatize, {total - len(todo) if force else done} up to date")
+    if not todo:
+        return
+    start = time.perf_counter()
+    columns = (TextColumn("lemmatizing"), BarColumn(), MofNCompleteColumn(), TimeElapsedColumn(), TimeRemainingColumn())
+    with Progress(*columns, console=console) as progress:
+        task = progress.add_task("lemmas", total=len(todo))
+        lemmatize_chunks(conn, get_lemmatizer(), todo, progress=lambda n: progress.advance(task, n))
+    done, total = lemma_coverage(conn)
+    console.print(f"Done in {time.perf_counter() - start:.0f} s. Corpus: {done} / {total} lemmatized.")
+
+
+VECTOR_METHODS = {"vector", "vector_rw", "hybrid"}
+LEMMA_METHODS = {"lemma", "lemma_rw", "hybrid"}
+
+
 def _warn_partial(console: Console, conn, methods: list[str]) -> None:  # type: ignore[no-untyped-def]
-    if "vector" in methods:
+    if VECTOR_METHODS & set(methods):
         embedded, total = coverage(conn, MODEL_NAME)
         if 0 < embedded < total:
             console.print(
                 f"[yellow]Only {embedded} of {total} chunks are embedded: vector search sees only those. "
                 "Run `navigator-search embed` to finish.[/]"
+            )
+    if LEMMA_METHODS & set(methods):
+        done, total = lemma_coverage(conn)
+        if 0 < done < total:
+            console.print(
+                f"[yellow]Only {done} of {total} chunks are lemmatized: lemma search sees only those. "
+                "Run `navigator-search lemmatize` to finish.[/]"
             )
 
 
@@ -136,7 +171,7 @@ def eval_(
 @app.command()
 def query(
     text: str = typer.Argument(help="A question in English or Polish."),
-    method: str = typer.Option("fts_or", help="Search method."),
+    method: str = typer.Option("vector_rw", help="Search method (vector_rw scores best in the eval)."),
     k: int = typer.Option(6, help="Number of results."),
 ) -> None:
     """Run one search and print the passages it finds."""
