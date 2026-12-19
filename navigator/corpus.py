@@ -177,16 +177,26 @@ def _delete_version(conn: sqlite3.Connection, version_id: int) -> None:
     conn.execute("DELETE FROM source_version WHERE id = ?", (version_id,))
 
 
+# A chunk with what a citation needs from its act and version.
+_CHUNK_WITH_SOURCE = (
+    "SELECT c.*, sv.source_id, sv.text_eli, sv.legal_state_date, sv.announced_on, sv.amendments_after_json, "
+    "s.title AS act_title, s.kind AS source_kind, s.authority_rank "
+    "FROM chunk c JOIN source_version sv ON sv.id = c.version_id JOIN source s ON s.id = sv.source_id "
+)
+
+
 def get_unit(conn: sqlite3.Connection, source_id: str, unit_path: str) -> sqlite3.Row | None:
     """The chunk holding `unit_path` in the active version of a source, or None."""
     return conn.execute(
-        "SELECT c.*, sv.source_id, sv.text_eli, sv.legal_state_date, sv.announced_on, sv.amendments_after_json, "
-        "s.title AS act_title, s.kind AS source_kind "
-        "FROM unit_index u JOIN source_version sv ON sv.id = u.version_id JOIN chunk c ON c.id = u.chunk_id "
-        "JOIN source s ON s.id = sv.source_id "
+        _CHUNK_WITH_SOURCE + "JOIN unit_index u ON u.chunk_id = c.id AND u.version_id = sv.id "
         "WHERE sv.source_id = ? AND sv.status = 'active' AND u.unit_path = ?",
         (source_id, normalize_unit_path(unit_path)),
     ).fetchone()
+
+
+def get_active_chunk(conn: sqlite3.Connection, chunk_id: str) -> sqlite3.Row | None:
+    """A chunk of an active version, with its source columns (as get_unit), or None."""
+    return conn.execute(_CHUNK_WITH_SOURCE + "WHERE c.id = ? AND sv.status = 'active'", (chunk_id,)).fetchone()
 
 
 def get_chunk(conn: sqlite3.Connection, chunk_id: str) -> sqlite3.Row | None:

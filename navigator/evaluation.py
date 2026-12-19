@@ -203,6 +203,9 @@ class ReportScore:
     cost_usd: float
     latency_ms: int
     judge_error: str | None = None
+    search_passages: int = 0  # passages search added for the drafter
+    claims_citing_search: int = 0  # accepted claims citing at least one search passage
+    search_errors: list[str] = field(default_factory=list)
 
     @property
     def coverage(self) -> float:
@@ -289,6 +292,11 @@ def score_report(
         cost_usd=cost_usd,
         latency_ms=latency_ms,
         judge_error=judge_error,
+        search_passages=sum(p.origin == "search" for d in report.drafts for p in d.passages),
+        claims_citing_search=sum(
+            c.accepted and any(x.origin == "search" for x in c.citations) for c in report.claims
+        ),
+        search_errors=report.search_errors,
     )
 
 
@@ -324,6 +332,14 @@ class ReportTotals:
     @property
     def cost_usd(self) -> float:
         return sum(s.cost_usd for s in self.scores)
+
+    @property
+    def claims_citing_search(self) -> int:
+        return sum(s.claims_citing_search for s in self.scores)
+
+    @property
+    def claims_accepted(self) -> int:
+        return sum(s.claims_accepted for s in self.scores)
 
     def gates(self) -> dict[str, bool]:
         """The v0 gates this stage can measure (false confidence needs labels from verification)."""

@@ -1,4 +1,4 @@
-"""Builds the report from confirmed facts: plan -> pinned passages -> draft -> write.
+"""Builds the report from confirmed facts: plan -> passages (pinned + search) -> draft -> write.
 
 Called by `navigator run` after the user confirms the FactSheet. Stores the
 claims (accepted and rejected) and the report in runs.sqlite.
@@ -6,14 +6,19 @@ claims (accepted and rejected) and the report in runs.sqlite.
 
 import sqlite3
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from navigator.catalog import ObligationCard
 from navigator.llm import LLMClient
 from navigator.pipeline.draft import Claim, DraftResult, draft_card
 from navigator.pipeline.plan import Plan, make_plan
-from navigator.pipeline.write import DISCLAIMER_VERSION, WriteResult, render, write_sections
-from navigator.retrieval import pinned_passages
+from navigator.pipeline.write import (
+    DISCLAIMER_VERSION,
+    WriteResult,
+    render,
+    write_sections,
+)
+from navigator.retrieval import SearchFn, card_passages
 from navigator.schemas import FactSheet
 from navigator.store import ClaimRow, save_claims, save_report
 
@@ -36,6 +41,7 @@ class ReportResult:
     plan: Plan
     drafts: list[DraftResult]
     written: WriteResult
+    search_errors: list[str] = field(default_factory=list)  # search failed: those cards used pinned passages
 
     @property
     def claims(self) -> list[Claim]:
@@ -54,16 +60,22 @@ def build_report(
     corpus: dict[str, dict[str, object]],
     confirmed: bool,
     progress: Callable[[str], None] = lambda _msg: None,
+    search: SearchFn | None = None,
 ) -> ReportResult:
+    """`search` adds passages beyond the card's legal basis; None = pinned passages only."""
     plan = make_plan(cards, sheet)
 
     drafts: list[DraftResult] = []
+    search_errors: list[str] = []
     for card in plan.cards:
         progress(f"Drafting: {card.title}")
-        passages, missing = pinned_passages(corpus_conn, card)
-        draft = draft_card(client, card, passages, sheet, run_id=run_id)
-        if missing and not draft.failed:
-            draft.not_covered.append(f"legal basis not found in the corpus: {', '.join(missing)}")
+        found = card_passages(corpus_conn, card, search)
+        if found.search_error:
+            search_errors.append(f"{card.id}: {found.search_error}")
+            search = None  # the cause (key, credits, network) would hit every card: stop searching
+        draft = draft_card(client, card, found.passages, sheet, run_id=run_id)
+        if found.missing and not draft.failed:
+            draft.not_covered.append(f"legal basis not found in the corpus: {', '.join(found.missing)}")
         drafts.append(draft)
 
     # Claim ids in report order: C1, C2, ... for accepted claims, X1, X2, ... for rejected ones.
@@ -95,7 +107,7 @@ def build_report(
         catalog_size=len(cards),
     )
 
-    result = ReportResult(markdown, plan, drafts, written)
+    result = ReportResult(markdown, plan, drafts, written, search_errors)
     save_claims(
         runs_conn,
         run_id,
@@ -106,7 +118,10 @@ def build_report(
                 section=c.card.section,
                 text_en=c.text,
                 claim_type=c.claim_type,
-                citations=[{"chunk_id": x.chunk_id, "unit_path": x.unit_path, "quote": x.quote} for x in c.citations],
+                citations=[
+                    {"chunk_id": x.chunk_id, "unit_path": x.unit_path, "quote": x.quote, "origin": x.origin}
+                    for x in c.citations
+                ],
                 attempt=c.attempt,
                 final_label="quote_checked" if c.accepted else "dropped",
                 note=c.note,

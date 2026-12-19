@@ -42,6 +42,7 @@ from navigator.pipeline.intake import PROMPT_VERSION as INTAKE_PROMPT
 from navigator.pipeline.intake import Issue, confirm_all, extract, follow_up_questions, merge
 from navigator.pipeline.report import build_report
 from navigator.pipeline.write import PROMPT_VERSION as WRITE_PROMPT
+from navigator.retrieval import load_search
 from navigator.rules import Applicability, evaluate_catalog
 from navigator.schemas import FactSheet, FactStatus
 from navigator.settings import get_settings
@@ -95,6 +96,7 @@ def run(
     text: str = typer.Argument(None, help="Your situation in a few sentences (asked for if omitted)."),
     no_input: bool = typer.Option(False, "--no-input", help="No questions or confirmation; facts stay unconfirmed."),
     facts_only: bool = typer.Option(False, "--facts-only", help="Stop after facts and the obligations list (no report)."),
+    search: bool = typer.Option(True, "--search/--no-search", help="Add search passages (needs navigator-search)."),
 ) -> None:
     """Interview the user, confirm the facts, and write a cited Markdown report plus a JSON trace."""
     console = Console()
@@ -190,17 +192,22 @@ def run(
     settings.runs_dir.mkdir(parents=True, exist_ok=True)
 
     if not facts_only:
-        console.print()
+        setup = load_search(corpus_conn, enabled=search)
+        console.print(f"\n[dim]{setup.note}[/]")
         with console.status("Drafting…") as status:
             report = build_report(
                 client, corpus_conn, runs_conn, cards, sheet, run_id=run_id, as_of=as_of, corpus=corpus,
-                confirmed=confirmed, progress=lambda msg: status.update(msg + "…"),
+                confirmed=confirmed, progress=lambda msg: status.update(msg + "…"), search=setup.search,
             )  # fmt: skip
+        for error in report.search_errors:
+            console.print(f"[yellow]search failed, pinned passages only from here on: {error}[/]")
         report_path = settings.runs_dir / f"{run_id}.md"
         report_path.write_text(report.markdown, encoding="utf-8")
         console.print(Markdown(report.markdown))
         accepted = [c for c in report.claims if c.accepted]
         trace["report"] = str(report_path)
+        trace["search"] = {"method": setup.method, "note": setup.note, "errors": report.search_errors}
+        trace["passages"] = {d.card.id: [{"chunk_id": p.chunk_id, "origin": p.origin} for p in d.passages] for d in report.drafts}
         trace["claims"] = [
             {"id": c.id, "card": c.card.id, "text": c.text, "accepted": c.accepted, "attempt": c.attempt, "note": c.note,
              "citations": [vars(x) for x in c.citations]}
@@ -278,7 +285,7 @@ def show(
     console.print(row["text_pl"], highlight=False, markup=False)
 
 
-def eval_report(console: Console, cases: list[EvalCase], run_id: str, facts: str) -> None:
+def eval_report(console: Console, cases: list[EvalCase], run_id: str, facts: str, search: bool) -> None:
     """Build a report per case and score it against the case's gold obligations and rubric."""
     settings = get_settings()
     corpus_conn = open_corpus_db(settings.corpus_db)
@@ -296,6 +303,8 @@ def eval_report(console: Console, cases: list[EvalCase], run_id: str, facts: str
             console.print(f"[red]{c.id}: gold_obligations not in the catalog: {', '.join(unknown)}[/]")
             raise typer.Exit(1)
 
+    setup = load_search(corpus_conn, enabled=search)
+    console.print(f"[dim]{setup.note}[/]")
     out_dir = Path("evals/results") / f"{run_id}-report"
     out_dir.mkdir(parents=True, exist_ok=True)
     config = {role.value: cfg.model for role, cfg in ROLES.items()}
@@ -314,6 +323,7 @@ def eval_report(console: Console, cases: list[EvalCase], run_id: str, facts: str
             report = build_report(
                 client, corpus_conn, runs_conn, cards, sheet, run_id=case_run, as_of=date.today().isoformat(),
                 corpus=corpus, confirmed=False, progress=lambda msg: status.update(f"{c.id}: {msg}…"),
+                search=setup.search,
             )  # fmt: skip
             latency = int((time.perf_counter() - start) * 1000)
             status.update(f"{c.id}: judging…")
@@ -330,9 +340,11 @@ def eval_report(console: Console, cases: list[EvalCase], run_id: str, facts: str
         console.print(
             f"[bold]{c.id}[/] coverage {len(score.covered)}/{len(score.gold)}, must-cover {mc['present']} present "
             f"{mc['partial']} partial {mc['absent']} absent, {score.violations} violation(s), "
-            f"{score.claims_accepted} claims ({score.claims_dropped} dropped), "
-            f"[dim]${cost:.3f}, {latency / 1000:.0f} s[/]"
+            f"{score.claims_accepted} claims ({score.claims_dropped} dropped, "
+            f"{score.claims_citing_search} citing search), [dim]${cost:.3f}, {latency / 1000:.0f} s[/]"
         )
+        for error in score.search_errors:
+            console.print(f"  [yellow]search failed[/] {error}")
         for card_id, why in score.gold_missed.items():
             console.print(f"  [yellow]missed card[/] {card_id}: {why}")
         for card_id in score.unexpected:
@@ -355,12 +367,14 @@ def eval_report(console: Console, cases: list[EvalCase], run_id: str, facts: str
     console.print(
         f"\n[bold]Total[/] coverage {totals.coverage:.0%}, must-cover {mc['present']} present / {mc['partial']} partial / "
         f"{mc['absent']} absent, {totals.violations} violation(s), {totals.uncited} uncited, "
-        f"quote validity {totals.quote_validity:.0%}, cost ${totals.cost_usd:.2f}"
+        f"quote validity {totals.quote_validity:.0%}, {totals.claims_citing_search}/{totals.claims_accepted} claims "
+        f"citing search, cost ${totals.cost_usd:.2f}"
     )
     for gate, ok in totals.gates().items():
         console.print(f"  {'[green]pass[/]' if ok else '[red]fail[/]'}  {gate}")
     summary = {
-        "run_id": run_id, "stage": "report", "facts": facts,
+        "run_id": run_id, "stage": "report", "facts": facts, "search": setup.note,
+        "claims_citing_search": totals.claims_citing_search,
         "prompt_versions": {"intake": INTAKE_PROMPT, "draft": DRAFT_PROMPT, "write": WRITE_PROMPT, "judge": JUDGE_PROMPT_VERSION},
         "coverage": totals.coverage, "must_cover": mc, "violations": totals.violations, "uncited": totals.uncited,
         "quote_validity": totals.quote_validity, "cost_usd": totals.cost_usd, "gates": totals.gates(),
@@ -376,6 +390,7 @@ def eval_(
     stage: str = typer.Option("intake", help="Stage to evaluate: intake or report."),
     case: list[str] = typer.Option(None, help="Case id(s) to run, e.g. --case IT-03 (default: all)."),
     facts: str = typer.Option("expected", help="report stage: build from the case's expected facts, or from intake."),
+    search: bool = typer.Option(True, "--search/--no-search", help="report stage: add search passages."),
 ) -> None:
     """Run the eval cases with live model calls and score them."""
     console = Console()
@@ -391,7 +406,7 @@ def eval_(
         raise typer.Exit(1)
     run_id = "eval-" + datetime.now().strftime("%Y%m%d-%H%M%S")
     if stage == "report":
-        eval_report(console, cases, run_id, facts)
+        eval_report(console, cases, run_id, facts, search)
         return
 
     client = make_llm_client(open_runs_db(get_settings().runs_db))

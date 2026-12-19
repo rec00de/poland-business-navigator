@@ -23,7 +23,7 @@ from navigator.pipeline.verify import check_quote
 from navigator.retrieval import Passage
 from navigator.schemas import FactSheet, FactStatus
 
-PROMPT_VERSION = "draft@1"
+PROMPT_VERSION = "draft@2"  # @2: search passages, marked as such
 
 ClaimType = Literal["requirement", "deadline", "condition", "exception", "threshold", "authority", "definition"]
 
@@ -64,6 +64,11 @@ appear in its quote.
 
 Citations:
 - Cite only the passages given, by their chunk_id. Use no outside knowledge.
+- Passages "cited by the card" are the obligation's legal basis: build the claims \
+on them. Passages "found by search" are extra context and may be off topic: cite \
+one only when it directly states the claim for this obligation (for example a \
+deadline, exception or definition the card's passages refer to), never just \
+because it is there.
 - quote: copy the exact Polish words from that passage that support the claim, \
 character for character: one sentence or part of one, at least 3 words, no \
 ellipsis, no joined fragments.
@@ -106,6 +111,7 @@ class Citation:
     source_id: str
     unit_path: str  # what the cited chunk covers, e.g. "sus art. 43 ust. 1–5aa"
     quote: str
+    origin: str = "card"  # "card" (pinned legal basis) or "search"
 
 
 @dataclass
@@ -127,6 +133,7 @@ class DraftResult:
     not_covered: list[str]
     calls: list[CallResult[Any]] = field(default_factory=list)
     failed: str | None = None  # set when no usable draft came back
+    passages: list[Passage] = field(default_factory=list)  # what the drafter was given
 
     @property
     def accepted(self) -> list[Claim]:
@@ -147,7 +154,7 @@ def _check(draft: DraftClaim, passages: dict[str, Passage]) -> tuple[list[Citati
             problems.append(f"{cit.chunk_id}: {reason}: {cit.quote!r}")
             continue
         unit = f"{passage.source_id} {passage.unit_path}"
-        citations.append(Citation(passage.chunk_id, passage.source_id, unit, cit.quote))
+        citations.append(Citation(passage.chunk_id, passage.source_id, unit, cit.quote, passage.origin))
     return citations, problems
 
 
@@ -159,7 +166,7 @@ def draft_card(
         return DraftResult(card, [], [], failed="none of the card's legal basis was found in the corpus")
     by_id = {p.chunk_id: p for p in passages}
     messages = build_messages(card, passages, sheet)
-    result = DraftResult(card, [], [])
+    result = DraftResult(card, [], [], passages=passages)
 
     call = client.structured(Role.WRITER, messages, DraftOutput, prompt_version=PROMPT_VERSION, run_id=run_id)
     result.calls.append(call)

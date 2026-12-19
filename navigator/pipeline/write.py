@@ -182,7 +182,8 @@ def render(
             for cit in claim.citations:
                 info = corpus.get(cit.source_id, {})
                 state = info.get("legal_state_date") or f"announced {info.get('announced_on')}"
-                out.append(f"- **[{cid}]** {cit.unit_path} ({info.get('text_eli', '?')}, legal state {state}): „{cit.quote}”")
+                found = ", found by search" if cit.origin == "search" else ""
+                out.append(f"- **[{cid}]** {cit.unit_path} ({info.get('text_eli', '?')}, legal state {state}{found}): „{cit.quote}”")
 
     out += ["", "## Open questions for a Polish lawyer or accountant", ""]
     questions = [f"- {item.question}" for item in plan.open_items]
